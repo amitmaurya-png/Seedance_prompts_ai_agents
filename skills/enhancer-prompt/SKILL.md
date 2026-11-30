@@ -1,193 +1,182 @@
 ---
 name: enhancer-prompt
-description: "Multi-shot prompt enhancer for Seedance 2.0 — use to tighten a finished clip prompt with deterministic locks: entity locking, screen geography, frame-one readiness, atomic shot timing, FOV and camera speed, prop states, eye-lines, physics, lighting invariance, timestamped audio, and a credibility lint pass."
+description: "Generalized 14-skill prompt enhancer for Seedance 2.0 multi-shot clips — use to turn a finished clip prompt into a deterministic, frame-accurate production prompt: scene context and fixed screen geography, reference registry, depth-layered location map, first frame, timestamped shots, optics, camera, performance, physics, lighting, color grade, audio, style, and positive/negative locks."
 ---
 
-# Multi-Shot Animation Prompt Engineering Skills (`SKILLS.md`)
+# Generalized Multi-Shot Animation Prompt Engineering Skills (`SKILLS.md`)
 
-This document defines a 12-skill modular architecture for multi-shot AI video prompt generation. It is engineered specifically to optimize **token efficiency** (eliminating cross-clip text bloat) and **generation credibility** (preventing directional flips, timing collisions, prop hallucinations, and chained-frame drift).
-
----
-
-## Architecture Overview: Token Economy & Credibility Principles
-
-1. **Deduplicated Scene Inheritance (Token Optimization):**  
-   * Static metadata (`STYLE`, `OUTPUT SETTINGS`, `LIGHTING`, `COLOR GRADE`, and full character voice/wardrobe profiles) must be defined **once** at the Scene/Manifest level and inherited by child clips via compact reference IDs, rather than repeated verbatim in every clip prompt.  
-2. **Single-Beat Shot Atomicity (Credibility Optimization):**  
-   * Never pack dense multi-turn dialogue exchanges into a single uncut shot. Decompose rapid exchanges into 2.0s–5.0s single-beat shots with exact second-offset timestamps.  
-3. **Deterministic Locks Over Qualitative Prose:**  
-   * Replace vague descriptors (*"gentle drift"*, *"warm sunlight"*, *"small cart"*) with explicit numeric parameters (`no drift mid-segment`, `4200K high frame-right`, `fits across two cupped hands, 3 wheels attached, 1 wheel loose in dust`).  
-4. **Chained-Frame Error Isolation:**  
-   * When chaining `clip[n]` from `clip[n-1]`'s final frame, pair the chained frame with canonical asset/environment reference IDs so minor artifacts in `clip[n-1]` do not compound across a sequence.
+A domain-agnostic, modular **14-skill specification** for Python prompt-generation agents and video pipelines. Every rule converts loose, multi-clip narrative prompts into deterministic, frame-accurate, high-credibility production prompts without relying on any specific story, character, or setting.
 
 ---
 
-## Skill Index
+## Core Engineering Principles
 
-1. **Skill 01: Reference & Entity Locking** (`ref_entity_lock`)  
-2. **Skill 02: Token-Deduplicated Scene Inheritance** (`token_dedup_inheritance`)  
-3. **Skill 03: Screen Geography & 180° Line Blocking** (`screen_geography`)  
-4. **Skill 04: Frame-One Readiness & Error-Isolated Chaining** (`frame_continuity`)  
-5. **Skill 05: Atomic Shot Segmentation & Cut Grammar** (`shot_pacing_cuts`)  
-6. **Skill 06: Optical FOV, Speed & Anti-Drift Camera Grammar** (`optics_camera`)  
-7. **Skill 07: Prop State, Occlusion & Relative Scale Machine** (`prop_state_machine`)  
-8. **Skill 08: Motivated Acting & Eye-Line Choreography** (`acting_eyelines`)  
-9. **Skill 09: Physical Mass, Contact & Micro-Motion** (`physics_motion`)  
-10. **Skill 10: Lighting Invariance & Material Color Grade** (`lighting_color`)  
-11. **Skill 11: Timestamped Dialogue, Foley & Score Layering** (`audio_sync`)  
-12. **Skill 12: Automated Credibility & Token Linter** (`credibility_linter`)
+1. **Static Identity vs. Dynamic Action Separation (Token & Consistency Rule):**  
+   * Permanent visual traits (age, build, skin/coat, layered wardrobe, surface textures, voice timbre, architectural layout) belong **only** in `ACTIVE REFERENCES`.  
+   * Temporary actions, emotions, and locomotion belong **only** in `SHOTS` and `PERFORMANCE`.  
+2. **Narrative \+ Fixed Geography Lock:**  
+   * Every sequence begins with a complete dramatic overview paired with an immutable left-to-right `Screen geography, fixed for all [N] shots` block so the model never flips camera sides or swaps character positions across cuts.  
+3. **Quantified Determinism:**  
+   * Vague adjectives (*"slowly"*, *"warm light"*, *"dusty"*) must always be paired with measurable values (`[SPEED] km/h`, `[TEMP]K`, `[HAZE]%`, `settles within [T] second(s)`).  
+4. **Standardized 16-Block Production Order:** `SCENE CONTEXT` $\rightarrow$ `ACTIVE REFERENCES` $\rightarrow$ `LOCATION MAP` $\rightarrow$ `FIRST FRAME / BLOCKING` $\rightarrow$ `FORMAT MODE` $\rightarrow$ `SHOTS (with CUTS & TAIL HOLD)` $\rightarrow$ `OPTICS` $\rightarrow$ `CAMERA` $\rightarrow$ `PERFORMANCE` $\rightarrow$ `PHYSICS` $\rightarrow$ `LIGHTING` $\rightarrow$ `COLOR GRADE` $\rightarrow$ `AUDIO` $\rightarrow$ `STYLE` $\rightarrow$ `OUTPUT SETTINGS` $\rightarrow$ `POSITIVE LOCKS` (+ `NEGATIVE / AVOID`).
 
 ---
 
-## Skill 01: Reference & Entity Locking (`ref_entity_lock`)
+## Skill 01: Narrative `SCENE CONTEXT` & Fixed Screen Geography
 
-* **Goal:** Bind every environment, character, prop, and keyframe ID to invariant physical, scale, costume, and vocal attributes.  
-* **Deterministic Rules:**  
-  * Assign every active entity a unique ID with an explicit match lock (`100% matches the reference`).  
-  * Lock exact character age/proportions, layered wardrobe, footwear, and vocal timbre/cadence in the Scene Registry.  
-  * Enforce strict entity uniqueness per shot: `Every named character appears exactly once; no duplicate or twin characters.`  
-  * Separate background crowd/animal extras from active foreground characters so they never merge, morph, or duplicate.  
-* **Credibility Check:** Fail if an unreferenced character appears mid-scene or if character age/wardrobe differs across clips in the same sequence.
+* **Purpose:** Establish the full dramatic situation and lock left-to-right spatial positions across every shot in the sequence.  
+* **Rules:**  
+  1. Write 3–5 complete sentences covering: time of day, environment type, protagonist age(s), core dramatic conflict/action, and closing state.  
+  2. Follow immediately with **`Screen geography, fixed for all [N] shots:`** listing:  
+     * Camera orientation relative to primary landmarks (`Camera faces [landmark/axis] throughout`).  
+     * Static landmark anchors (`[Landmark A] is always frame-left`, `[Landmark B] rises frame-right`, `[Boundary/Prop] spans foreground`).  
+     * Fixed character placement (`[Entity A] is always frame-left`, `[Entity B] is always frame-centre to centre-right`, `[Companion] is always frame-right of [Entity B]`, `[Background entity] stays behind at [anchor]`).  
+* **Pass Criteria:** No sequence starts with an action-only fragment; fixed left-to-right placement is declared before Shot 1\.
 
----
+## Skill 02: Static Visual/Wardrobe `ACTIVE REFERENCES` Registry
 
-## Skill 02: Token-Deduplicated Scene Inheritance (`token_dedup_inheritance`)
+* **Purpose:** Define *what every referenced asset looks and sounds like* in neutral, permanent terms—banning scene-specific action verbs from reference blocks.  
+* **Rules:**  
+  * **Environment Reference (`[env_id]`):** Describe static spatial zones (`Frame-left:`, `Foreground:`, `Frame-right:`, `Background:`) including structures, doorways, practical heat/light sources, ground materials, prop clusters, and distant terrain. Close with: `"The location 100% matches the reference."`  
+  * **Human Character Reference (`[char_id]`):** Specify exact age range, build/stature, skin tone and facial marks, eye color/size, hair length/texture/color, **every garment and accessory layer-by-layer** (base layer, outer garment, trim/border, belt/sash, jewelry/cord, footwear), and vocal profile (`Voice: [timbre, age, cadence].`). Close with: `"She/He 100% matches the reference."`  
+  * **Creature / Animal Companion Reference (`[companion_id]`):** Specify species, gender, relative scale (`child-sized` / `reaching [height]`), full coat/fur color map (body, chest/muzzle, ear tips/insides, lower limbs, tail tip), eye/brow/nose details, explicit attire rule (`wears no clothing` or exact harness/garment), and vocal profile. Close with: `"He/She 100% matches the reference."`  
+  * **Hero Prop Reference (`[prop_id]`):** Specify material, exact item count (`exactly [N] items`), internal geometry (`arranged in a tight triangle`), surface sheen/finish, and scale relative to character hands. Close with: `"The [prop] 100% matches the reference."`  
+* **Pass Criteria:** Zero temporary scene verbs (*"running"*, *"hiding"*, *"looking worried"*) appear inside `ACTIVE REFERENCES`.
 
-* **Goal:** Maximize context-window efficiency without losing visual or vocal consistency across multi-clip sequences.  
-* **Deterministic Rules:**  
-  * Store invariant blocks (`style_block`, `output_settings`, `lighting_master`, `color_grade`, `character_profiles`, `negative_avoid_list`) once in the parent **Scene Manifest**.  
-  * Inside individual clip payloads, reference entities by compact ID \+ current beat state (e.g., `char_miri [guarded, clutching closed bundle]`) instead of re-pasting full paragraph biographies in every clip.  
-  * Keep per-clip prompt text focused on shot-specific blocking, timestamps, camera optics, dialogue, and state deltas.  
-* **Token Check:** Flag and strip duplicate verbatim paragraphs (\>30 tokens) repeated across sibling clips when compiling batch payloads.
+## Skill 03: Depth-Layered `LOCATION MAP` & Camera-Side Rule
 
----
+* **Purpose:** Separate static 3D depth planes from character travel paths and lock the camera to one side of the 180° action line.  
+* **Rules:**  
+  1. Partition the set into three explicit depth planes:  
+     * `Foreground:` Immediate ground surface, scatter, low barriers, and near-lens elements.  
+     * `Midground:` Primary action zone mapped left-to-right (`Frame-left:`, `Centre:`, `Frame-right:`).  
+     * `Background:` Distant architecture, foliage, horizon/sky, and atmospheric depth cues.  
+  2. Add a separate `Movement path:` line defining character entry, travel vector, and stopping point.  
+  3. Add a camera-side lock (`The camera always stays on the [landmark/shadow] side of the action`).  
+* **Pass Criteria:** Static set depth layers are cleanly separated from character motion paths.
 
-## Skill 03: Screen Geography & 180° Line Blocking (`screen_geography`)
+## Skill 04: `FIRST FRAME / BLOCKING` & Continuity Anchoring
 
-* **Goal:** Eliminate left-to-right spatial flips, lighting-axis contradictions, and background layout drift across cuts.  
-* **Deterministic Rules:**  
-  * Define a fixed scene spatial matrix (`frame-left`, `frame-centre`, `frame-right`, `foreground`, `midground`, `background`).  
-  * Lock the camera to **one side of the line of action** across all shots (including OTS and reverse OTS pairs) so Character A stays `frame-left` and Character B stays `frame-right`.  
-  * Ensure character travel vectors, doorway/prop placements, and sun-shadow angles align across adjacent clips—never flip sun direction from frame-left to frame-right within the same scene.  
-  * For unoccupied environment master plates, structure framing into `FOREGROUND`, `MIDGROUND`, and `BACKGROUND` zones (`25°–30°` slight top-down angle) and enforce `No people`.  
-* **Credibility Check:** Fail if `screen_left` / `screen_right` assignments or shadow directions contradict the parent Scene Location Map.
+* **Purpose:** Prevent empty, static, or delayed openings at `0.0s` and isolate generational drift between chained clips.  
+* **Rules:**  
+  1. Specify the exact framing, visible landmarks, and active character/prop positions at `0.0s`.  
+  2. Mandate live motion on frame one (`Every figure is already moving in the first frame: [ongoing micro-actions]`) unless the shot is explicitly an unoccupied environment plate (`No people.`).  
+  3. When chaining from a prior clip's final frame, explicitly bind both the continuity frame reference and canonical entity reference IDs so visual drift does not compound.  
+* **Pass Criteria:** Frame 1 describes active, ongoing motion and immediate spatial readability.
 
----
+## Skill 05: `FORMAT MODE` & Atomic Timestamped `SHOTS` with `TAIL HOLD`
 
-## Skill 04: Frame-One Readiness & Error-Isolated Chaining (`frame_continuity`)
+* **Purpose:** Replace loose, multi-line shot paragraphs with frame-accurate shot segments, explicit cut markers, camera velocities, exact dialogue timestamps, and a closing hold.  
+* **Rules:**  
+  1. Open `FORMAT MODE` with the exact deterministic rule: `"Timed multishot of [N] shots and [XX.X] seconds. Cuts happen only at the stated points, and the camera does not cut on its own."`  
+  2. Format every shot block header as: `[start]s to [end]s — SHOT [K] · [UPPERCASE SHOT TITLE]`  
+  3. Inside each shot, specify:  
+     * Shot scale, camera angle/height, prime `FOV` (`[XX]°`), focus depth, camera move with exact velocity (`[V] km/h`), and `"with no drift mid-segment"`.  
+     * Sub-second action beats (`At [X.X]s...`).  
+     * Dialogue lines (max **1–3 short turns per shot**) with exact second cues and delivery tags: `[X.X]s — [SPEAKER] ([delivery cue]): "[Exact scripted line.]"`  
+  4. Separate every shot with an explicit cut marker on its own line: `[X.X]s HARD CUT` (or `INSERT CUT` / `REVERSE CUT`).  
+  5. End the final shot with an explicit continuous hold block: `[T_end - 1.0]s to [T_end]s — TAIL HOLD (same shot, continuous)` detailing held expressions/poses and `"there is no new dialogue"`.  
+* **Pass Criteria:** Every spoken line has a second timestamp; every camera move has a velocity (`km/h`) or static lock; a `TAIL HOLD` closes the clip.
 
-* **Goal:** Eliminate empty establishing frames, delayed character reveals, and compounding visual drift across chained clips.  
-* **Deterministic Rules:**  
-  * Open `0.0s` (`FIRST FRAME / BLOCKING`) immediately on active characters, props, and ongoing micro-motion (`Everyone is already moving in the first frame`).  
-  * Never open character narrative clips with blank frames or delayed entrances unless explicitly scripted as an unoccupied environment plate.  
-  * When chaining `clip[n]` from `clip[n-1]`'s last frame, pass **both** the last-frame reference and the canonical character/environment reference IDs to anchor identity and prevent generational drift.  
-  * For continuous non-cut transitions (e.g., crane rise through a sun-flare bloom into a close reveal), lock both `START FRAME` (`0.0s`) and `END FRAME` (`end_sec`) and hold steady for `0.2s–1.4s`.  
-* **Credibility Check:** Fail if `0.0s` lacks any required active subject or if a chained clip omits canonical design anchors.
+## Skill 06: Shot-by-Shot `OPTICS` & Rectilinear Anti-Drift Lock
 
----
+* **Purpose:** Map every individual shot to a dedicated prime lens field of view (`FOV`) instead of applying a single blanket FOV across an entire multi-shot sequence.  
+* **Rules:**  
+  1. List every shot number explicitly with its diagonal `FOV` and depth-of-field character:  
+     * `84°`: Extreme wide / aerial crane establishing shot (deep focus).  
+     * `63°`: Wide dynamic tracking shot or multi-subject physical tableau.  
+     * `47°`: Standard normal two-shot, medium shot, over-the-shoulder (OTS), or flat frontal title card.  
+     * `29°`: Short telephoto medium close-up, OTS reaction, or detail/thought insert (shallow focus).  
+     * `18°`: Tight emotional/reaction close-up (very shallow focus).  
+     * `12°`: Macro insert or long-telephoto compressed POV.  
+  2. Close the `OPTICS` section with the mandatory lock: `"Each shot is a clean rectilinear prime with no drift mid-segment and natural motion blur on the running shots."` (Adjust motion blur clause if no running occurs).  
+* **Pass Criteria:** 100% of shots in `SHOTS` are explicitly accounted for by number in `OPTICS`.
 
-## Skill 05: Atomic Shot Segmentation & Cut Grammar (`shot_pacing_cuts`)
+## Skill 07: Dedicated `CAMERA` Operator & Height Specification
 
-* **Goal:** Prevent crowded multi-line shots, rushed lip-sync, and skipped actions by decomposing beats into atomic timed shots.  
-* **Deterministic Rules:**  
-  * **De-crowding Rule:** Limit shots to **1–2 dialogue turns** within **2.0s–5.0s**. Extend to **5.0s–8.0s** only for continuous physical choreography (kneeling, prop handoff, timed exit).  
-  * Separate shots exclusively with explicit cut markers: `HARD CUT`, `REVERSE CUT`, or `INSERT CUT`.  
-  * Enforce the global constraint: `Cuts happen only at the stated points, and the camera does not cut on its own.`  
-  * End every sequence with a **0.5s–1.4s** tail hold (`no new dialogue or new action`).  
-  * **Special Sequence Archetypes:**  
-    * *Imagination / Vignette Insert:* Top-down isolated vignette (`30%` edge darkening) with exact second timestamps for visual state changes (e.g., items disappearing one by one).  
-    * *Animated Title Card:* Two-shot frontal setup (`0.0s–3.0s` surface/scroll unfurls blank; `3.0s–8.0s` exact locked title text, flourishes, and corner illustrations animate on timestamps, followed by a static hold).  
-* **Credibility Check:** Fail if a single shot contains $\geq 3$ rapid back-and-forth dialogue lines without a cut or if shot timestamps overlap/gap.
+* **Purpose:** Control physical camera elevation (`m`), operator positioning, movement motivation, and highlight roll-off in a standalone section.  
+* **Rules:**  
+  1. Define operator side and axis (`The operator stays on the [shadow/open] side of the [set], with the camera axis [direction]`).  
+  2. Specify exact camera elevations in meters per shot group:  
+     * High crane (`[25°–30°]` downward tilt from above structure height)  
+     * Adult eye level (`~1.5 m`)  
+     * Child eye level (`~1.0 m–1.1 m`)  
+     * Small animal / ground-seated eye level (`~0.3 m–0.4 m`)  
+     * Top-down vertical insert (`90°` downward)  
+  3. State movement motivation (`All camera moves are smooth and motivated by the characters`) and tonal roll-off (`The tonal look is soft, with gentle highlight roll-off on sunlit surfaces`).  
+* **Pass Criteria:** Numeric camera heights (`m`) and operator side rules are explicitly stated.
 
----
+## Skill 08: `PERFORMANCE` Choreography, Eye-Lines & Catch-Lights
 
-## Skill 06: Optical FOV, Speed & Anti-Drift Camera Grammar (`optics_camera`)
+* **Purpose:** Direct subtle, readable character animation through silhouette poses, secondary motion, eye-line geometry, and anticipation beats.  
+* **Rules:**  
+  1. Require clear poses and continuous **secondary motion** (`hair bounce`, `ear flop`, `tail follow-through`, `fabric/fringe sway`).  
+  2. Map exact **eye-line targets** per character across the sequence (`[Entity A] looks at [target 1] then [target 2]`).  
+  3. Mandate living eyes with directional catch-lights (`Both have living eyes with warm catch-lights from the light source at [direction]`).  
+  4. Enforce anticipation timing (`Comic/dramatic timing is crisp: each line comes after a small anticipation beat`).  
+* **Pass Criteria:** Eye-line targets, secondary motion elements, and directional eye catch-lights are all present.
 
-* **Goal:** Enforce deterministic lens perspective, camera height, and motion rates while eliminating unintended camera wandering.  
-* **Deterministic Rules:**  
-  * Assign an exact diagonal `FOV` per shot from the canonical prime set:  
-    * `84° FOV`: Extreme wide / crane establishing (deep focus, rectilinear straight lines).  
-    * `63° FOV`: Wide / multi-character comic tableau / dynamic lane framing.  
-    * `47° FOV`: Standard normal (dialogue medium shots, OTS pairs, profile two-shots, frontal title cards).  
-    * `29° FOV`: Short telephoto (shallow-focus close-ups, OTS reactions, hand/vignette inserts).  
-    * `18° FOV`: Tight close-up (very shallow focus for intense emotion or gasps).  
-    * `12° FOV`: Macro insert or compressed long-telephoto POV.  
-  * Specify camera height (`rooftop crane`, `adult standing eye height`, `child eye level 1.0–1.1 m`, `kneeling shared eye level`, `animal height 0.3–0.4 m`, `top-down`).  
-  * Quantify camera motion in `km/h` (`0.3–0.5 km/h` slow push-in, `2.0 km/h` pan/crane/boom, `3.0–9.0 km/h` tracking) and append `with no drift mid-segment` to every shot.  
-  * Timestamp optical focus pulls (`rack focus` at exact seconds) and brief handheld POV sway (`~2 cm` bob at `4 km/h`).  
-* **Credibility Check:** Fail if any shot lacks an explicit `FOV`, camera height, or `no drift mid-segment` lock.
+## Skill 09: Quantified `PHYSICS`, Material Texture & Contact Shadows
 
----
+* **Purpose:** Ground stylized 3D motion with measurable settling times, surface imprints, prop surface physics, atmospheric particulates, and contact shadows.  
+* **Rules:**  
+  1. Quantify particulate settling (`Footwear kicks up small puffs of [material] dust that settle within 1 second`).  
+  2. Specify ground contact and fur/cloth response (`Paws/feet leave light prints and fur/fabric ripples with each landing`).  
+  3. Define prop mass and surface finish (`Cloth/container swings with real weight`, `surface glaze is thick and glossy`, `embers flicker and steam rises`, `paper flexes and settles flat`).  
+  4. Specify floating air particles and directional drift (`[Particles] drift slowly through the light, and smoke rises gently and leans slightly [screen direction]`).  
+  5. Mandate ground contact shadows (`Every figure casts a soft contact shadow on the ground`).  
+* **Pass Criteria:** Dust settling time (`1 second`), prop surface/mass physics, and soft contact shadows are explicitly specified.
 
-## Skill 07: Prop State, Occlusion & Relative Scale Machine (`prop_state_machine`)
+## Skill 10: Kelvin-Locked `LIGHTING`, Haze % & Depth Visibility
 
-* **Goal:** Prevent props from resizing, self-repairing, multiplying, or exposing concealed items prematurely.  
-* **Deterministic Rules:**  
-  * Track explicit prop state enums on every shot:  
-    * *Containers:* `closed_knotted`, `open_exact_count_N`, `covered_opaque_linen_only`.  
-    * *Broken/Mechanical Props:* `handheld_scale_3_wheels_1_loose_in_dust` (explicitly forbid self-repair or full-size vehicle scaling).  
-    * *Scrolls/Title Cards:* `rolled_shut`, `unfurled_blank`, `revealed_complete_exact_text`.  
-  * Anchor prop dimensions to character anatomy (`fits across two cupped hands, width equal to character's shoulders, wheels smaller than palm`).  
-  * Enforce strict occlusion: during `closed` or `covered` states, explicitly lock that concealed items remain **100% hidden from view**.  
-* **Credibility Check:** Fail if concealed items are described as visible in a `closed`/`covered` shot or if title-card wording varies from the locked script string.
+* **Purpose:** Prevent cross-cut lighting flips by locking key-light direction, color temperature (`K`), bounce fill, practical sources, haze density (`%`), and depth visibility distance (`m`).  
+* **Rules:**  
+  1. Lock key light across all shots: `"Warm [time-of-day] light comes from [direction, e.g., high frame-right] at [XXXX]K, kept identical across all [N] shots."`  
+  2. Define bounce fill, shadow edge quality, and practical lights (`Soft warm bounce comes off [surfaces], soft-edged shadows fall across [ground], and [practical source] gives a warm practical glow on [screen side]`).  
+  3. Quantify atmospheric haze and depth visibility: `"Dry/ambient haze holds at [XX]% density with faint [dust/mist] visible at [XX] meters depth."`  
+  4. Lock subject exposure (`Faces are lit evenly and gently, with exposure balanced for sunlit surfaces`).  
+* **Pass Criteria:** Exact Kelvin (`K`), key direction, haze `%`, and visibility distance (`m`) are present and identical across shots.
 
----
+## Skill 11: Material-Driven `COLOR GRADE` & Accent Hierarchy
 
-## Skill 08: Motivated Acting & Eye-Line Choreography (`acting_eyelines`)
+* **Purpose:** Anchor scene color harmony in physical surface materials, cool/warm contrast, and specular highlight priority.  
+* **Rules:**  
+  1. Define primary architectural and ground material hues (`[Wall material] glows [hue 1] and [hue 2], [ground] is [hue 3], [stone/trim] is [hue 4]`).  
+  2. Name the **cool color accent** contrasting against warm surroundings (`[Garment/prop color] is the cool accent against the warm earth`).  
+  3. Name character midtones (`[Fur/skin/tunic hues]`).  
+  4. Name the **brightest focal highlight** whenever visible (`[Hero prop] is the brightest [hue] in each frame it appears in`).  
+  5. Define overall contrast curve (`The grade is warm and painterly with soft contrast`).  
+* **Pass Criteria:** Background hues, cool accent, midtones, and brightest focal highlight are all explicitly defined.
 
-* **Goal:** Generate sincere, readable character acting without fourth-wall breaks or exaggerated cartoon mugging.  
-* **Deterministic Rules:**  
-  * Define an explicit **eye-line sequence** per beat (e.g., eyes check target object $\rightarrow$ listener's face $\rightarrow$ escape path $\rightarrow$ back to object).  
-  * Precede spoken lines with **0.2s–1.4s** of physical anticipation (thumb rubbing cloth, breath catch, swallow, head tilt, shoulder slump, or blink burst).  
-  * Ground comedic moments in **deadpan stillness** (`both hold perfectly still from 19.0s to 20.4s`) rather than winking at the camera.  
-  * Specify living eyes with directional sun catch-lights and staggered group reactions (`never moving in perfect sync`).  
-* **Credibility Check:** Fail if acting descriptions rely on abstract adjectives (`acts sad`) instead of observable physical cues and eye-lines.
+## Skill 12: Layered `AUDIO` Bed, Timestamped SFX/Score & Lip-Sync Lock
 
----
+* **Purpose:** Structure audio into a continuous ambient bed, timestamped foley/score events, and strict lip-sync attribution without repeating voice profiles.  
+* **Rules:**  
+  1. Define the continuous **`Ambient bed throughout:`** (environmental animals, practical fire/water crackle, distant background activity, footsteps, material rustles).  
+  2. List **timestamped score cues and foley SFX** per shot (`A gentle music sting starts at [X.X]s`, `footsteps stop at [X.X]s`, `gasp at [X.X]s with musical sting`).  
+  3. Close with the mandatory lip-sync lock: `"Dialogue is spoken only by the speaker named at each timestamp, with the speaker's lips moving in sync with their line."`  
+* **Pass Criteria:** Continuous ambient bed, timestamped SFX/score cues, and lip-sync lock are present; full vocal bios are not duplicated from `ACTIVE REFERENCES`.
 
-## Skill 09: Physical Mass, Contact & Micro-Motion (`physics_motion`)
+## Skill 13: Tactile `STYLE` & Deterministic `OUTPUT SETTINGS`
 
-* **Goal:** Ground stylized 3D characters and props in realistic weight, surface contact, and environmental micro-motion.  
-* **Deterministic Rules:**  
-  * Specify ground contact mechanics: heel-to-toe weight transfer, soft contact shadows on packed earth, and small dust puffs that lift and **settle within 1 second**.  
-  * Define material physics: woven basket mass and bob, folded linen shape retention, fabric compression under fingers, paper flex/ripple on unrolling, and ink drying from wet gloss to matte.  
-  * Include continuous secondary motion: hair bounce, shawl fringe sway, ear/tail follow-through, chewing animals, flickering oven embers, rising steam, and drifting straw/flour motes.  
-* **Credibility Check:** Fail if prop transfers or character locomotion omit contact, weight, or settling behavior.
+* **Purpose:** Lock rendering aesthetic, material tactility, resolution, aspect ratio, frame rate, playback speed, and exact runtime.  
+* **Rules:**  
+  * **`STYLE`:** `"High-end 3D stylized animated feature: stylized yet grounded characters with soft rounded forms, and tactile [list 5–6 scene materials: clay, stone, reed, linen, fur, wood] textures. The look has global illumination, cinematic depth of field and a warm painterly finish."`  
+  * **`OUTPUT SETTINGS`:** `"16:9, 4K, 24 fps, real-time speed in every shot, [XX.X] seconds total."`  
+* **Pass Criteria:** Both `STYLE` (with tactile material list) and `OUTPUT SETTINGS` (with exact total duration) are present.
 
----
+## Skill 14: Seven-Point `POSITIVE LOCKS` & `NEGATIVE / AVOID` Guardrails
 
-## Skill 10: Lighting Invariance & Material Color Grade (`lighting_color`)
+* **Purpose:** Enforce non-negotiable visual, spatial, prop, lighting, and dialogue invariants at the end of every prompt.  
+* **Rules:**  
+  1. Include all **7 mandatory `POSITIVE LOCKS`**:  
+     * **Location & Landmark Lock:** `"The setting is identical to [env_ref_id] in every shot: [left landmarks] frame-left, [foreground landmark] in the foreground, [right landmarks] frame-right."`  
+     * **Protagonist Wardrobe Lock:** `"[Protagonist] wears [exact layered outfit & accessories] in every shot."`  
+     * **Companion Anatomy Lock:** `"[Companion] stays a natural [unclothed/attired] [species] in the same [exact markings/colors] in every shot."`  
+     * **Hero Prop & Count Lock:** `"The [container/prop] is always [material/color] and holds/has exactly [N] [items/parts]"` (plus visibility state lock: visible only in specified open/insert shots; hidden/closed in all others).  
+     * **Key Light & Kelvin Lock:** `"The light source stays [direction] at [XXXX]K in every shot."`  
+     * **Screen Direction Lock:** `"Screen direction stays the same: [exact travel vectors per shot]."`  
+     * **Speaker Attribution Lock:** `"Each line is spoken only by the named character."`  
+  2. Include **`NEGATIVE / AVOID`** guardrails blocking: autonomous cuts, mid-segment camera drift, duplicate/twin characters, unscripted background people (when locked), self-repairing broken props, period anachronisms, modern objects/wires/signage, 2D flat/anime/photoreal live-action drift, harsh noon light, blown highlights, subtitles, captions, logos, and watermarks.
 
-* **Goal:** Lock key light direction, color temperature, atmospheric haze, and material palette across all shots in a scene.  
-* **Deterministic Rules:**  
-  * Maintain identical key-light direction (`warm morning sun from high frame-right`), Kelvin temperature (`4200K`), warm clay/limestone bounce fill, and practical ember glows across every real-world shot in a scene.  
-  * Specify atmospheric haze density (`15%` standard morning haze; `25%` in compressed `12° FOV` long-telephoto POV; `10%` $\rightarrow$ `30%` $\rightarrow$ `20%` during golden-hour flare transitions).  
-  * Permit Kelvin shifts (`4800K` $\rightarrow$ `3200K`) only during explicit time-of-day transitions or isolated dream vignettes (`dreamy golden top-light with 30% vignette`).  
-  * Define color grading through tactile materials (ochre earth, pale tan clay, creamy limestone, cool indigo/slate fabric accents, golden amber highlights) with soft contrast and gentle highlight roll-off.  
-* **Credibility Check:** Fail if key-light angle or Kelvin value shifts unmotivated between consecutive shots.
-
----
-
-## Skill 11: Timestamped Dialogue, Foley & Score Layering (`audio_sync`)
-
-* **Goal:** Synchronize dialogue, foley, and score cues to exact second marks for clean audio-visual alignment.  
-* **Deterministic Rules:**  
-  * Format every spoken line with an exact second offset and delivery tag: `2.7s — SPEAKER (delivery): "Exact scripted words."`  
-  * Enforce word-for-word, in-order dialogue fidelity with synced lip movement on the named speaker only.  
-  * Structure audio into three explicit layers:  
-    1. *Ambient Bed:* Continuous environmental sound with exact `%` dips during intimate beats (`softens to 50%` or `dips to near silence`).  
-    2. *Timestamped Foley/SFX:* Specific action sounds tied to visual timestamps (`footsteps`, `paw pats`, `wooden wheel clack`, `wicker thud`, `quill ink strokes`).  
-    3. *Score Cues:* Explicit musical swells, plucks, or chimes at exact seconds—or an explicit `no background music` lock when silent underscore is required.  
-* **Credibility Check:** Fail if dialogue lines lack second offsets or if unscripted dialogue/narration is introduced.
-
----
-
-## Skill 12: Automated Credibility & Token Linter (`credibility_linter`)
-
-* **Goal:** Validate every compiled JSON prompt against token budgets and cross-shot consistency rules before video generation.  
-* **Deterministic Rules:**  
-  * **Token Audit:** Verify that static scene-level blocks are inherited rather than duplicated across clips, keeping per-clip payloads concise and high-signal.  
-  * **Cross-Shot Audit:** Verify monotonic timestamps, valid cut markers (`HARD CUT`, `REVERSE CUT`, `INSERT CUT`), consistent `FOV`/height/anti-drift locks, invariant `screen_left`/`screen_right` geography, matching `4200K` sun axis, and valid prop occlusion states.  
-  * **Guardrail Injection:** Ensure every compiled prompt includes both `POSITIVE LOCKS` and `NEGATIVE / AVOID` constraints (forbidding autonomous cuts, mid-segment drift, duplicate characters, anachronisms, 2D/live-action style drift, and unscripted text/subtitles/logos/watermarks).
----
-
+&nbsp;

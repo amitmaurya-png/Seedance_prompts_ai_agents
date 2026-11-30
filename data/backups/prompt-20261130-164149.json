@@ -1,0 +1,1268 @@
+{
+  "source": "/Users/amitmaurya/Documents/Seedance_prompts_ai_agents/data/TSL_teaser.pdf",
+  "skills": [
+    "cinedance-director",
+    "acting-system",
+    "stylized-3d-film-director"
+  ],
+  "clip_count": 12,
+  "total_seconds": 123,
+  "clips": [
+    {
+      "id": "clip-01",
+      "scene": "EXT. MIRI’S VILLAGE — MORNING",
+      "scene_number": 1,
+      "source": [
+        "s1-1"
+      ],
+      "duration_seconds": 12,
+      "api_params": {
+        "model": "dreamina-seedance-2-0-260128",
+        "ratio": "16:9",
+        "duration": 12,
+        "return_last_frame": true
+      },
+      "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+      "references": [
+        {
+          "n": 1,
+          "role": "MIRI character reference"
+        },
+        {
+          "n": 2,
+          "role": "NIM character reference"
+        },
+        {
+          "n": 3,
+          "role": "COURTYARD_CHILDREN children group reference"
+        },
+        {
+          "n": 4,
+          "role": "SABA's COURTYARD scene reference"
+        }
+      ],
+      "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 4)",
+      "shot_details": [
+        {
+          "title": "Village morning opens",
+          "seconds": 3,
+          "continuity": "",
+          "action": "Warm sunlight spills over a small ancient village. Clay homes. Woven baskets.",
+          "dialogue": []
+        },
+        {
+          "title": "Morning work in the lane",
+          "seconds": 3,
+          "continuity": "",
+          "action": "Goats nosing through straw. A baker pulls flatbread from a clay oven.",
+          "dialogue": []
+        },
+        {
+          "title": "Miri and Nim run through the lane",
+          "seconds": 3,
+          "continuity": "",
+          "action": "Children dart between adults carrying water jars and bundles of reeds.\nMIRI runs through the lane with NIM at her heels.",
+          "dialogue": []
+        },
+        {
+          "title": "Nim guesses what Miri carries",
+          "seconds": 3,
+          "continuity": "",
+          "action": "Nim bounds lightly, oversized ears bouncing, nose twitching.\nMiri clutches a small cloth bundle close to her chest.",
+          "dialogue": [
+            {
+              "character": "NIM",
+              "line": "Is it bread?",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "MIRI",
+              "line": "No.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "NIM",
+              "line": "Is it meat?",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "MIRI",
+              "line": "No.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "NIM",
+              "line": "Is it bread pretending not to be bread?",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        }
+      ],
+      "audio": {
+        "ambience": "warm morning village ambience; no music",
+        "sfx": [
+          "goats nosing straw",
+          "clay oven scrape",
+          "children running footsteps",
+          "water jars and reed bundles shifting",
+          "Nim's light bounding steps"
+        ]
+      },
+      "constraints": [
+        "One camera move per shot",
+        "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+        "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+        "Each character appears only once; no duplicate or twin characters",
+        "End on a calm, held frame with no new action in the final second",
+        "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark"
+      ],
+      "continuity": {
+        "mode": "new_scene",
+        "previous_clip": null
+      },
+      "prompt": "SCENE CONTEXT\nA warm village morning introduces the lane, the working villagers, and Miri (@Image 1) running with Nim (@Image 2) while she protects a small cloth bundle from his hungry guesses.\n\nACTIVE REFERENCES\nMiri (@Image 1): 9-year-old village girl, small wiry body, alert practical face, guarded hands, carrying a small cloth bundle tight to her chest. 100% matches the reference.\nNim (@Image 2): small quick-bodied village companion creature with oversized ears, twitching nose and springy toe-first limbs, hungry but loyal to Miri. 100% matches the reference.\nCourtyard children (@Image 3): village children group reference for background children only, one group with no duplicates of Miri or Nim.\nVillage courtyard and lane (@Image 4): ancient clay village geography, homes, baskets, lane, warm morning atmosphere and materials.\n\nLOCATION MAP\nThe lane runs from background screen-left toward foreground screen-right. Clay homes and a clay oven sit along screen-left. Woven baskets and reed bundles sit along screen-right. Morning sun comes from upper screen-left, casting soft long shadows toward screen-right. Miri and Nim travel screen-left to screen-right through the lane. Adults and children remain background and midground only.\n\nFIRST FRAME AND SPATIAL BLOCKING\nShot 1 first frame contains the village lane immediately: clay homes, woven baskets, warm sunlight, no empty abstract frame. Shot 2 first frame contains goats, straw and the baker at the clay oven. Shot 3 first frame contains Courtyard children (@Image 3) crossing the lane while Miri (@Image 1) is already visible midground, running screen-left to screen-right, with Nim (@Image 2) one body-length behind her. Shot 4 first frame contains Miri and Nim in the same lane direction; Miri holds the bundle against her sternum with both hands, Nim bounds at her heels, his eyes tracking her hands.\n\nFORMAT MODE\nControlled multi-shot sequence, 4 shots in order: 3 seconds, 3 seconds, 3 seconds, 3 seconds. HARD CUTS only. One camera move per shot.\n\nOPTICS\nShots 1 and 2 use 84° diagonal field of view, classic wide-angle lens character, camera 1 to 1.5 meters from the nearest foreground object, environment visible to the frame edges, deep readable spatial context, straight lines stay rectilinear, no fisheye curve. Shots 3 and 4 use 47° diagonal field of view, standard normal lens character, natural human-eye perspective, zero obvious distortion, natural face and body proportions, background readable but not exaggerated.\n\nCAMERA AND SHOTS\n0:00 to 0:03 — Village morning opens. Wide warm view of the small ancient village. Camera makes one slow lateral drift along the lane, showing clay homes and woven baskets. No main character reveal yet.\n0:03 to 0:06 — Morning work in the lane. Camera holds low near straw height with one gentle push toward the baker pulling flatbread from the clay oven while goats nose through straw in the foreground.\n0:06 to 0:09 — Miri and Nim run through the lane. Camera tracks right at child chest height, keeping Miri screen-center and Nim lower screen-right behind her. Children dart between adults carrying water jars and bundles of reeds; they never block Miri and Nim completely.\n0:09 to 0:12 — Nim guesses what Miri carries. Camera tracks beside them at waist height. Nim says exactly: Is it bread? Miri answers exactly: No. Nim says exactly: Is it meat? Miri answers exactly: No. Nim says exactly: Is it bread pretending not to be bread? End on a calm held frame for the final second with Miri still clutching the bundle and Nim still watching it.\n\nACTING\nMiri (@Image 1) runs with a market-sparrow scamper: short quick steps, shoulders forward, elbows tucked, both hands protecting the cloth bundle before her mouth answers. Her objective is to keep the contents private while moving through the busy lane; her eyes make fast micro-saccades between Nim, the bundle, and gaps in the crowd, then drop when she says each clipped No. Her thumb rubs the cloth edge as she calculates what revealing it may cost. Nim (@Image 2) is pulled forward by appetite but keeps checking Miri’s face for permission. His ears lift before each food guess, his nose twitches only toward the hidden bundle, and his wet eyes dart between her hands and her face. His comedy is serious conviction, not random mugging; after the final question he holds a small formal stillness with one live nose twitch.\nForbidden readings: Miri is not greedy or carefree; she protects the bundle. Nim is not a generic hyperactive mascot; scent, ears and toe-weight lead him. No duplicate Miri, no duplicate Nim.\n\nPHYSICS\nFeet contact the dusty lane with real heel-to-toe and toe-push motion. Nim’s ears lag and catch up half a beat after each bounce. Cloth bundle compresses under Miri’s fingers and shifts with her running. Water jars, reed bundles, straw and flatbread have weight and contact. Goats push straw with noses; nothing floats or teleports.\n\nLIGHTING\nWarm morning sunlight from upper screen-left, soft global illumination, gentle natural light, clay walls bouncing warm fill onto faces. Keep the same sun direction throughout all shots. No flat studio lighting, no harsh noon light.\n\nSTYLE\nWarm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy\n\nAUDIO\n- Voices: Nim (@Image 2) speaks with voice text: \"A small young animal companion with a bright, boyish village accent. Reedy nimble tenor; quick precise delivery with mock-formal pauses; playful and hungry, softening into careful quiet when Miri is ashamed.\" Miri (@Image 1) speaks with voice text: \"A 9-year-old village girl with a clear local child accent. Bright high voice; quick practical delivery with clipped little arguments; confident when counting rules, shrinking into shorter, breathier answers when her conscience catches up.\"\n- no background music.\n- Sound effects: <warm morning village ambience>, <goats nosing straw>, <clay oven scrape>, <children running footsteps>, <water jars and reed bundles shifting>, <Nim’s light bounding steps>.\n\nPOSITIVE CONSTRAINTS\nRender everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style. Faces and body proportions stay stable without deformation. Movements are slow, natural and smooth, with no stutter or flicker. Each character appears only once. Subtitle-free image: no generated text, no logo, no watermark."
+    },
+    {
+      "id": "clip-02",
+      "scene": "EXT. MIRI’S VILLAGE — MORNING",
+      "scene_number": 1,
+      "source": [
+        "s1-2"
+      ],
+      "duration_seconds": 12,
+      "api_params": {
+        "model": "dreamina-seedance-2-0-260128",
+        "ratio": "16:9",
+        "duration": 12,
+        "return_last_frame": true
+      },
+      "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+      "references": [
+        {
+          "n": 1,
+          "role": "MIRI character reference"
+        },
+        {
+          "n": 2,
+          "role": "NIM character reference"
+        },
+        {
+          "n": 3,
+          "role": "SABA's COURTYARD scene reference"
+        },
+        {
+          "n": 4,
+          "role": "last frame of clip-01 (continuity reference)"
+        }
+      ],
+      "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 3)",
+      "shot_details": [
+        {
+          "title": "Miri opens the bundle",
+          "seconds": 5,
+          "continuity": "Continue the same moment from @Image 4: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri still holds the small cloth bundle; Nim is still at her heels.",
+          "action": "MIRI stops beside a low wall and peeks inside the bundle. Three small HONEY-DATE CAKES gleam in the cloth.",
+          "dialogue": []
+        },
+        {
+          "title": "Nim beholds the cakes",
+          "seconds": 7,
+          "continuity": "Three small HONEY-DATE CAKES are still visible in the cloth.",
+          "action": "Nim gasps as though beholding treasure.",
+          "dialogue": [
+            {
+              "character": "NIM",
+              "line": "It is better than bread.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "MIRI",
+              "line": "Ima made them for after chores.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "NIM",
+              "line": "How many chores?",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "MIRI",
+              "line": "One.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "NIM",
+              "line": "And how many cakes?",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "MIRI",
+              "line": "Three.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "NIM",
+              "line": "A perfect arrangement. Let no one disturb it.",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        }
+      ],
+      "audio": {
+        "ambience": "warm morning village ambience; no music",
+        "sfx": [
+          "cloth unfolding",
+          "soft sticky cake shift",
+          "Nim gasp",
+          "distant goats",
+          "distant village footsteps"
+        ]
+      },
+      "constraints": [
+        "One camera move per shot",
+        "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+        "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+        "Each character appears only once; no duplicate or twin characters",
+        "End on a calm, held frame with no new action in the final second",
+        "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
+        "Match lighting, positions, props, and character appearance to @Image 4"
+      ],
+      "continuity": {
+        "mode": "continue_scene",
+        "previous_clip": "clip-01",
+        "handoff_image": 4
+      },
+      "prompt": "SCENE CONTEXT\nMiri (@Image 1) stops beside a low wall and opens the cloth bundle, revealing three small honey-date cakes. Nim (@Image 2) treats the discovery like sacred treasure and argues for keeping the perfect arrangement.\n\nACTIVE REFERENCES\nMiri (@Image 1): 9-year-old village girl, small wiry body, alert eyes, guarded hands holding the small cloth bundle. 100% matches the reference.\nNim (@Image 2): small village companion creature with oversized ears, twitching nose, springy limbs and hungry loyalty to Miri. 100% matches the reference.\nVillage courtyard and lane (@Image 3): clay village lane, low wall, warm morning materials and atmosphere.\nContinuity last frame (@Image 4): exact opening image reference for positions, lighting, props and appearance.\n\nLOCATION MAP\nOpen exactly on @Image 4. Miri and Nim are beside a low wall in the village lane. The low wall holds screen-left foreground and midground. The lane recedes toward background screen-left. Clay houses and doorway shapes sit in the background. Morning sun continues from upper screen-left, shadows fall toward screen-right. Miri stands center-left with the bundle at chest height; Nim is lower screen-right at her heels, angled toward the bundle.\n\nFIRST FRAME AND SPATIAL BLOCKING\nThe first visible frame matches @Image 4 exactly: same Miri, same Nim, same cloth bundle, same lighting, same distance, same screen direction. No empty establishing frame. No delayed reveal. Miri remains within 0.5 meter of the low wall. Nim remains within one body-length of Miri, body angled toward her hands, eyes and nose aimed at the bundle.\n\nFORMAT MODE\nControlled multi-shot sequence, 2 shots in order: 5 seconds, 7 seconds. HARD CUT only. One camera move per shot.\n\nOPTICS\nShot 1 uses 47° diagonal field of view, standard normal lens character, camera 3 to 4 meters from Miri, natural human-eye perspective, zero obvious distortion, natural face and body proportions. Shot 2 uses 29° diagonal field of view, short telephoto portrait lens character, camera 4 to 6 meters from Nim and Miri, close framing achieved through lens reach, subject sharp, background softly compressed and gentle, stable flattering proportions.\n\nCAMERA AND SHOTS\n0:00 to 0:05 — Miri opens the bundle. Camera starts on the exact continuity frame and makes one slow push toward Miri’s hands. Miri stops beside the low wall, peeks inside the cloth, and reveals exactly three small honey-date cakes gleaming in the cloth. The cakes remain separate and countable.\n0:05 to 0:12 — Nim beholds the cakes. HARD CUT to Nim low beside Miri’s hands, with the three cakes still visible in the cloth. Nim gasps as though beholding treasure. Nim says exactly: It is better than bread. Miri says exactly: Ima made them for after chores. Nim says exactly: How many chores? Miri says exactly: One. Nim says exactly: And how many cakes? Miri says exactly: Three. Nim says exactly: A perfect arrangement. Let no one disturb it. Final second holds calmly on Nim’s grave little declaration and Miri’s guarded bundle.\n\nACTING\nMiri (@Image 1) wants to confirm the prize and keep control of it. Her hands open the cloth only as much as necessary, then hover ready to close it; her thumb rubs the cloth edge while she counts. She answers Nim with clipped practical certainty, but her eyes reach the cakes before her head admits how much she wants them. Nim (@Image 2) is pulled forward by appetite: ears lift before his head, nose pulses in tiny bursts over the cakes, and his eyes track the three cakes even when his face tries to look ceremonially wise. His gasp is reverent, not chaotic. On the final line, he folds his paws like an oath-taker, pretending self-interest is principle, then checks Miri’s face with a sideways glance.\nForbidden readings: Miri is not showing gleeful greed; generosity already costs her in the hands. Nim does not mug randomly or betray Miri smugly; appetite and loyalty both stay visible.\n\nPHYSICS\nThe cloth unfolds with soft creases and real weight. The sticky cakes shift slightly but do not slide out. Miri’s fingers press small dents into the cloth. Nim’s body leans forward on toe contact; ears settle after his head movement. No floating cakes, no shape morphing, no duplicate cakes.\n\nLIGHTING\nMatch @Image 4 lighting exactly. Warm morning sunlight from upper screen-left, soft global illumination, gentle natural light, warm clay bounce from the wall. The honey-date cakes catch small warm highlights without glowing unnaturally.\n\nSTYLE\nWarm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy\n\nAUDIO\n- Voices: Nim (@Image 2) speaks with voice text: \"A small young animal companion with a bright, boyish village accent. Reedy nimble tenor; quick precise delivery with mock-formal pauses; playful and hungry, softening into careful quiet when Miri is ashamed.\" Miri (@Image 1) speaks with voice text: \"A 9-year-old village girl with a clear local child accent. Bright high voice; quick practical delivery with clipped little arguments; confident when counting rules, shrinking into shorter, breathier answers when her conscience catches up.\"\n- no background music.\n- Sound effects: <warm morning village ambience>, <cloth unfolding>, <soft sticky cake shift>, <Nim gasp>, <distant goats>, <distant village footsteps>.\n\nPOSITIVE CONSTRAINTS\nUse only @Image 1, @Image 2, @Image 3 and @Image 4. Match lighting, positions, props and character appearance to @Image 4 at the opening. Render everything in stylized 3D animation; use references for character and prop design only, not 2D drawing style. Faces and body proportions stay stable. Each character appears only once. Exactly three cakes remain visible when the bundle is open. Subtitle-free image: no generated text, no logo, no watermark."
+    },
+    {
+      "id": "clip-03",
+      "scene": "EXT. MIRI’S VILLAGE — MORNING",
+      "scene_number": 1,
+      "source": [
+        "s1-3"
+      ],
+      "duration_seconds": 10,
+      "api_params": {
+        "model": "dreamina-seedance-2-0-260128",
+        "ratio": "16:9",
+        "duration": 10,
+        "return_last_frame": true
+      },
+      "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+      "references": [
+        {
+          "n": 1,
+          "role": "MIRI character reference"
+        },
+        {
+          "n": 2,
+          "role": "NIM character reference"
+        },
+        {
+          "n": 3,
+          "role": "IMA character reference"
+        },
+        {
+          "n": 4,
+          "role": "LINEN BASKET prop reference"
+        },
+        {
+          "n": 5,
+          "role": "SABA's COURTYARD scene reference"
+        },
+        {
+          "n": 6,
+          "role": "last frame of clip-02 (continuity reference)"
+        }
+      ],
+      "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 5)",
+      "shot_details": [
+        {
+          "title": "Ima appears with linen",
+          "seconds": 10,
+          "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri and Nim remain beside the low wall; the cloth bundle is still in Miri's hands.",
+          "action": "Miri smiles and folds the cloth shut just as IMA appears from the doorway with a basket of folded linen.",
+          "dialogue": [
+            {
+              "character": "IMA",
+              "line": "Miri, take these to Saba Elior, please. His old sleeves are more patch than sleeve.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "MIRI",
+              "line": "Again?",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "IMA",
+              "line": "Again. And if you pass Tav on the way, give him one of the honey cakes.",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        }
+      ],
+      "audio": {
+        "ambience": "warm morning village ambience; no music",
+        "sfx": [
+          "cloth folding shut",
+          "linen basket creak",
+          "doorway movement",
+          "distant village murmur"
+        ]
+      },
+      "constraints": [
+        "One camera move per shot",
+        "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+        "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+        "Each character appears only once; no duplicate or twin characters",
+        "End on a calm, held frame with no new action in the final second",
+        "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
+        "Match lighting, positions, props, and character appearance to @Image 6"
+      ],
+      "continuity": {
+        "mode": "continue_scene",
+        "previous_clip": "clip-02",
+        "handoff_image": 6
+      },
+      "prompt": "SCENE CONTEXT\nMiri (@Image 1) closes the cakes away just as Ima (@Image 3) appears with a basket of folded linen and gives her an errand with one difficult instruction.\n\nACTIVE REFERENCES\nMiri (@Image 1): 9-year-old village girl, small wiry body, guarded hands holding a small cloth bundle. 100% matches the reference.\nNim (@Image 2): small quick village companion creature with oversized ears and hungry, loyal attention. 100% matches the reference.\nIma (@Image 3): mid-30s village woman, strong work-body, steady maternal warmth, carrying a linen basket. 100% matches the reference.\nLinen basket (@Image 4): prop reference for basket shape, scale, woven material and folded linen.\nVillage courtyard and lane (@Image 5): clay lane, low wall, doorway and morning village setting.\nContinuity last frame (@Image 6): exact opening image reference for Miri, Nim, bundle, lighting and positions.\n\nLOCATION MAP\nOpen exactly on @Image 6. The low wall is screen-left. Miri stands center-left beside it, facing slightly screen-right. Nim is low near Miri’s feet on screen-right, body angled toward the bundle. A house doorway sits background screen-right. Ima enters from that doorway with the linen basket held at waist height. Morning sun comes from upper screen-left and keeps the same shadow direction toward screen-right.\n\nFIRST FRAME AND SPATIAL BLOCKING\nThe first visible frame matches @Image 6 exactly: Miri and Nim beside the low wall, cloth bundle in Miri’s hands, same lighting and appearances. Ima is visible at the doorway from the start or appears within the doorway in the same first composition, not from a new unrelated location. Miri stays within 0.5 meter of the low wall. Ima remains 1.5 to 2 meters from Miri at the doorway, body facing Miri. Nim remains beside Miri, eyes alternating between Miri’s hands and Ima.\n\nFORMAT MODE\nSingle continuous take, 10 seconds. One camera move only.\n\nOPTICS\n47° diagonal field of view, standard normal lens character, camera 3 to 5 meters from the group, natural human-eye perspective. Zero obvious distortion, natural face and body proportions, comfortable depth of field, background doorway readable but not exaggerated. No extreme wide distortion, no telephoto compression.\n\nCAMERA\nCamera at child chest height, three-quarter angle from the lane side. Miri holds center-left, Ima holds screen-right doorway, Nim stays lower screen-right near Miri. Camera makes one slow settling push toward the triangle of Miri, Ima and the bundle, keeping all three readable.\n\nACTION TIMING\n0:00 to 0:02 — Miri smiles privately and folds the cloth shut over the three cakes. The cakes disappear inside the cloth but the bundle stays in her hands.\n0:02 to 0:06 — Ima steps into the doorway space with the linen basket of folded linen. Ima says exactly: Miri, take these to Saba Elior, please. His old sleeves are more patch than sleeve.\n0:06 to 0:07 — Miri clutches the bundle first, then looks up. Miri says exactly: Again?\n0:07 to 0:10 — Ima steadies the basket handle and answers without scolding. Ima says exactly: Again. And if you pass Tav on the way, give him one of the honey cakes. End on a calm held frame with Miri’s hands tightening around the bundle.\n\nACTING\nMiri (@Image 1) begins with secret satisfaction, closing the cloth as if locking away safety. When Ima names the errand, Miri’s hands protect the bundle before she answers; her shoulders become smaller, her eyes reach Ima a beat before her head turns, and her clipped Again? comes from a loss calculation, not defiance. Nim (@Image 2) stays physically light but the bounce shrinks when adult instruction enters; one ear dips, eyes flick from Ima to the bundle, and his nose gives a tiny food-triggered pulse that he tries to hide. Ima (@Image 3) teaches by work-body and steadiness: she squares the basket handle before instruction, weight settled through her feet, voice firm but warm. Her gaze checks Miri’s hands as much as her face; she leaves the choice alive instead of forcing it.\nForbidden readings: Ima is not a scolding moral authority. Miri is not a greedy brat. Nim is not an uncontrolled mascot. No one overacts guilt with huge grimaces.\n\nPHYSICS\nCloth folds with weight and layered creases. The basket matches @Image 4 and hangs with believable mass from Ima’s hands; folded linen compresses and shifts slightly. Feet stay grounded on the lane. Hands contact props continuously and consistently.\n\nLIGHTING\nMatch @Image 6 lighting exactly. Warm morning sunlight from upper screen-left, soft global illumination, gentle natural light, warm bounce from clay walls and low wall. Ima’s doorway side remains softly lit by bounced morning light, not flat studio light.\n\nSTYLE\nWarm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy\n\nAUDIO\n- Voices: Ima (@Image 3) speaks with voice text: \"A woman in her mid-30s with a warm village accent. Low mezzo voice with a soft work-worn texture; measured, practical delivery; gently firm in ordinary instruction, becoming quieter and more intimate when a child exposes fear.\" Miri (@Image 1) speaks with voice text: \"A 9-year-old village girl with a clear local child accent. Bright high voice; quick practical delivery with clipped little arguments; confident when counting rules, shrinking into shorter, breathier answers when her conscience catches up.\"\n- no background music.\n- Sound effects: <warm morning village ambience>, <cloth folding shut>, <linen basket creak>, <doorway movement>, <distant village murmur>.\n\nPOSITIVE CONSTRAINTS\nUse only @Image 1, @Image 2, @Image 3, @Image 4, @Image 5 and @Image 6. Match opening lighting, positions, props and character appearance to @Image 6. Render everything in stylized 3D animation; use reference images for character and prop design only, not for 2D drawing style. Faces and body proportions stay stable without deformation. Each character appears only once. Subtitle-free image: no generated text, no logo, no watermark."
+    },
+    {
+      "id": "clip-04",
+      "scene": "EXT. MIRI’S VILLAGE — MORNING",
+      "scene_number": 1,
+      "source": [
+        "s1-4"
+      ],
+      "duration_seconds": 8,
+      "api_params": {
+        "model": "dreamina-seedance-2-0-260128",
+        "ratio": "16:9",
+        "duration": 8,
+        "return_last_frame": true
+      },
+      "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+      "references": [
+        {
+          "n": 1,
+          "role": "MIRI character reference"
+        },
+        {
+          "n": 2,
+          "role": "NIM character reference"
+        },
+        {
+          "n": 3,
+          "role": "IMA character reference"
+        },
+        {
+          "n": 4,
+          "role": "LINEN BASKET prop reference"
+        },
+        {
+          "n": 5,
+          "role": "SABA's COURTYARD scene reference"
+        },
+        {
+          "n": 6,
+          "role": "last frame of clip-03 (continuity reference)"
+        }
+      ],
+      "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 5)",
+      "shot_details": [
+        {
+          "title": "Miri freezes",
+          "seconds": 3,
+          "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Ima is still at the doorway with a basket of folded linen; Miri still holds the cloth bundle.",
+          "action": "Miri freezes.",
+          "dialogue": []
+        },
+        {
+          "title": "Nim freezes too",
+          "seconds": 5,
+          "continuity": "Miri, Nim, Ima, the cloth bundle, and the linen basket are still present.",
+          "action": "Nim freezes too. He slowly turns toward Miri, eyes wide.",
+          "dialogue": [
+            {
+              "character": "NIM",
+              "line": "Perhaps there are two Tavs. We should confirm before making decisions.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "MIRI",
+              "line": "Ima, Tav had a cake yesterday.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "IMA",
+              "line": "And you have three today.",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        }
+      ],
+      "audio": {
+        "ambience": "warm morning village ambience; no music",
+        "sfx": [
+          "sudden pause in footsteps",
+          "small linen basket creak",
+          "distant goats",
+          "soft village air"
+        ]
+      },
+      "constraints": [
+        "One camera move per shot",
+        "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+        "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+        "Each character appears only once; no duplicate or twin characters",
+        "End on a calm, held frame with no new action in the final second",
+        "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
+        "Match lighting, positions, props, and character appearance to @Image 6"
+      ],
+      "continuity": {
+        "mode": "continue_scene",
+        "previous_clip": "clip-03",
+        "handoff_image": 6
+      },
+      "prompt": "SCENE CONTEXT\nMiri (@Image 1) freezes after Ima’s instruction, and Nim (@Image 2) tries to preserve the cakes with a solemn loophole while Ima (@Image 3) holds the line.\n\nACTIVE REFERENCES\nMiri (@Image 1): 9-year-old village girl, small wiry body, cloth bundle clutched close. 100% matches the reference.\nNim (@Image 2): small companion creature with oversized ears, lively eyes, twitching nose and formal hungry dignity. 100% matches the reference.\nIma (@Image 3): mid-30s village woman, grounded work-body, steady maternal warmth with linen basket. 100% matches the reference.\nLinen basket (@Image 4): prop reference for basket and folded linen.\nVillage courtyard and lane (@Image 5): clay lane, low wall, doorway, warm morning setting.\nContinuity last frame (@Image 6): exact opening image reference for positions, lighting, props and appearance.\n\nLOCATION MAP\nOpen exactly on @Image 6. Low wall screen-left. Miri center-left with cloth bundle. Nim low screen-right near Miri’s feet. Ima screen-right at the doorway or just outside it with the linen basket at waist height. Morning sun from upper screen-left; shadows fall toward screen-right.\n\nFIRST FRAME AND SPATIAL BLOCKING\nThe first visible frame matches @Image 6 exactly. Miri, Nim, Ima, the cloth bundle and the linen basket are already present in correct positions. No empty first frame and no delayed character reveal. Miri faces Ima but keeps the bundle pulled toward her sternum. Nim faces Miri and the bundle first, then turns toward Miri. Ima faces Miri, still and rooted.\n\nFORMAT MODE\nControlled multi-shot sequence, 2 shots in order: 3 seconds, 5 seconds. HARD CUT only. One camera move per shot.\n\nOPTICS\nShot 1 uses 29° diagonal field of view, short telephoto portrait lens character, camera 4 to 6 meters from Miri. Subject sharp, background gently compressed, face and hands stable. Shot 2 uses 47° diagonal field of view, standard normal lens character, camera 3 to 5 meters from the three-character triangle, natural proportions, no extreme distortion.\n\nCAMERA AND SHOTS\n0:00 to 0:03 — Miri freezes. Camera makes one tiny push toward Miri’s hands and face. Miri stops mid-breath, clutching the cloth bundle; her feet go still while her thumb presses the cloth edge.\n0:03 to 0:08 — Nim freezes too. HARD CUT wider to include Miri center-left, Nim low screen-right, and Ima screen-right with the basket. Nim freezes in full-body stillness with only a small nose twitch, then slowly turns toward Miri, eyes wide and ears lifted. Nim says exactly: Perhaps there are two Tavs. We should confirm before making decisions. Miri says exactly: Ima, Tav had a cake yesterday. Ima says exactly: And you have three today. Final second holds calmly on the triangle: Miri guarding, Nim testing, Ima steady.\n\nACTING\nMiri (@Image 1) reacts before speaking: hands clutch first, breath catches, eyes drop to the bundle, then reach Ima before her head follows. Her argument is practical and too quick, a child doing scarcity math rather than open rebellion. Nim (@Image 2) makes a comic freeze with full-body stillness and one live nose detail; his ears heard the threat to the cakes first. When he turns toward Miri, his eyes ask permission to keep the scheme alive, then he delivers the loophole with mock-formal gravity. Ima (@Image 3) stays grounded and quiet; her working hands settle the linen basket and then become still. Her line is firm through weight in her feet, followed by a softened gaze at Miri’s hands.\nForbidden readings: no cartoon panic, no scolding finger from Ima, no smug betrayal from Nim, no melodramatic guilt from Miri.\n\nPHYSICS\nThe sudden freeze has body weight: feet stop with small settling, cloth compresses in Miri’s grip, the basket creaks softly in Ima’s hands. Nim’s slow turn uses neck, shoulders and ears with delayed ear follow-through. Props stay in correct hands and do not change scale.\n\nLIGHTING\nMatch @Image 6 lighting exactly. Warm morning sunlight from upper screen-left, soft global illumination, gentle natural light, warm clay bounce. Keep consistent shadow direction and soft highlights on eyes and basket.\n\nSTYLE\nWarm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy\n\nAUDIO\n- Voices: Nim (@Image 2) speaks with voice text: \"A small young animal companion with a bright, boyish village accent. Reedy nimble tenor; quick precise delivery with mock-formal pauses; playful and hungry, softening into careful quiet when Miri is ashamed.\" Miri (@Image 1) speaks with voice text: \"A 9-year-old village girl with a clear local child accent. Bright high voice; quick practical delivery with clipped little arguments; confident when counting rules, shrinking into shorter, breathier answers when her conscience catches up.\" Ima (@Image 3) speaks with voice text: \"A woman in her mid-30s with a warm village accent. Low mezzo voice with a soft work-worn texture; measured, practical delivery; gently firm in ordinary instruction, becoming quieter and more intimate when a child exposes fear.\"\n- no background music.\n- Sound effects: <warm morning village ambience>, <sudden pause in footsteps>, <small linen basket creak>, <distant goats>, <soft village air>.\n\nPOSITIVE CONSTRAINTS\nUse only @Image 1, @Image 2, @Image 3, @Image 4, @Image 5 and @Image 6. Match opening lighting, positions, props and character appearance to @Image 6. Render everything in stylized 3D animation; use references for character and prop design only, not 2D drawing style. Stable faces and body proportions. Each character appears only once. Subtitle-free image: no generated text, no logo, no watermark."
+    },
+    {
+      "id": "clip-05",
+      "scene": "EXT. MIRI’S VILLAGE — MORNING",
+      "scene_number": 1,
+      "source": [
+        "s1-5"
+      ],
+      "duration_seconds": 7,
+      "api_params": {
+        "model": "dreamina-seedance-2-0-260128",
+        "ratio": "16:9",
+        "duration": 7,
+        "return_last_frame": true
+      },
+      "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+      "references": [
+        {
+          "n": 1,
+          "role": "MIRI character reference"
+        },
+        {
+          "n": 2,
+          "role": "NIM character reference"
+        },
+        {
+          "n": 3,
+          "role": "IMA character reference"
+        },
+        {
+          "n": 4,
+          "role": "LINEN BASKET prop reference"
+        },
+        {
+          "n": 5,
+          "role": "SABA's COURTYARD scene reference"
+        },
+        {
+          "n": 6,
+          "role": "last frame of clip-04 (continuity reference)"
+        }
+      ],
+      "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 5)",
+      "shot_details": [
+        {
+          "title": "Miri counts the loss",
+          "seconds": 7,
+          "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri still holds the cloth bundle; Ima is still with the linen basket; Nim remains nearby.",
+          "action": "MIRI looks down at the cloth bundle.",
+          "dialogue": [
+            {
+              "character": "MIRI",
+              "line": "But if I give one away, I will only have two.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "IMA",
+              "line": "That is usually how giving works.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "MIRI",
+              "line": "But I was going to save one for later.",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        }
+      ],
+      "audio": {
+        "ambience": "warm morning village ambience; no music",
+        "sfx": [
+          "cloth bundle rustle",
+          "soft breathing pause",
+          "distant village work"
+        ]
+      },
+      "constraints": [
+        "One camera move per shot",
+        "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+        "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+        "Each character appears only once; no duplicate or twin characters",
+        "End on a calm, held frame with no new action in the final second",
+        "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
+        "Match lighting, positions, props, and character appearance to @Image 6"
+      ],
+      "continuity": {
+        "mode": "continue_scene",
+        "previous_clip": "clip-04",
+        "handoff_image": 6
+      },
+      "prompt": "SCENE CONTEXT\nMiri (@Image 1) looks down at the bundle and counts the cost of giving one cake away while Ima (@Image 3) answers with gentle firmness and Nim (@Image 2) listens nearby.\n\nACTIVE REFERENCES\nMiri (@Image 1): 9-year-old village girl, small wiry body, guarded hands holding a cloth bundle with cakes inside. 100% matches the reference.\nNim (@Image 2): small companion creature with oversized ears and hungry loyal attention, nearby and listening. 100% matches the reference.\nIma (@Image 3): mid-30s village woman, grounded maternal work-body, holding the linen basket. 100% matches the reference.\nLinen basket (@Image 4): woven basket with folded linen, correct scale and material.\nVillage courtyard and lane (@Image 5): clay lane, low wall, doorway, warm morning atmosphere.\nContinuity last frame (@Image 6): exact opening image reference for positions, lighting, props and appearance.\n\nLOCATION MAP\nOpen exactly on @Image 6. Miri is center-left beside the low wall, cloth bundle at her chest. Nim is low screen-right within one body-length of Miri. Ima is screen-right with the linen basket, body facing Miri. The lane recedes to background screen-left. Morning sun remains from upper screen-left.\n\nFIRST FRAME AND SPATIAL BLOCKING\nThe first visible frame matches @Image 6 exactly with Miri, Nim, Ima, the cloth bundle and the linen basket present. Miri looks down at the bundle, not away from it. Ima’s gaze is on Miri’s hands and face. Nim’s eyes track the bundle but keep checking Miri’s reaction.\n\nFORMAT MODE\nSingle continuous take, 7 seconds. One camera move only.\n\nOPTICS\n29° diagonal field of view, short telephoto portrait lens character, camera 4 to 6 meters from Miri and Ima. Close framing achieved through lens reach, stable face proportions, soft compressed background, subject hands and faces clear. Only the characters and props are sharp enough for acting; background remains gentle.\n\nCAMERA\nCamera at Miri’s shoulder height, three-quarter side angle from the lane. Frame Miri center-left with the bundle prominent, Ima screen-right in partial profile, Nim low at the bottom-right edge. One slow, subtle push toward Miri’s hands as she counts the loss.\n\nACTION TIMING\n0:00 to 0:02 — Miri looks down at the cloth bundle. Her thumb rubs the cloth edge as she calculates.\n0:02 to 0:04 — Miri says exactly: But if I give one away, I will only have two.\n0:04 to 0:05.5 — Ima answers calmly, without moving closer. Ima says exactly: That is usually how giving works.\n0:05.5 to 0:07 — Miri clutches the bundle a fraction tighter and says exactly: But I was going to save one for later. End on a calm held frame with the bundle still in Miri’s hands.\n\nACTING\nMiri (@Image 1) plays the problem through her hands: thumb rub, fingers press, breath held, eyes down. Her objective is to make Ima accept the arithmetic of keeping all three; the obstacle is that Ima has already seen the fear underneath. She does not pout or cry; she becomes practical and smaller in the shoulders. Ima (@Image 3) holds steady weight through her feet, basket settled against her body, voice dry and gentle rather than scolding. Her eyes soften after the hard truth. Nim (@Image 2) stays unusually quiet; his ears lift at the implied cake loss, nose twitches once, then he checks Miri’s face before the bundle.\nForbidden readings: Miri is guarding enoughness, not enjoying cruelty. Ima is not sarcastic or angry. Nim does not interrupt or mug during Miri’s cost calculation.\n\nPHYSICS\nThe cloth rustles under Miri’s grip and compresses around the hidden cakes. The linen basket has weight against Ima’s hands. Breathing pauses are visible in chest and shoulders. Feet remain planted with natural weight; no floating or sliding.\n\nLIGHTING\nMatch @Image 6 lighting exactly. Warm morning sunlight from upper screen-left, soft global illumination, gentle natural light, warm bounce from clay surfaces. Eye catchlights stay alive but soft.\n\nSTYLE\nWarm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy\n\nAUDIO\n- Voices: Miri (@Image 1) speaks with voice text: \"A 9-year-old village girl with a clear local child accent. Bright high voice; quick practical delivery with clipped little arguments; confident when counting rules, shrinking into shorter, breathier answers when her conscience catches up.\" Ima (@Image 3) speaks with voice text: \"A woman in her mid-30s with a warm village accent. Low mezzo voice with a soft work-worn texture; measured, practical delivery; gently firm in ordinary instruction, becoming quieter and more intimate when a child exposes fear.\"\n- no background music.\n- Sound effects: <warm morning village ambience>, <cloth bundle rustle>, <soft breathing pause>, <distant village work>.\n\nPOSITIVE CONSTRAINTS\nUse only @Image 1, @Image 2, @Image 3, @Image 4, @Image 5 and @Image 6. Match opening lighting, positions, props and character appearance to @Image 6. Render everything in stylized 3D animation; use references for character and prop design only, not 2D drawing style. Faces and body proportions stay stable without deformation. Each character appears only once. Subtitle-free image: no generated text, no logo, no watermark."
+    },
+    {
+      "id": "clip-06",
+      "scene": "EXT. MIRI’S VILLAGE — MORNING",
+      "scene_number": 1,
+      "source": [
+        "s1-6",
+        "s1-7"
+      ],
+      "duration_seconds": 9,
+      "api_params": {
+        "model": "dreamina-seedance-2-0-260128",
+        "ratio": "16:9",
+        "duration": 9,
+        "return_last_frame": true
+      },
+      "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+      "references": [
+        {
+          "n": 1,
+          "role": "MIRI character reference"
+        },
+        {
+          "n": 2,
+          "role": "NIM character reference"
+        },
+        {
+          "n": 3,
+          "role": "IMA character reference"
+        },
+        {
+          "n": 4,
+          "role": "LINEN BASKET prop reference"
+        },
+        {
+          "n": 5,
+          "role": "SABA's COURTYARD scene reference"
+        },
+        {
+          "n": 6,
+          "role": "last frame of clip-05 (continuity reference)"
+        }
+      ],
+      "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 5)",
+      "shot_details": [
+        {
+          "title": "Ima kneels",
+          "seconds": 5,
+          "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri still holds the cloth bundle; Nim remains nearby; the linen basket is still with Ima.",
+          "action": "IMA kneels, warm but firm.",
+          "dialogue": [
+            {
+              "character": "IMA",
+              "line": "Small hands can still be open hands.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "MIRI",
+              "line": "But what if there is not enough?",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        },
+        {
+          "title": "Ima offers Saba's story",
+          "seconds": 4,
+          "continuity": "Miri, Nim, Ima, the cloth bundle, and the linen basket are still present.",
+          "action": "Ima studies her. She does not force it.",
+          "dialogue": [
+            {
+              "character": "IMA",
+              "line": "Then ask Saba what he thinks. He always has a story tucked somewhere.",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        }
+      ],
+      "audio": {
+        "ambience": "warm morning village ambience; no music",
+        "sfx": [
+          "Ima kneeling cloth shift",
+          "linen basket settling",
+          "soft village air",
+          "distant footsteps"
+        ]
+      },
+      "constraints": [
+        "One camera move per shot",
+        "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+        "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+        "Each character appears only once; no duplicate or twin characters",
+        "End on a calm, held frame with no new action in the final second",
+        "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
+        "Match lighting, positions, props, and character appearance to @Image 6"
+      ],
+      "continuity": {
+        "mode": "continue_scene",
+        "previous_clip": "clip-05",
+        "handoff_image": 6
+      },
+      "prompt": "SCENE CONTEXT\nIma (@Image 3) lowers herself to Miri’s level and offers guidance without forcing the choice. Miri (@Image 1) finally names the fear beneath the cakes while Nim (@Image 2) stays close and quiet.\n\nACTIVE REFERENCES\nMiri (@Image 1): 9-year-old village girl, small wiry body, clutching a cloth bundle with cakes inside. 100% matches the reference.\nNim (@Image 2): small village companion creature with oversized ears, loyal appetite, close to Miri. 100% matches the reference.\nIma (@Image 3): mid-30s village woman, strong grounded body, warm firm presence, with linen basket. 100% matches the reference.\nLinen basket (@Image 4): woven basket with folded linen, correct shape and scale.\nVillage courtyard and lane (@Image 5): clay lane, low wall, doorway, warm morning setting.\nContinuity last frame (@Image 6): exact opening image reference for positions, lighting, props and appearance.\n\nLOCATION MAP\nOpen exactly on @Image 6. Miri stands center-left beside the low wall with the cloth bundle. Nim is low screen-right within one body-length of Miri. Ima is screen-right with the linen basket, facing Miri. The doorway remains behind Ima. Morning sun comes from upper screen-left, shadows fall toward screen-right.\n\nFIRST FRAME AND SPATIAL BLOCKING\nThe first visible frame matches @Image 6 exactly with all three characters and both props present. No empty first frame. Ima lowers in place toward Miri rather than looming over her. Miri keeps the bundle at her sternum. Nim stays nearby, quieter than usual, gaze moving between Miri’s face and the hidden cakes.\n\nFORMAT MODE\nControlled multi-shot sequence, 2 shots in order: 5 seconds, 4 seconds. HARD CUT only. One camera move per shot.\n\nOPTICS\nShot 1 uses 47° diagonal field of view, standard normal lens character, camera 3 to 4 meters from Ima and Miri, natural proportions and readable body lowering. Shot 2 uses 29° diagonal field of view, short telephoto portrait lens character, camera 4 to 6 meters from Miri and Ima, close framing through lens reach, soft compressed background, eyes and hands sharp.\n\nCAMERA AND SHOTS\n0:00 to 0:05 — Ima kneels. Camera holds at child height and makes one small downward settling move as Ima kneels or lowers to Miri’s level. Ima says exactly: Small hands can still be open hands. Miri keeps the bundle close, then says exactly: But what if there is not enough?\n0:05 to 0:09 — Ima offers Saba’s story. HARD CUT to a tighter two-shot of Ima and Miri with Nim still visible low nearby. Ima studies Miri and does not force it. Ima says exactly: Then ask Saba what he thinks. He always has a story tucked somewhere. Final second holds calmly on Miri absorbing the choice.\n\nACTING\nIma (@Image 3) changes authority into invitation by lowering and waiting. Her working hands stop when Miri names the real fear; she smooths the basket edge once, then lets stillness do the teaching. Her voice becomes quieter and closer, not louder. Miri (@Image 1) clutches first, exhales, then answers; the question comes shorter and breathier, with eyes reaching Ima before the head fully lifts. Her shoulders pinch inward because lack has become real. Nim (@Image 2) softens when Miri feels exposed: his bounce is gone, one ear droops, his joke energy shrinks into attentive stillness, and his eyes check Miri’s face before checking the bundle.\nForbidden readings: Ima never snatches, points or lectures. Miri does not instantly become noble. Nim does not undercut Miri’s fear with broad comedy.\n\nPHYSICS\nIma’s kneeling has weight: knees and feet settle, clothing and basket shift with gravity. The linen basket creaks and then rests. Miri’s bundle compresses under her fingers. Nim’s ears settle softly after small head movements. No floating bodies, no prop teleporting.\n\nLIGHTING\nMatch @Image 6 lighting exactly. Warm morning sunlight from upper screen-left, soft global illumination, gentle natural light, warm clay bounce. When Ima lowers, the same soft light remains consistent on faces and basket.\n\nSTYLE\nWarm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy\n\nAUDIO\n- Voices: Ima (@Image 3) speaks with voice text: \"A woman in her mid-30s with a warm village accent. Low mezzo voice with a soft work-worn texture; measured, practical delivery; gently firm in ordinary instruction, becoming quieter and more intimate when a child exposes fear.\" Miri (@Image 1) speaks with voice text: \"A 9-year-old village girl with a clear local child accent. Bright high voice; quick practical delivery with clipped little arguments; confident when counting rules, shrinking into shorter, breathier answers when her conscience catches up.\"\n- no background music.\n- Sound effects: <warm morning village ambience>, <Ima kneeling cloth shift>, <linen basket settling>, <soft village air>, <distant footsteps>.\n\nPOSITIVE CONSTRAINTS\nUse only @Image 1, @Image 2, @Image 3, @Image 4, @Image 5 and @Image 6. Match opening lighting, positions, props and character appearance to @Image 6. Render everything in stylized 3D animation; use references for character and prop design only, not 2D drawing style. Faces and body proportions stay stable. Each character appears only once. Subtitle-free image: no generated text, no logo, no watermark."
+    },
+    {
+      "id": "clip-07",
+      "scene": "EXT. MIRI’S VILLAGE — MORNING",
+      "scene_number": 1,
+      "source": [
+        "s1-8",
+        "s1-9",
+        "s1-10"
+      ],
+      "duration_seconds": 8,
+      "api_params": {
+        "model": "dreamina-seedance-2-0-260128",
+        "ratio": "16:9",
+        "duration": 8,
+        "return_last_frame": true
+      },
+      "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+      "references": [
+        {
+          "n": 1,
+          "role": "MIRI character reference"
+        },
+        {
+          "n": 2,
+          "role": "NIM character reference"
+        },
+        {
+          "n": 3,
+          "role": "IMA character reference"
+        },
+        {
+          "n": 4,
+          "role": "LINEN BASKET prop reference"
+        },
+        {
+          "n": 5,
+          "role": "SABA's COURTYARD scene reference"
+        },
+        {
+          "n": 6,
+          "role": "last frame of clip-06 (continuity reference)"
+        }
+      ],
+      "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 5)",
+      "shot_details": [
+        {
+          "title": "Miri exhales",
+          "seconds": 3,
+          "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri still holds the cloth bundle; Ima and Nim remain with her.",
+          "action": "Miri exhales, not satisfied.",
+          "dialogue": [
+            {
+              "character": "MIRI",
+              "line": "Stories do not fill empty stomachs.",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        },
+        {
+          "title": "Nim agrees gravely",
+          "seconds": 2,
+          "continuity": "Miri, Nim, Ima, the cloth bundle, and the linen basket are still present.",
+          "action": "Nim pats his own belly with grave agreement.",
+          "dialogue": [
+            {
+              "character": "NIM",
+              "line": "At last, wisdom.",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        },
+        {
+          "title": "Miri receives the basket",
+          "seconds": 3,
+          "continuity": "Miri, Nim, Ima, the cloth bundle, and the linen basket are still present.",
+          "action": "Ima hands Miri the linen basket. Miri tucks the honey cakes deeper inside the cloth.",
+          "dialogue": []
+        }
+      ],
+      "audio": {
+        "ambience": "warm morning village ambience; no music",
+        "sfx": [
+          "Miri exhale",
+          "Nim belly pat",
+          "linen basket handoff",
+          "cloth bundle rustle",
+          "distant village work"
+        ]
+      },
+      "constraints": [
+        "One camera move per shot",
+        "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+        "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+        "Each character appears only once; no duplicate or twin characters",
+        "End on a calm, held frame with no new action in the final second",
+        "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
+        "Match lighting, positions, props, and character appearance to @Image 6"
+      ],
+      "continuity": {
+        "mode": "continue_scene",
+        "previous_clip": "clip-06",
+        "handoff_image": 6
+      },
+      "prompt": "SCENE CONTEXT\nMiri (@Image 1) is still unconvinced, Nim (@Image 2) solemnly agrees with her appetite logic, and Ima (@Image 3) hands over the linen basket while leaving the choice in Miri’s hands.\n\nACTIVE REFERENCES\nMiri (@Image 1): 9-year-old village girl, small wiry body, holding a cloth bundle with honey cakes inside. 100% matches the reference.\nNim (@Image 2): small companion creature with oversized ears, twitching nose, hungry loyal dignity. 100% matches the reference.\nIma (@Image 3): mid-30s village woman, grounded maternal work-body, holding and handing off a linen basket. 100% matches the reference.\nLinen basket (@Image 4): woven basket with folded linen, correct material, shape and scale.\nVillage courtyard and lane (@Image 5): clay lane, low wall, doorway, warm morning setting.\nContinuity last frame (@Image 6): exact opening image reference for positions, lighting, props and appearance.\n\nLOCATION MAP\nOpen exactly on @Image 6. Miri stands center-left beside the low wall with the cloth bundle. Nim is low screen-right beside her. Ima is screen-right at Miri’s level or rising from her lowered position, holding the linen basket between herself and Miri. Morning sun stays from upper screen-left with shadows toward screen-right.\n\nFIRST FRAME AND SPATIAL BLOCKING\nThe first visible frame matches @Image 6 exactly: Miri, Nim, Ima, cloth bundle and linen basket present with the same lighting, props and appearance. No empty first frame. Miri faces Ima but looks down toward the bundle before speaking. Nim faces Miri and the bundle. Ima faces Miri and keeps the basket ready at waist height.\n\nFORMAT MODE\nControlled multi-shot sequence, 3 shots in order: 3 seconds, 2 seconds, 3 seconds. HARD CUTS only. One camera move per shot.\n\nOPTICS\nShot 1 uses 29° diagonal field of view, short telephoto portrait lens character, camera 4 to 6 meters from Miri, close framing through lens reach, soft compressed background, eyes and hands sharp. Shot 2 uses 29° diagonal field of view on Nim, same short telephoto portrait feel, stable proportions and soft background. Shot 3 uses 47° diagonal field of view, standard normal lens character, camera 3 to 5 meters from the group, natural human-eye perspective and readable handoff.\n\nCAMERA AND SHOTS\n0:00 to 0:03 — Miri exhales. Camera makes one small push toward Miri’s face and bundle. Miri exhales, not satisfied, then says exactly: Stories do not fill empty stomachs.\n0:03 to 0:05 — Nim agrees gravely. HARD CUT to Nim low beside Miri. Nim pats his own belly with grave agreement and says exactly: At last, wisdom.\n0:05 to 0:08 — Miri receives the basket. HARD CUT wider to include Miri, Ima, Nim, the cloth bundle and the linen basket. Ima hands Miri the linen basket with both props clearly visible. Miri accepts the basket and tucks the honey cakes deeper inside the cloth. Final second holds calmly with basket in Miri’s possession and the bundle secured.\n\nACTING\nMiri (@Image 1) exhales as a practical objection, not a tantrum. Her eyes stay on the bundle first, then rise to Ima a beat late; she is still counting safety by what she can hold. When the basket arrives, she manages two responsibilities at once: one hand accepts the work, the other protects the cakes deeper in the cloth. Nim (@Image 2) plays the line with solemn conviction: ears lift at the stomach idea, paws pat his belly as if declaring principle, then his eyes flick sideways to test Miri’s reaction. Ima (@Image 3) does not argue back; she lets the handoff carry the lesson, gaze soft after firmness, body rooted and patient.\nForbidden readings: no broad cartoon belly gag; Nim is funny because he is serious. Miri does not become suddenly carefree or noble. Ima does not force the cakes from Miri.\n\nPHYSICS\nMiri’s exhale moves chest and shoulders. Nim’s belly pat has soft paw contact and small body recoil. The linen basket handoff shows weight transfer from Ima’s hands to Miri’s hands; folded linen shifts and settles. Cloth bundle rustles as Miri tucks the cakes deeper; cakes remain hidden inside and do not multiply or fall out.\n\nLIGHTING\nMatch @Image 6 lighting exactly. Warm morning sunlight from upper screen-left, soft global illumination, gentle natural light, warm clay bounce. Keep consistent soft catchlights and shadow direction through all cuts.\n\nSTYLE\nWarm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy\n\nAUDIO\n- Voices: Miri (@Image 1) speaks with voice text: \"A 9-year-old village girl with a clear local child accent. Bright high voice; quick practical delivery with clipped little arguments; confident when counting rules, shrinking into shorter, breathier answers when her conscience catches up.\" Nim (@Image 2) speaks with voice text: \"A small young animal companion with a bright, boyish village accent. Reedy nimble tenor; quick precise delivery with mock-formal pauses; playful and hungry, softening into careful quiet when Miri is ashamed.\"\n- no background music.\n- Sound effects: <warm morning village ambience>, <Miri exhale>, <Nim belly pat>, <linen basket handoff>, <cloth bundle rustle>, <distant village work>.\n\nPOSITIVE CONSTRAINTS\nUse only @Image 1, @Image 2, @Image 3, @Image 4, @Image 5 and @Image 6. Match opening lighting, positions, props and character appearance to @Image 6. Render everything in stylized 3D animation; use references for character and prop design only, not 2D drawing style. Faces and body proportions stay stable without deformation. Each character appears only once. End on a calm held frame with no new action in the final second. Subtitle-free image: no generated text, no logo, no watermark."
+    },
+    {
+      "id": "clip-08",
+      "scene": "EXT. VILLAGE LANE — MOMENTS LATER",
+      "scene_number": 2,
+      "source": [
+        "s2-1",
+        "s2-2"
+      ],
+      "duration_seconds": 10,
+      "api_params": {
+        "model": "dreamina-seedance-2-0-260128",
+        "ratio": "16:9",
+        "duration": 10,
+        "return_last_frame": true
+      },
+      "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+      "references": [
+        {
+          "n": 1,
+          "role": "Miri character reference"
+        },
+        {
+          "n": 2,
+          "role": "Nim character reference"
+        },
+        {
+          "n": 3,
+          "role": "Tav character reference; no image exists"
+        },
+        {
+          "n": 4,
+          "role": "Children group reference"
+        },
+        {
+          "n": 5,
+          "role": "Linen basket prop reference"
+        },
+        {
+          "n": 6,
+          "role": "Village exterior scene reference"
+        }
+      ],
+      "scene_setting": "EXT. VILLAGE LANE — MOMENTS LATER (@Image 6)",
+      "shot_details": [
+        {
+          "title": "Miri and Nim enter the village lane",
+          "seconds": 4,
+          "continuity": "",
+          "action": "Miri walks with the linen basket. Nim trots beside her, eyes glued to the hidden cakes.",
+          "dialogue": []
+        },
+        {
+          "title": "Tav calls from the broken cart",
+          "seconds": 3,
+          "continuity": "Miri still carries the linen basket; Nim remains beside her.",
+          "action": "TAV, a small boy with dust on his cheeks, sits beside a broken toy cart. One wooden wheel has popped off.",
+          "dialogue": [
+            {
+              "character": "TAV",
+              "line": "Miri! Did your mother make cakes?",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        },
+        {
+          "title": "Miri protects the basket",
+          "seconds": 3,
+          "continuity": "Tav remains beside the broken toy cart; the popped-off wooden wheel is still visible.",
+          "action": "Miri instinctively shields the basket.",
+          "dialogue": [
+            {
+              "character": "MIRI",
+              "line": "Maybe.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "TAV",
+              "line": "I can smell them.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "NIM",
+              "line": "A gifted child. Dangerous.",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        }
+      ],
+      "audio": {
+        "ambience": "quiet village lane ambience, light footsteps on dust, soft breeze",
+        "sfx": [
+          "linen basket cloth rustle",
+          "small dog trot on dirt",
+          "wooden toy cart creak"
+        ]
+      },
+      "constraints": [
+        "One camera move per shot",
+        "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+        "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+        "Each character appears only once; no duplicate or twin characters",
+        "End on a calm, held frame with no new action in the final second",
+        "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
+        "The cakes stay hidden under the cloth in the linen basket."
+      ],
+      "continuity": {
+        "mode": "new_scene",
+        "previous_clip": "clip-07"
+      },
+      "prompt": "SCENE CONTEXT\nMiri carries a covered linen basket through a warm village lane with Nim trotting beside her, both guarding the hidden cakes. Tav, a small dusty boy beside a broken toy cart, smells the cakes and asks about them.\n\nSTYLE\nWarm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy\n\nACTIVE REFERENCES\nMiri (@Image 1): 9-year-old wiry village girl, guarded hands, practical alert face, holding the covered linen basket close to her chest. 100% matches the reference.\nNim (@Image 2): small quick-bodied village companion creature with oversized ears, twitching nose, springy toe-first movement, eyes repeatedly drawn to Miri's basket. 100% matches the reference.\nTav (@Image 3): 6-year-old village boy, small-boned, dusty cheeks, inward-turning feet, seated beside a broken wooden toy cart with one wheel popped off. Use @Image 4 for village child design language if needed; Tav appears only once.\nChildren group reference (@Image 4): village child design and scale reference only; no extra foreground children unless already present in the village lane background.\nLinen basket (@Image 5): covered linen basket in Miri's arms; cakes stay hidden under the cloth for the whole clip.\nVillage exterior (@Image 6): warm village lane geography, dusty ground, handmade walls, soft daylight, calm village atmosphere.\n\nLOCATION MAP\nUse @Image 6 as the village lane map and material reference. Camera faces along the dusty lane. Miri and Nim travel from screen-left toward screen-right. Tav sits at the lane edge in the midground on screen-right beside his broken toy cart, within 0.5 meters of the popped-off wooden wheel. Background stays quiet and readable, with no crowd blocking the three characters.\n\nFORMAT MODE\nCONTROLLED MULTI-SHOT SEQUENCE. Three shots only: 4 seconds, 3 seconds, 3 seconds. HARD CUTS only. One camera move per shot.\n\nOPTICS\n47° diagonal field of view across all shots, standard normal lens character, natural human-eye perspective, zero obvious distortion, stable stylized 3D proportions, readable village background. No extreme wide distortion, no telephoto compression.\n\nFIRST FRAME AND SPATIAL BLOCKING\nShot 1 first frame already contains Miri (@Image 1) in the screen-left midground walking screen-right with the linen basket (@Image 5) pressed to her chest, and Nim (@Image 2) trotting at her outer side slightly lower in frame, eyes tracking the basket cloth. No empty establishing frame.\nShot 2 first frame contains Tav (@Image 3) seated beside the broken toy cart on screen-right, one wooden wheel off and visible in the dust; Miri and Nim remain in the lane within Tav's sightline.\nShot 3 first frame contains all three: Miri holding the basket protectively, Nim beside the basket, Tav still beside the broken cart.\nEach character appears only once; no duplicate or twin characters.\n\nCAMERA\nShot 1, 0:00-0:04: medium tracking view at child chest height, camera walking gently backward and slightly ahead of Miri, keeping Miri on screen-left third and Nim low beside her. The basket stays centered enough to read the hidden secret.\nShot 2, 0:04-0:07: HARD CUT to Tav at low child eye level, camera 3 meters from him, a slow small push-in as he calls. The broken cart and popped-off wheel remain in frame beside his knees.\nShot 3, 0:07-0:10: HARD CUT to a three-character medium composition. Miri holds screen-left, Tav holds screen-right by the cart, Nim stands low between them closer to Miri. Camera makes one tiny settling drift, then holds calm for the final second.\n\nACTION TIMING\n0:00-0:04 — Miri walks with short guarded steps, the basket pressed to her sternum. Her thumb rubs the cloth edge once as if counting what is inside. Nim trots toe-first beside her with his ears lifting half a beat before his head, nose pulsing in tiny bursts; his eyes keep returning to the hidden cakes under the cloth.\n0:04-0:07 — Tav sits beside the broken toy cart, pinching the loose wheel peg as he smells the air. His mouth opens slightly before he speaks, then his eyes flick from Miri's face to the covered basket. Tav says exactly: “Miri! Did your mother make cakes?”\n0:07-0:10 — Miri clutches the basket first, exhales, then answers with clipped caution: “Maybe.” Tav leans a fraction forward, still holding the wheel peg, and says: “I can smell them.” Nim freezes in mock-grave dignity with only his nose still alive, then gives a solemn little declaration while watching Miri's reaction: “A gifted child. Dangerous.” End on a calm held frame with no new action in the final second.\n\nACTING\nMiri (@Image 1) treats the basket like a responsibility, not a prize: her shoulders fold protectively around it, her hands answer before her mouth, and guilt appears as a quick downward glance and busier feet rather than a big face. Her eyes reach Tav and the cart a beat before her head admits she is looking. Nim (@Image 2) plays appetite and loyalty at the same time: his ears and nose betray the cakes, but his eyes keep checking Miri before he goes too far; his joke is delivered with serious conviction, not mugging. Tav (@Image 3) asks with his whole face and tries to hide the need too late; hope lives in the hand on the broken wheel peg, and his gaze asks Miri for permission before it returns to the basket.\n\nPHYSICS\nFootsteps have real contact with dusty ground: heel touch, weight transfer, toe push-off for Miri; light toe-first taps for Nim. The linen basket has weight and presses into Miri's arms; the cloth rustles but stays closed. The broken toy cart rests in the dust with one wooden wheel separated beside it; it does not repair itself. Cloth, ears and small limbs have gentle follow-through with no rubbery deformation.\n\nLIGHTING\nWarm natural village daylight from upper screen-left, soft global illumination and gentle bounced light from the lane. Faces stay softly readable with warm rim on edges and handmade texture visible. Keep the lighting consistent across all shots; no flat studio front light, no harsh spotlight.\n\nAUDIO\n- Voices: Tav, Miri, Nim.\nTav voice: \"A 6-year-old village boy with a light local child accent. Small high voice with breathy question starts and hopeful upward endings; simple direct delivery, going thin and quick when he tries to cover disappointment.\"\nMiri voice: \"A 9-year-old village girl with a clear local child accent. Bright high voice; quick practical delivery with clipped little arguments; confident when counting rules, shrinking into shorter, breathier answers when her conscience catches up.\"\nNim voice: \"A small young animal companion with a bright, boyish village accent. Reedy nimble tenor; quick precise delivery with mock-formal pauses; playful and hungry, softening into careful quiet when Miri is ashamed.\"\n<quiet village lane ambience, light footsteps on dust, soft breeze, linen basket cloth rustle, small animal trot on dirt, wooden toy cart creak>\nno background music.\n\nPOSITIVE CONSTRAINTS\nRender everything in stylized 3D animation; use the reference images for character design only, not a 2D drawing style. Faces and body proportions stay stable without deformation. Movements are slow, natural, smooth, with no stutter or flicker. The cakes remain hidden under the cloth in the linen basket. Subtitle-free; no captions, no logo, no watermark."
+    },
+    {
+      "id": "clip-09",
+      "scene": "EXT. VILLAGE LANE — MOMENTS LATER",
+      "scene_number": 2,
+      "source": [
+        "s2-3",
+        "s2-4"
+      ],
+      "duration_seconds": 12,
+      "api_params": {
+        "model": "dreamina-seedance-2-0-260128",
+        "ratio": "16:9",
+        "duration": 12,
+        "return_last_frame": true
+      },
+      "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+      "references": [
+        {
+          "n": 1,
+          "role": "Miri character reference"
+        },
+        {
+          "n": 2,
+          "role": "Nim character reference"
+        },
+        {
+          "n": 3,
+          "role": "Tav character reference; no image exists"
+        },
+        {
+          "n": 4,
+          "role": "Children group reference"
+        },
+        {
+          "n": 5,
+          "role": "Linen basket prop reference"
+        },
+        {
+          "n": 6,
+          "role": "Village exterior scene reference"
+        },
+        {
+          "n": 7,
+          "role": "last frame of clip-08 (continuity reference)"
+        }
+      ],
+      "scene_setting": "EXT. VILLAGE LANE — MOMENTS LATER (@Image 6)",
+      "shot_details": [
+        {
+          "title": "Tav asks hopefully",
+          "seconds": 4,
+          "continuity": "Continue the same moment from @Image 7: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri is holding the linen basket; Nim is beside her; Tav remains by the broken cart.",
+          "action": "Tav looks hopeful.",
+          "dialogue": [
+            {
+              "character": "TAV",
+              "line": "Could I have one?",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        },
+        {
+          "title": "Miri hesitates at the cloth",
+          "seconds": 8,
+          "continuity": "The linen basket remains shielded against Miri; Nim stays close to the basket.",
+          "action": "Miri hesitates. Her hand goes to the cloth. She imagines the three cakes becoming two. Two becoming one. One becoming none.",
+          "dialogue": [
+            {
+              "character": "MIRI",
+              "line": "I… have to take these to Saba.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "TAV",
+              "line": "The cakes?",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "MIRI",
+              "line": "The linen.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "TAV",
+              "line": "Oh.",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        }
+      ],
+      "audio": {
+        "ambience": "quiet village lane ambience, faint distant household sounds, soft breeze",
+        "sfx": [
+          "cloth edge shifting under fingers",
+          "small wooden wheel settling in dust"
+        ]
+      },
+      "constraints": [
+        "One camera move per shot",
+        "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+        "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+        "Each character appears only once; no duplicate or twin characters",
+        "End on a calm, held frame with no new action in the final second",
+        "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
+        "Match lighting, positions, props, and character appearance to @Image 7",
+        "The cakes appear only as Miri's imagined count changing, not as extra real cakes outside the basket."
+      ],
+      "continuity": {
+        "mode": "continue_scene",
+        "previous_clip": "clip-08",
+        "handoff_image": 7
+      },
+      "prompt": "SCENE CONTEXT\nTav politely asks for a cake, and Miri hesitates over the covered basket while calculating loss. She protects the cakes by pretending the basket is only for linen, and Tav quietly accepts the disappointment.\n\nSTYLE\nWarm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy\n\nACTIVE REFERENCES\nMiri (@Image 1): 9-year-old wiry village girl, guarded hands, practical alert face, holding the covered linen basket close to her chest. 100% matches the reference.\nNim (@Image 2): small quick-bodied village companion creature with oversized ears, twitching nose, springy toe-first stillness near the basket. 100% matches the reference.\nTav (@Image 3): 6-year-old village boy, small-boned, dusty cheeks, seated beside the broken wooden toy cart, one wheel popped off. Use @Image 4 for village child design language if needed; Tav appears only once.\nChildren group reference (@Image 4): village child design and scale reference only; no extra foreground children.\nLinen basket (@Image 5): covered linen basket in Miri's arms; real cakes stay hidden under the cloth.\nVillage exterior (@Image 6): warm village lane geography, dusty ground, handmade walls, soft daylight.\nContinuity frame (@Image 7): last frame of clip-08; this clip opens exactly on this image with the same positions, lighting, props and appearances.\n\nLOCATION MAP\nUse @Image 6 for the lane geography and @Image 7 for exact opening placement. Miri stands on the screen-left side of the lane with the basket shielded against her body. Nim stays close to the basket at Miri's lower side. Tav remains on screen-right beside the broken toy cart, within 0.5 meters of the popped-off wooden wheel. The screen direction remains stable: Miri and Nim are oriented to continue toward screen-right; Tav faces them from the lane edge.\n\nFORMAT MODE\nCONTROLLED MULTI-SHOT SEQUENCE. Two shots only: 4 seconds, then 8 seconds. HARD CUTS only. One camera move per shot.\n\nOPTICS\n47° diagonal field of view across both shots, standard normal lens character, natural human-eye perspective, zero obvious distortion, stable stylized 3D proportions, readable village background. No extreme wide distortion, no telephoto compression.\n\nFIRST FRAME AND SPATIAL BLOCKING\nThe first visible frame matches @Image 7 exactly: same positions, lighting, props, character appearance, Miri holding the linen basket, Nim beside her, Tav by the broken cart. No delayed reveal, no empty opening frame.\nShot 1 keeps Tav in the foreground-right with Miri and Nim visible across from him.\nShot 2 keeps Miri and the basket dominant, Nim close to the basket, and Tav still visible near the cart.\nEach character appears only once; no duplicate or twin characters.\n\nCAMERA\nShot 1, 0:00-0:04: child-height medium shot favoring Tav on screen-right, camera 3 to 4 meters from him, a slow small push-in as he asks. The broken cart and wheel remain visible as his anchor.\nShot 2, 0:04-0:12: HARD CUT to a medium two-sided composition with Miri and basket in the screen-left foreground, Nim low beside her, Tav in the screen-right midground by the cart. Camera makes one gentle side drift toward Miri's guarded hands, then holds still for the final second.\n\nACTION TIMING\n0:00-0:04 — Tav's hand pinches the loose wheel peg, his small feet turned inward. His mouth opens slightly before the question, and he checks Miri's face before looking toward the basket. Tav says exactly: “Could I have one?”\n0:04-0:06 — Miri's hand goes to the cloth and stops. She clutches first, holds her breath, and her thumb rubs the cloth edge as if counting.\n0:06-0:08 — Above the basket only as Miri's private imagined count, three soft ghostly cake shapes appear inside a small translucent thought vignette, then become two. These are imagined icons, not real cakes outside the basket.\n0:08-0:10 — The imagined count becomes one, then none; Miri's shoulders pinch inward. She says exactly, with a break before the excuse: “I… have to take these to Saba.”\n0:10-0:11 — Tav blinks in a small bunch, still hopeful enough to ask: “The cakes?”\n0:11-0:11.5 — Miri's eyes drop to the cloth before her head follows. She says exactly: “The linen.”\n0:11.5-0:12 — Tav nods too fast, gaze dropping to the wheel peg as he gives his hands a job again. Tav says exactly: “Oh.” End on a calm held frame.\n\nACTING\nMiri (@Image 1) plays the lie as scarcity math: her hands protect the basket before her mouth answers, and every generous impulse looks like a physical cost in her fingers. She does not become melodramatic; she becomes smaller in the shoulders, faster in the eyes, and too practical. Nim (@Image 2) stays loyal but tempted, nose pulsing near the cloth and eyes flicking between Miri's hands and Tav; when Miri tightens, Nim's bounce shrinks and one ear lowers. Tav (@Image 3) asks for inclusion as much as food: hope lives in his hand on the wheel peg, disappointment lands in a fast blink-bunch and a dropped gaze, then he covers it by returning to the cart.\n\nPHYSICS\nThe basket has visible weight against Miri's arms; cloth shifts under her fingers with soft friction and never opens. Imagined cake icons have no physical shadows and do not land on the ground; they remain a thought image only. Tav's wooden cart stays broken, wheel off and settled in dust. Body movement has grounded weight, small delays in cloth and ears, no rubbery squash and stretch.\n\nLIGHTING\nMatch @Image 7 lighting exactly. Warm natural village daylight from upper screen-left, soft global illumination, gentle bounce from the dusty lane, warm edge light on faces and props. Keep exposure stable across the cut; no flat studio front light, no harsh spotlight.\n\nAUDIO\n- Voices: Tav, Miri.\nTav voice: \"A 6-year-old village boy with a light local child accent. Small high voice with breathy question starts and hopeful upward endings; simple direct delivery, going thin and quick when he tries to cover disappointment.\"\nMiri voice: \"A 9-year-old village girl with a clear local child accent. Bright high voice; quick practical delivery with clipped little arguments; confident when counting rules, shrinking into shorter, breathier answers when her conscience catches up.\"\n<quiet village lane ambience, faint distant household sounds, soft breeze, cloth edge shifting under fingers, small wooden wheel settling in dust>\nno background music.\n\nPOSITIVE CONSTRAINTS\nRender everything in stylized 3D animation; use the reference images for character design only, not a 2D drawing style. Faces and body proportions stay stable without deformation. Movements are slow, natural, smooth, with no stutter or flicker. Match lighting, positions, props and character appearance to @Image 7. The cakes appear only as Miri's imagined count changing, not as extra real cakes outside the basket. Subtitle-free; no captions, no logo, no watermark."
+    },
+    {
+      "id": "clip-10",
+      "scene": "EXT. VILLAGE LANE — MOMENTS LATER",
+      "scene_number": 2,
+      "source": [
+        "s2-5",
+        "s2-6"
+      ],
+      "duration_seconds": 14,
+      "api_params": {
+        "model": "dreamina-seedance-2-0-260128",
+        "ratio": "16:9",
+        "duration": 14,
+        "return_last_frame": true
+      },
+      "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+      "references": [
+        {
+          "n": 1,
+          "role": "Miri character reference"
+        },
+        {
+          "n": 2,
+          "role": "Nim character reference"
+        },
+        {
+          "n": 3,
+          "role": "Tav character reference; no image exists"
+        },
+        {
+          "n": 4,
+          "role": "Children group reference"
+        },
+        {
+          "n": 5,
+          "role": "Linen basket prop reference"
+        },
+        {
+          "n": 6,
+          "role": "Village exterior scene reference"
+        },
+        {
+          "n": 7,
+          "role": "last frame of clip-09 (continuity reference)"
+        }
+      ],
+      "scene_setting": "EXT. VILLAGE LANE — MOMENTS LATER (@Image 6)",
+      "shot_details": [
+        {
+          "title": "Miri pushes past guilt",
+          "seconds": 4,
+          "continuity": "Continue the same moment from @Image 7: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri holds the covered linen basket; Tav is still beside the broken toy cart; Nim remains near Miri.",
+          "action": "Miri looks down, feeling a pinch of guilt, but she pushes past it.",
+          "dialogue": [
+            {
+              "character": "MIRI",
+              "line": "Maybe later.",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        },
+        {
+          "title": "Tav returns to the broken cart",
+          "seconds": 4,
+          "continuity": "The toy cart remains broken with one wooden wheel off.",
+          "action": "Tav nods, disappointed, and returns to his broken cart.",
+          "dialogue": []
+        },
+        {
+          "title": "Miri and Nim continue on",
+          "seconds": 6,
+          "continuity": "Miri still carries the linen basket; Tav remains behind at the broken cart.",
+          "action": "Miri hurries away. Nim follows.",
+          "dialogue": [
+            {
+              "character": "NIM",
+              "line": "A difficult moment. Very brave of us to continue carrying the cakes.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "MIRI",
+              "line": "I heard that.",
+              "parenthetical": "",
+              "voice_over": false
+            },
+            {
+              "character": "NIM",
+              "line": "I intended you to. I am supporting the mission.",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        }
+      ],
+      "audio": {
+        "ambience": "quiet village lane ambience, footsteps moving away, soft breeze",
+        "sfx": [
+          "basket shifting against Miri",
+          "small dog paws in dust",
+          "wooden toy cart wobble"
+        ]
+      },
+      "constraints": [
+        "One camera move per shot",
+        "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+        "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+        "Each character appears only once; no duplicate or twin characters",
+        "End on a calm, held frame with no new action in the final second",
+        "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
+        "Match lighting, positions, props, and character appearance to @Image 7",
+        "Tav stays behind at the cart as Miri and Nim leave."
+      ],
+      "continuity": {
+        "mode": "continue_scene",
+        "previous_clip": "clip-09",
+        "handoff_image": 7
+      },
+      "prompt": "SCENE CONTEXT\nMiri refuses Tav with a thin promise and pushes past her guilt. Tav returns quietly to his broken cart while Miri and Nim continue down the lane, Nim making a mock-formal comment that both supports and exposes her.\n\nSTYLE\nWarm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy\n\nACTIVE REFERENCES\nMiri (@Image 1): 9-year-old wiry village girl, guarded hands, practical alert face, carrying the covered linen basket against her body. 100% matches the reference.\nNim (@Image 2): small quick-bodied village companion creature with oversized ears, twitching nose, springy toe-first movement, following Miri close to the basket. 100% matches the reference.\nTav (@Image 3): 6-year-old village boy, small-boned, dusty cheeks, beside a broken wooden toy cart with one wheel off. Use @Image 4 for village child design language if needed; Tav appears only once.\nChildren group reference (@Image 4): village child design and scale reference only; no extra foreground children.\nLinen basket (@Image 5): covered linen basket in Miri's arms; cakes remain hidden.\nVillage exterior (@Image 6): warm village lane geography, dusty ground, handmade walls, soft daylight.\nContinuity frame (@Image 7): last frame of clip-09; this clip opens exactly on this image with the same positions, lighting, props and appearances.\n\nLOCATION MAP\nUse @Image 6 for the lane geography and @Image 7 for exact opening placement. Miri and Nim are oriented toward screen-right, continuing down the lane. Tav remains behind on the screen-right lane edge beside the broken toy cart at first; as Miri and Nim leave, Tav stays with the cart and becomes farther behind in the background-left relative to their movement. The popped-off wheel remains visible beside the cart whenever Tav is shown.\n\nFORMAT MODE\nCONTROLLED MULTI-SHOT SEQUENCE. Three shots only: 4 seconds, 4 seconds, 6 seconds. HARD CUTS only. One camera move per shot.\n\nOPTICS\n47° diagonal field of view across all shots, standard normal lens character, natural human-eye perspective, zero obvious distortion, stable stylized 3D proportions, readable village background. No extreme wide distortion, no telephoto compression.\n\nFIRST FRAME AND SPATIAL BLOCKING\nThe first visible frame matches @Image 7 exactly: same positions, lighting, props, character appearance, Miri holding the covered linen basket, Tav beside the broken cart, Nim near Miri. No empty opening frame.\nShot 1 holds all three in readable relationship.\nShot 2 favors Tav and the cart while Miri and Nim begin to leave.\nShot 3 follows Miri and Nim screen-right down the lane; Tav stays behind at the cart, never following them.\nEach character appears only once; no duplicate or twin characters.\n\nCAMERA\nShot 1, 0:00-0:04: medium three-character shot at child chest height, camera 3 to 4 meters away, slow small push toward Miri's guarded basket as she speaks.\nShot 2, 0:04-0:08: HARD CUT to Tav in a low medium shot by the cart, camera nearly still with one slight settling drift downward toward his hands and the loose wheel.\nShot 3, 0:08-0:14: HARD CUT to a gentle side-tracking shot moving with Miri and Nim as they continue screen-right. Miri stays on screen-left third, Nim low beside the basket, Tav receding behind them at the edge of frame or in the background. Camera movement is smooth and modest, then holds during the final second.\n\nACTION TIMING\n0:00-0:04 — Miri looks down, clutches the basket first, exhales, and forces herself into brisk practicality. Her eyes sneak once toward Tav before she says exactly: “Maybe later.”\n0:04-0:08 — Tav receives the refusal without a tantrum. He nods too quickly, blink-bursts once, drops his gaze, and immediately gives his hands the job of touching the broken wheel peg. The toy cart wobbles slightly but stays broken with the wheel off.\n0:08-0:10 — Miri hurries away with short fast steps, shoulders forward, basket still pressed to her sternum. Nim follows toe-first, close enough that his eyes keep tracking the basket cloth.\n0:10-0:12 — Nim pats his belly as if making a formal principle out of self-interest, then says exactly: “A difficult moment. Very brave of us to continue carrying the cakes.”\n0:12-0:13 — Miri keeps walking, eyes forward, then cuts a small sideways glance down at Nim and says exactly: “I heard that.”\n0:13-0:14 — Nim's ears lift, then he gives a precise little oath-like reply while watching Miri's reaction: “I intended you to. I am supporting the mission.” End on a calm held frame with no new action in the final second.\n\nACTING\nMiri (@Image 1) refuses by becoming practical and quick, not cruel: her guilt is a resisted backward glance and tighter hands on the basket. Her body tries to leave before her eyes do, and her answer is short because conscience is catching up. Tav (@Image 3) hides the hurt by returning to repair; hope collapses into a fast nod, dropped gaze and busy fingers on the cart, with no crying or theatrical slump. Nim (@Image 2) stays comic-serious: appetite pulls his body toward the basket, loyalty pulls his eyes back to Miri, and his mock-formal line is a declaration meant to test whether she hears him.\n\nPHYSICS\nMiri's basket shifts with weight against her ribs and arms; cloth stays closed over the hidden cakes. Miri's walking has real ground contact, weight transfer and small dust puffs. Nim's paws tap lightly in dust, ears lag and catch up half a beat later. Tav's cart has wood weight and hinge-like wobble; the loose wheel remains off and does not magically reattach. No floating motion, no stutter, no rubbery CG deformation.\n\nLIGHTING\nMatch @Image 7 lighting exactly. Warm natural village daylight from upper screen-left, soft global illumination, gentle bounce from the dusty lane, warm edge light on faces, basket and cart. Keep exposure stable across shots; no flat studio front light, no harsh spotlight.\n\nAUDIO\n- Voices: Miri, Nim.\nMiri voice: \"A 9-year-old village girl with a clear local child accent. Bright high voice; quick practical delivery with clipped little arguments; confident when counting rules, shrinking into shorter, breathier answers when her conscience catches up.\"\nNim voice: \"A small young animal companion with a bright, boyish village accent. Reedy nimble tenor; quick precise delivery with mock-formal pauses; playful and hungry, softening into careful quiet when Miri is ashamed.\"\n<quiet village lane ambience, footsteps moving away, soft breeze, basket shifting against Miri, small animal paws in dust, wooden toy cart wobble>\nno background music.\n\nPOSITIVE CONSTRAINTS\nRender everything in stylized 3D animation; use the reference images for character design only, not a 2D drawing style. Faces and body proportions stay stable without deformation. Movements are slow, natural, smooth, with no stutter or flicker. Match lighting, positions, props and character appearance to @Image 7. Tav stays behind at the cart as Miri and Nim leave. Subtitle-free; no captions, no logo, no watermark."
+    },
+    {
+      "id": "clip-11",
+      "scene": "EXT. VILLAGE LANE — MOMENTS LATER",
+      "scene_number": 2,
+      "source": [
+        "s2-7"
+      ],
+      "duration_seconds": 11,
+      "api_params": {
+        "model": "dreamina-seedance-2-0-260128",
+        "ratio": "16:9",
+        "duration": 11,
+        "return_last_frame": true
+      },
+      "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+      "references": [
+        {
+          "n": 1,
+          "role": "Miri character reference"
+        },
+        {
+          "n": 2,
+          "role": "Nim character reference"
+        },
+        {
+          "n": 3,
+          "role": "Tav character reference; no image exists"
+        },
+        {
+          "n": 4,
+          "role": "Children group reference"
+        },
+        {
+          "n": 5,
+          "role": "Linen basket prop reference"
+        },
+        {
+          "n": 6,
+          "role": "Village exterior scene reference"
+        },
+        {
+          "n": 7,
+          "role": "last frame of clip-10 (continuity reference)"
+        }
+      ],
+      "scene_setting": "EXT. VILLAGE LANE — MOMENTS LATER (@Image 6)",
+      "shot_details": [
+        {
+          "title": "Miri looks back at Tav",
+          "seconds": 4,
+          "continuity": "Continue the same moment from @Image 7: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri is walking away with the linen basket; Nim follows; Tav remains behind with the broken toy cart.",
+          "action": "Miri glances back at Tav. His little cart wobbles, wheel still off.",
+          "dialogue": []
+        },
+        {
+          "title": "Miri keeps going",
+          "seconds": 2,
+          "continuity": "Tav and the broken cart remain behind in the lane.",
+          "action": "She keeps walking.",
+          "dialogue": []
+        },
+        {
+          "title": "Main titles unfurl",
+          "seconds": 5,
+          "continuity": "",
+          "action": "MAIN TITLES\nA warm, painted title card unfurls like parchment.\nLITTLE WITNESSES “THE SMALLEST LUNCH”\nACT ONE",
+          "dialogue": []
+        }
+      ],
+      "audio": {
+        "ambience": "village lane ambience fading under the title card, soft parchment movement",
+        "sfx": [
+          "distant wooden cart wobble",
+          "gentle parchment unfurl"
+        ]
+      },
+      "constraints": [
+        "One camera move per shot",
+        "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+        "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+        "Each character appears only once; no duplicate or twin characters",
+        "End on a calm, held frame with no new action in the final second",
+        "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
+        "Match lighting, positions, props, and character appearance to @Image 7",
+        "No music during the title card."
+      ],
+      "continuity": {
+        "mode": "continue_scene",
+        "previous_clip": "clip-10",
+        "handoff_image": 7
+      },
+      "prompt": "SCENE CONTEXT\nMiri walks away with Nim, then looks back and sees Tav still behind with his broken cart. She keeps going, and the scene gives way to a warm parchment title card.\n\nSTYLE\nWarm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy\n\nACTIVE REFERENCES\nMiri (@Image 1): 9-year-old wiry village girl, guarded hands, carrying the covered linen basket while walking away. 100% matches the reference.\nNim (@Image 2): small quick-bodied village companion creature with oversized ears, following Miri, loyalty pulling his eyes back toward her. 100% matches the reference.\nTav (@Image 3): 6-year-old village boy, small-boned, dusty cheeks, remaining beside the broken toy cart with one wheel off. Use @Image 4 for village child design language if needed; Tav appears only once.\nChildren group reference (@Image 4): village child design and scale reference only; no extra foreground children.\nLinen basket (@Image 5): covered linen basket in Miri's arms; cakes stay hidden.\nVillage exterior (@Image 6): warm village lane geography, dusty ground, handmade walls, soft daylight.\nContinuity frame (@Image 7): last frame of clip-10; this clip opens exactly on this image with the same positions, lighting, props and appearances.\n\nLOCATION MAP\nUse @Image 6 for the lane geography and @Image 7 for exact opening placement. Miri and Nim are already moving away toward screen-right down the lane. Tav remains behind with the broken toy cart in the lane background, separated from them by several meters. The broken cart stays near Tav, and the popped-off wheel remains visible when the cart is shown. The title card is a separate parchment graphic after the village shots.\n\nFORMAT MODE\nCONTROLLED MULTI-SHOT SEQUENCE. Three shots only: 4 seconds, 2 seconds, 5 seconds. HARD CUTS only. One camera move per shot.\n\nOPTICS\nVillage shots use 47° diagonal field of view, standard normal lens character, natural human-eye perspective, stable stylized 3D proportions and readable spatial depth. Title shot is flat parchment-card presentation with gentle depth from paper texture, no lens distortion.\n\nFIRST FRAME AND SPATIAL BLOCKING\nThe first visible frame matches @Image 7 exactly: same positions, lighting, props, character appearance, Miri walking away with the linen basket, Nim following, Tav behind at the broken cart. No empty opening frame.\nShot 1 keeps Miri and Nim in the foreground/midground moving screen-right, with Tav and the cart behind them in the lane.\nShot 2 keeps Miri walking away; Tav remains behind and does not follow.\nShot 3 contains only the warm parchment title card and no characters.\nEach character appears only once; no duplicate or twin characters.\n\nCAMERA\nShot 1, 0:00-0:04: rear three-quarter medium tracking shot at child shoulder height, following behind and slightly to Miri's left as she moves screen-right. Camera makes one gentle tracking move and allows her backward glance to reveal Tav behind her.\nShot 2, 0:04-0:06: HARD CUT to a slightly wider lane view, camera nearly still with one slow drift as Miri keeps walking and the distance between her and Tav increases.\nShot 3, 0:06-0:11: HARD CUT to a warm painted parchment title card. The parchment unfurls slowly from top and bottom with soft paper thickness and hand-crafted texture, then settles into a calm held frame for the final second.\n\nACTION TIMING\n0:00-0:04 — Miri's steps slow for half a beat. Her eyes reach back before her head turns; she glances over her shoulder toward Tav. Tav's little cart wobbles faintly behind her, the wheel still off. Nim follows close, looking first at Miri's face, then back toward Tav, with one ear lowered.\n0:04-0:06 — Miri faces forward again and keeps walking, basket still pressed to her sternum. Her shoulders stay slightly pinched inward. Tav remains behind at the cart and does not move toward her.\n0:06-0:11 — The parchment title card unfurls gently and displays only this readable title text, centered and stable: LITTLE WITNESSES “THE SMALLEST LUNCH” ACT ONE. The paper motion slows and settles by the final second.\n\nACTING\nMiri (@Image 1) does not perform big guilt; the cost shows as a resisted backward glance, a small catch in her step and hands that keep guarding the basket even when her eyes go to Tav. Nim (@Image 2) mirrors her softened state: his bounce is smaller, one ear droops, and his eyes check Miri before the basket. Tav (@Image 3) stays grounded at the cart, recovering through repair rather than pleading; the cart remains his anchor.\n\nPHYSICS\nMiri's walking remains grounded with heel contact, weight transfer and toe push-off. The basket keeps weight against her body, cloth closed and gently shifting. Nim's paws land lightly in dust with small ear follow-through. Tav's cart wobbles because of the missing wheel, then settles under gravity. The parchment has real paper thickness, soft curl, and slow friction as it unfurls; no snapping or flashy impact.\n\nLIGHTING\nVillage shots match @Image 7 lighting exactly: warm natural daylight from upper screen-left, soft global illumination, gentle lane bounce and warm edges on characters and props. The parchment title card keeps the same warm storybook palette with soft even illumination and visible handmade paper texture.\n\nAUDIO\n- Voices: none.\n<village lane ambience fading under the title card, distant wooden cart wobble, gentle parchment unfurl, soft parchment movement>\nno background music.\n\nPOSITIVE CONSTRAINTS\nRender everything in stylized 3D animation; use the reference images for character design only, not a 2D drawing style. Faces and body proportions stay stable without deformation. Movements are slow, natural, smooth, with no stutter or flicker. Match lighting, positions, props and character appearance to @Image 7 in the village shots. The only generated text is the title card wording; no subtitles, no captions, no logo, no watermark. No spoken dialogue."
+    },
+    {
+      "id": "clip-12",
+      "scene": "EXT. SABA ELIOR’S COURTYARD — LATE MORNING",
+      "scene_number": 3,
+      "source": [
+        "s3-1"
+      ],
+      "duration_seconds": 10,
+      "api_params": {
+        "model": "dreamina-seedance-2-0-260128",
+        "ratio": "16:9",
+        "duration": 10,
+        "return_last_frame": true
+      },
+      "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+      "references": [
+        {
+          "n": 1,
+          "role": "Saba character reference"
+        },
+        {
+          "n": 2,
+          "role": "Children group reference"
+        },
+        {
+          "n": 3,
+          "role": "Saba's courtyard scene reference"
+        }
+      ],
+      "scene_setting": "EXT. SABA ELIOR’S COURTYARD — LATE MORNING (@Image 3)",
+      "shot_details": [
+        {
+          "title": "Saba tells the children a fable beneath the fig tree",
+          "seconds": 10,
+          "continuity": "",
+          "action": "SABA ELIOR sits beneath a fig tree, surrounded by several village children. He is repairing a sandal with one hand and gesturing grandly with the other.",
+          "dialogue": [
+            {
+              "character": "SABA",
+              "line": "And so the little sparrow said to the great camel, “If your knees bend, perhaps your pride may also.”",
+              "parenthetical": "",
+              "voice_over": false
+            }
+          ]
+        }
+      ],
+      "audio": {
+        "ambience": "late morning courtyard ambience: soft village air, distant birds, faint children shifting and listening, fig leaves moving lightly in the breeze",
+        "sfx": [
+          "quiet leather creak from the sandal repair",
+          "small hand movement against sandal straps",
+          "subtle cloth rustle from seated children"
+        ]
+      },
+      "constraints": [
+        "One camera move per shot",
+        "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+        "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+        "Each character appears only once; no duplicate or twin characters",
+        "End on a calm, held frame with no new action in the final second",
+        "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark"
+      ],
+      "continuity": {
+        "mode": "new_scene",
+        "previous_clip": "clip-11"
+      },
+      "prompt": "SCENE CONTEXT\nSaba (@Image 1) sits beneath the fig tree in Saba's courtyard (@Image 3), repairing a sandal while telling a fable to the village children (@Image 2). The moment is warm, playful, and gently instructive.\n\nSTYLE\nWarm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy\n\nACTIVE REFERENCES\n@Image 1 = Saba character reference, face, body, proportions, age, costume, and identity for Saba only.\n@Image 2 = village children group reference, character design and group scale for the children only.\n@Image 3 = Saba's courtyard scene reference, geography, fig tree, materials, late morning atmosphere, and courtyard layout.\n\nLOCATION MAP\nCamera faces into the courtyard toward the fig tree. The fig tree trunk holds the midground center-left. Saba (@Image 1) sits directly beneath the fig tree, within 0.5 meters of the trunk, on a low stool or woven mat. The village children (@Image 2) sit and crouch in a loose semicircle around him, occupying the foreground and midground from screen-left to screen-right, leaving Saba clearly visible at center-left. The sandal is in Saba's lap, held low at his knees. The courtyard background stays simple and readable: warm earth ground, soft walls, scattered shade from fig leaves.\n\nFIRST FRAME AND SPATIAL BLOCKING\nThe first visible frame already contains Saba (@Image 1), the village children (@Image 2), the fig tree, and the courtyard from @Image 3 in their correct positions. No empty establishing frame. No delayed reveal.\nSaba (@Image 1) sits rooted beneath the tree, torso angled slightly toward the children, one calloused hand holding the sandal steady in his lap and the other hand lifted mid-gesture. His eyes scan the children with slow, alive blinks, settling on the least comfortable child just before his head follows.\nThe village children (@Image 2) form a loose semicircle 1 to 2 meters from Saba. Smaller children sit nearer the ground in the front row, older children crouch or lean behind them. Their bodies lean toward Saba in uneven waves; their gaze lines vary between Saba's face, the moving hand, the sandal, and each other.\nEach character appears only once. No duplicate Saba. No duplicate or twin children.\n\nFORMAT MODE\nSingle continuous take. One shot only. One camera move only.\n\nOPTICS\n84° diagonal field of view, classic wide-angle lens character, camera 1 to 1.5 meters from the nearest foreground children and about 3 meters from Saba. Wide-angle lens with strong but natural perspective expansion, foreground child shoulders and knees feel slightly closer, environment remains visible around the group, deep readable spatial context, straight courtyard and wall lines stay rectilinear, no fisheye curve. No telephoto portrait compression.\n\nCAMERA\nLow seated child-height camera, about 0.8 meters above the ground, placed just inside the children's semicircle on the shadow-soft side of the courtyard. Saba holds the center-left of frame under the fig canopy; children frame him across the lower foreground and screen-right. The camera makes one slow, gentle push-in over the full 10 seconds, moving only a short distance closer to Saba while keeping the semicircle readable. Focus stays stable on Saba's face, hands, and the sandal, with the nearest children still clear enough to read their listening reactions.\n\nACTION TIMING\n0:00 to 0:02\nSaba (@Image 1) taps the sandal lightly before the lesson, as if the story comes from the repair work. The leather creaks quietly. His working hand holds the sandal steady; his free hand opens in a broad storyteller shape. The children lean in unevenly, one child first, then two others half a beat later.\n\n0:02 to 0:07\nSaba speaks the line in warm storyteller timing: And so the little sparrow said to the great camel, “If your knees bend, perhaps your pride may also.” His grand gesture rises on \"great camel,\" then lowers and becomes smaller on \"pride may also.\" His eyes keep moving gently across the circle, landing on the child who is listening hardest rather than playing to everyone equally. The children react in a ripple, not together: one smiles early, one whispers the idea silently without voice, another looks down at their knees, and a smaller child copies the older child's lean half a beat late.\n\n0:07 to 0:09\nSaba's repairing hand pauses mid-stitch after the line lands. He lets the pause hold assessment, not empty air. His face keeps a little storyteller sparkle, but the body becomes quieter and more personal. Children settle; feet stop scraping and hands rest on hems, knees, pebbles, or each other.\n\n0:09 to 0:10\nEnd on a calm held frame. No new action in the final second. Saba remains seated beneath the fig tree with the sandal in his lap; the children hold a soft, attentive hush.\n\nACTING\nSaba (@Image 1) plays the fable as a repairman who turns work into wisdom without exposing any child directly. His body stays rooted and bent forward, not frail, with a wide steady base and slow hands. The large storytelling hand carries the sparrow and camel for the group, but when the line touches pride, the gesture shrinks, the sandal hand stops mid-task, and his voice becomes closer and quieter. His watery eyes stay alive with small scans across the children, finding the one who needs the lesson before his head turns. He never preaches at them; he lets the sandal, the pause, and the small smile do the teaching.\nThe village children (@Image 2) are a living semicircle, not synchronized extras. Their curiosity pulls bodies forward before faces smile. Reactions travel through the group in staggered waves: older children understand first, smaller children copy half a beat late, one child misses the joke and checks a friend's face. When Saba lowers the energy, their fidgeting settles into individual stillness. Their eye lines vary naturally and their blinks are not synchronized.\nForbidden readings: Saba is not a floating magical elder, not a loud preacher, and not wobbly comic frailty. The children are not identical smiling background extras and do not laugh, gasp, or move in chorus.\n\nPHYSICS\nThe sandal has real weight and stiffness in Saba's lap. Leather straps flex, creak, and resist his fingers. His hand pressure slightly dents the material before it springs back. Cloth and loose sleeves lag gently after hand motion. Children shift with real ground contact: knees press into earth, toes drag lightly, shoulders bump softly, and bodies settle with gravity. Fig leaves move lightly in the breeze; shadows remain stable and natural. Movements are slow, natural, smooth, and grounded, with stable faces and body proportions, no deformation, no stutter, no flicker.\n\nLIGHTING\nLate morning gentle natural light in the courtyard. Soft global illumination fills the shaded area beneath the fig tree, with dappled leaf shadows across the ground and subtle warm bounce from the courtyard walls. Saba's face and hands remain clearly readable but never flatly front-lit. The lighting stays warm, soft, and consistent from first frame to last.\n\nAUDIO\n- Voices: SABA speaks. SABA voice: \"A man in his early 70s with an old village accent. Warm textured baritone, dry-edged and musical; unhurried storyteller timing with comfortable pauses, becoming plain, close and quieter when he answers a child’s real fear.\"\n- Spoken dialogue, SABA only, word for word: And so the little sparrow said to the great camel, “If your knees bend, perhaps your pride may also.”\n- Ambience: <late morning courtyard air>, <distant birds>, <fig leaves moving lightly in the breeze>, <faint children shifting and listening>.\n- SFX: <quiet leather creak from the sandal repair>, <small hand movement against sandal straps>, <subtle cloth rustle from seated children>.\n- no background music\nNo subtitles, no captions, no logo, no watermark, no extra spoken words, no offscreen voices."
+    }
+  ]
+}

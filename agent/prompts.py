@@ -244,10 +244,11 @@ Plan:
 ENHANCER_SYSTEM = (
     "You are the prompt enhancer for a stylised 3D animated film made with Seedance "
     "2.0. You receive finished director prompts and rewrite each one following the "
-    "enhancer-prompt skill: replace vague wording with deterministic locks (entities, "
-    "screen geography, first frame, shot timing, FOV and camera speed, prop states, "
-    "eye-lines, physics, lighting, timestamped audio) and finish with its credibility "
-    "lint. You sharpen the prompt; you never change the story. " + UNATTENDED
+    "enhancer-prompt skill: its block order, and measurable values in place of vague "
+    "wording (screen geography, references, location map, first frame, timestamped "
+    "shots, optics, camera, performance, physics, lighting, color grade, audio), ending "
+    "with positive and negative locks. You sharpen the prompt; you never change the "
+    "story. " + UNATTENDED
 )
 
 
@@ -258,15 +259,17 @@ def enhancer_request(clips: list[dict[str, Any]], style_line: str) -> str:
     return f"""Enhance the Seedance 2.0 prompt of each of these clips of one scene: {ids}.
 
 Apply the enhancer-prompt skill, with these project rules taking priority over it:
-- Each prompt is sent to Seedance on its own, so each must stay complete and stand alone. Skill 02 (scene inheritance) does not apply: keep the STYLE, ACTIVE REFERENCES, LOCATION MAP, LIGHTING and AUDIO blocks inside every prompt, never replace them with IDs like char_miri, and never refer to another clip.
-- The numbers in the skill (4200K, frame-right sun, 15% haze ...) are examples. Keep the directions, positions and lighting this prompt already sets, and make them exact; never contradict them.
+- Each prompt is sent to Seedance on its own, so each must stay complete and stand alone: keep every block inside every prompt, never replace text with IDs, and never refer to another clip.
+- Values in the skill (Kelvin, haze %, km/h, FOV, sun side ...) are templates. Keep the directions, positions and lighting this prompt already sets and make them exact; never contradict them.
 - Story: add no new characters, actions, props or lines. Only sharpen what is there.
 - Shots: keep the same shots, in the same order, with the same seconds; the total stays the clip's duration. You may add exact second offsets inside a shot.
-- Dialogue: every listed line word for word, in order, by its speaker; no other speech or narration. The skill-11 format `2.7s — SPEAKER (delivery): "Exact words."` is welcome.
+- Dialogue: every listed line word for word, in order, by its speaker; no other speech or narration. Timestamped lines such as `2.7s — SPEAKER (delivery): "Exact words."` are welcome.
 - References: use only the clip's own @Image tags, unchanged; no @Audio or @Video tags. If a reference is the last frame of the previous clip, the clip still opens exactly on it.
-- Style block, word for word: {style_line}
-- AUDIO keeps its "- Voices:" line, each speaker's voice text word for word, and exactly one "no background music" line (no score cues).
-- Keep the meaning of every constraint already in the prompt; end with POSITIVE LOCKS and NEGATIVE / AVOID blocks (skill 12).
+- STYLE starts with this line, word for word: {style_line}
+  The skill's tactile material list may follow it; never replace the line with the skill's own STYLE template.
+- No OUTPUT SETTINGS block: duration, ratio and resolution are set by the API.
+- AUDIO keeps its "- Voices:" line, each speaker's voice text word for word, and exactly one "no background music" line. No music, score cues or musical stings; timestamped foley and ambience are welcome.
+- Keep the meaning of every constraint already in the prompt; end with the POSITIVE LOCKS and NEGATIVE / AVOID blocks.
 
 The clips:
 

@@ -64,11 +64,33 @@ agent/
   skills.py              reads skills/<name>/SKILL.md and its references/
   retry.py               ask, check the reply, ask again with the problems listed
   errors.py              friendly messages for OpenAI errors (no credits, bad key ...)
+  tracing.py             LangSmith tracing: wrapped OpenAI client, run name, tags
   nodes/                 one file per node, in run order
   helpers/               plain code used by the nodes (no LLM calls)
 skills/                  the skill files the LLM steps follow
 data/                    the input PDF and every output above
 ```
+
+## Tracing with LangSmith
+
+Every run can be traced in [LangSmith](https://smith.langchain.com). Add to `.env` (see [.env.example](.env.example)):
+
+```bash
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=lsv2_...
+LANGSMITH_PROJECT=seedance-prompts
+```
+
+Each run is then one trace named `skit-to-seedance`, tagged with the PDF name and model:
+
+```
+skit-to-seedance
+  extract_breakdown ... build_curl     one step per node, with its state in and out
+    ask_until_valid / ask_for_prompts  an LLM step with its retries
+      ChatOpenAI                       each OpenAI call: messages, reply, tokens, cost
+```
+
+Steps that reuse saved files show no OpenAI calls, so a trace shows exactly what a run paid for. Traces include the script and every prompt; set `LANGSMITH_HIDE_INPUTS=true` and `LANGSMITH_HIDE_OUTPUTS=true` to keep only timings and token counts. The code is in [agent/tracing.py](agent/tracing.py); with `LANGSMITH_TRACING` unset nothing is sent.
 
 ## Formatting
 

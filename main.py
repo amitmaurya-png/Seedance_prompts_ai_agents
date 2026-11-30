@@ -7,7 +7,8 @@ skit PDF -> breakdown -> acting profiles -> asset prompts -> prompt.json -> curl
     python main.py                 # uses SKIT_PDF from agent/config.py
     python main.py path/to/skit.pdf
 
-Reads OPENAI_API_KEY (and optionally OPENAI_MODEL) from .env.
+Reads OPENAI_API_KEY (and optionally OPENAI_MODEL) from .env, plus the LangSmith
+settings when tracing is wanted (see .env.example and agent/tracing.py).
 Per-node skills, paths and MAX_SCENES are set in agent/config.py.
 """
 
@@ -20,7 +21,7 @@ from dotenv import load_dotenv
 # Load .env before anything creates the OpenAI client.
 load_dotenv()
 
-from agent import build_graph, initial_state  # noqa: E402
+from agent import build_graph, initial_state, tracing  # noqa: E402
 from agent.config import ASSET_PROMPTS_JSON, CHARACTERS_JSON, CURL_JSON, PROMPT_JSON, SKIT_PDF  # noqa: E402
 from agent.errors import describe_openai_error  # noqa: E402
 
@@ -29,10 +30,16 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     pdf_path = sys.argv[1] if len(sys.argv) > 1 else str(SKIT_PDF)
 
+    if tracing.is_enabled():
+        log = logging.getLogger("agent")
+        log.info("LangSmith tracing on (project: %s)", tracing.project_name())
+
     try:
-        result = build_graph().invoke(initial_state(pdf_path))
+        result = build_graph().invoke(initial_state(pdf_path), config=tracing.run_config(pdf_path))
     except openai.OpenAIError as error:
         sys.exit(f"\nStopped: {describe_openai_error(error)}")
+    finally:
+        tracing.flush()
 
     clips = result["clips"]
     commands = result["curl_commands"]["clips"]

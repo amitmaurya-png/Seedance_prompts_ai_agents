@@ -10,6 +10,8 @@ import logging
 from collections.abc import Callable
 from typing import Any
 
+from langsmith import traceable
+
 from agent import config
 from agent.helpers.prompt_repair import prompt_problems, repair_prompt
 from agent.llm import OpenAILLM
@@ -21,6 +23,7 @@ log = logging.getLogger("agent")
 Reply = dict[str, Any]
 
 
+@traceable(name="ask_until_valid", run_type="chain")
 def ask_until_valid(
     llm: OpenAILLM,
     request: str,
@@ -51,6 +54,7 @@ def ask_until_valid(
         ]
 
 
+@traceable(name="ask_for_prompts", run_type="chain")
 def ask_for_prompts(
     llm: OpenAILLM,
     request: str,

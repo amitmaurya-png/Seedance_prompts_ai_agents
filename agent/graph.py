@@ -10,7 +10,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from openai import OpenAI
 
-from agent import config, prompts
+from agent import config, prompts, tracing
 from agent.config import LLMConfig
 from agent.llm import OpenAILLM
 from agent.nodes import (
@@ -29,7 +29,8 @@ from agent.state import PipelineState
 def build_graph(client: OpenAI | None = None) -> CompiledStateGraph:
     """The pipeline as a LangGraph graph, nodes chained in run order."""
     # All LLM nodes share one OpenAI client; each loads only its own skills.
-    client = client or OpenAI()
+    # The client is wrapped for LangSmith, which records its calls when tracing is on.
+    client = client or tracing.traced_client(OpenAI())
 
     def llm(system_prompt: str, skills: tuple[str, ...]) -> OpenAILLM:
         return OpenAILLM(LLMConfig(system_prompt=system_prompt, skills=skills), client)

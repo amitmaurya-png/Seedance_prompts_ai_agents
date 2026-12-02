@@ -1,182 +1,273 @@
----
-name: enhancer-prompt
-description: "Generalized 14-skill prompt enhancer for Seedance 2.0 multi-shot clips — use to turn a finished clip prompt into a deterministic, frame-accurate production prompt: scene context and fixed screen geography, reference registry, depth-layered location map, first frame, timestamped shots, optics, camera, performance, physics, lighting, color grade, audio, style, and positive/negative locks."
----
+# Modular Multi-Shot Animation Prompt Engineering Skills (`SKILLS.md`)
 
-# Generalized Multi-Shot Animation Prompt Engineering Skills (`SKILLS.md`)
+This document defines the complete, non-proprietary prompt engineering specification and validation rules for multi-shot 3D animated video generation. It bridges compact JSON orchestration with high-precision production prompt blocks—eliminating token waste while enforcing strict visual, spatial, physical, and audio credibility.
 
-A domain-agnostic, modular **14-skill specification** for Python prompt-generation agents and video pipelines. Every rule converts loose, multi-clip narrative prompts into deterministic, frame-accurate, high-credibility production prompts without relying on any specific story, character, or setting.
+## Core Architecture: 14-Section Benchmark Blueprint
 
----
+Every compiled multi-shot prompt (and its backing JSON schema) must follow the exact 14-section structure below, separating **invariant static identities** from **timestamped per-shot choreography**:
 
-## Core Engineering Principles
+1. `SCENE CONTEXT`
 
-1. **Static Identity vs. Dynamic Action Separation (Token & Consistency Rule):**  
-   * Permanent visual traits (age, build, skin/coat, layered wardrobe, surface textures, voice timbre, architectural layout) belong **only** in `ACTIVE REFERENCES`.  
-   * Temporary actions, emotions, and locomotion belong **only** in `SHOTS` and `PERFORMANCE`.  
-2. **Narrative \+ Fixed Geography Lock:**  
-   * Every sequence begins with a complete dramatic overview paired with an immutable left-to-right `Screen geography, fixed for all [N] shots` block so the model never flips camera sides or swaps character positions across cuts.  
-3. **Quantified Determinism:**  
-   * Vague adjectives (*"slowly"*, *"warm light"*, *"dusty"*) must always be paired with measurable values (`[SPEED] km/h`, `[TEMP]K`, `[HAZE]%`, `settles within [T] second(s)`).  
-4. **Standardized 16-Block Production Order:** `SCENE CONTEXT` $\rightarrow$ `ACTIVE REFERENCES` $\rightarrow$ `LOCATION MAP` $\rightarrow$ `FIRST FRAME / BLOCKING` $\rightarrow$ `FORMAT MODE` $\rightarrow$ `SHOTS (with CUTS & TAIL HOLD)` $\rightarrow$ `OPTICS` $\rightarrow$ `CAMERA` $\rightarrow$ `PERFORMANCE` $\rightarrow$ `PHYSICS` $\rightarrow$ `LIGHTING` $\rightarrow$ `COLOR GRADE` $\rightarrow$ `AUDIO` $\rightarrow$ `STYLE` $\rightarrow$ `OUTPUT SETTINGS` $\rightarrow$ `POSITIVE LOCKS` (+ `NEGATIVE / AVOID`).
+2. `ACTIVE REFERENCES`
 
----
+3. `LOCATION MAP`
 
-## Skill 01: Narrative `SCENE CONTEXT` & Fixed Screen Geography
+4. `FIRST FRAME / BLOCKING`
 
-* **Purpose:** Establish the full dramatic situation and lock left-to-right spatial positions across every shot in the sequence.  
-* **Rules:**  
-  1. Write 3–5 complete sentences covering: time of day, environment type, protagonist age(s), core dramatic conflict/action, and closing state.  
-  2. Follow immediately with **`Screen geography, fixed for all [N] shots:`** listing:  
-     * Camera orientation relative to primary landmarks (`Camera faces [landmark/axis] throughout`).  
-     * Static landmark anchors (`[Landmark A] is always frame-left`, `[Landmark B] rises frame-right`, `[Boundary/Prop] spans foreground`).  
-     * Fixed character placement (`[Entity A] is always frame-left`, `[Entity B] is always frame-centre to centre-right`, `[Companion] is always frame-right of [Entity B]`, `[Background entity] stays behind at [anchor]`).  
-* **Pass Criteria:** No sequence starts with an action-only fragment; fixed left-to-right placement is declared before Shot 1\.
+5. `FORMAT MODE`
 
-## Skill 02: Static Visual/Wardrobe `ACTIVE REFERENCES` Registry
+6. `SHOTS`&nbsp;  
+7. `OPTICS`
 
-* **Purpose:** Define *what every referenced asset looks and sounds like* in neutral, permanent terms—banning scene-specific action verbs from reference blocks.  
-* **Rules:**  
-  * **Environment Reference (`[env_id]`):** Describe static spatial zones (`Frame-left:`, `Foreground:`, `Frame-right:`, `Background:`) including structures, doorways, practical heat/light sources, ground materials, prop clusters, and distant terrain. Close with: `"The location 100% matches the reference."`  
-  * **Human Character Reference (`[char_id]`):** Specify exact age range, build/stature, skin tone and facial marks, eye color/size, hair length/texture/color, **every garment and accessory layer-by-layer** (base layer, outer garment, trim/border, belt/sash, jewelry/cord, footwear), and vocal profile (`Voice: [timbre, age, cadence].`). Close with: `"She/He 100% matches the reference."`  
-  * **Creature / Animal Companion Reference (`[companion_id]`):** Specify species, gender, relative scale (`child-sized` / `reaching [height]`), full coat/fur color map (body, chest/muzzle, ear tips/insides, lower limbs, tail tip), eye/brow/nose details, explicit attire rule (`wears no clothing` or exact harness/garment), and vocal profile. Close with: `"He/She 100% matches the reference."`  
-  * **Hero Prop Reference (`[prop_id]`):** Specify material, exact item count (`exactly [N] items`), internal geometry (`arranged in a tight triangle`), surface sheen/finish, and scale relative to character hands. Close with: `"The [prop] 100% matches the reference."`  
-* **Pass Criteria:** Zero temporary scene verbs (*"running"*, *"hiding"*, *"looking worried"*) appear inside `ACTIVE REFERENCES`.
+8. `CAMERA`
 
-## Skill 03: Depth-Layered `LOCATION MAP` & Camera-Side Rule
+9. `PERFORMANCE`
 
-* **Purpose:** Separate static 3D depth planes from character travel paths and lock the camera to one side of the 180° action line.  
-* **Rules:**  
-  1. Partition the set into three explicit depth planes:  
-     * `Foreground:` Immediate ground surface, scatter, low barriers, and near-lens elements.  
-     * `Midground:` Primary action zone mapped left-to-right (`Frame-left:`, `Centre:`, `Frame-right:`).  
-     * `Background:` Distant architecture, foliage, horizon/sky, and atmospheric depth cues.  
-  2. Add a separate `Movement path:` line defining character entry, travel vector, and stopping point.  
-  3. Add a camera-side lock (`The camera always stays on the [landmark/shadow] side of the action`).  
-* **Pass Criteria:** Static set depth layers are cleanly separated from character motion paths.
+10. `PHYSICS`
 
-## Skill 04: `FIRST FRAME / BLOCKING` & Continuity Anchoring
+11. `LIGHTING`
 
-* **Purpose:** Prevent empty, static, or delayed openings at `0.0s` and isolate generational drift between chained clips.  
-* **Rules:**  
-  1. Specify the exact framing, visible landmarks, and active character/prop positions at `0.0s`.  
-  2. Mandate live motion on frame one (`Every figure is already moving in the first frame: [ongoing micro-actions]`) unless the shot is explicitly an unoccupied environment plate (`No people.`).  
-  3. When chaining from a prior clip's final frame, explicitly bind both the continuity frame reference and canonical entity reference IDs so visual drift does not compound.  
-* **Pass Criteria:** Frame 1 describes active, ongoing motion and immediate spatial readability.
+12. `COLOR GRADE`
 
-## Skill 05: `FORMAT MODE` & Atomic Timestamped `SHOTS` with `TAIL HOLD`
+13. `AUDIO`
 
-* **Purpose:** Replace loose, multi-line shot paragraphs with frame-accurate shot segments, explicit cut markers, camera velocities, exact dialogue timestamps, and a closing hold.  
-* **Rules:**  
-  1. Open `FORMAT MODE` with the exact deterministic rule: `"Timed multishot of [N] shots and [XX.X] seconds. Cuts happen only at the stated points, and the camera does not cut on its own."`  
-  2. Format every shot block header as: `[start]s to [end]s — SHOT [K] · [UPPERCASE SHOT TITLE]`  
-  3. Inside each shot, specify:  
-     * Shot scale, camera angle/height, prime `FOV` (`[XX]°`), focus depth, camera move with exact velocity (`[V] km/h`), and `"with no drift mid-segment"`.  
-     * Sub-second action beats (`At [X.X]s...`).  
-     * Dialogue lines (max **1–3 short turns per shot**) with exact second cues and delivery tags: `[X.X]s — [SPEAKER] ([delivery cue]): "[Exact scripted line.]"`  
-  4. Separate every shot with an explicit cut marker on its own line: `[X.X]s HARD CUT` (or `INSERT CUT` / `REVERSE CUT`).  
-  5. End the final shot with an explicit continuous hold block: `[T_end - 1.0]s to [T_end]s — TAIL HOLD (same shot, continuous)` detailing held expressions/poses and `"there is no new dialogue"`.  
-* **Pass Criteria:** Every spoken line has a second timestamp; every camera move has a velocity (`km/h`) or static lock; a `TAIL HOLD` closes the clip.
+14. `STYLE` \+ `OUTPUT SETTINGS` \+ `POSITIVE LOCKS` \+ `NEGATIVE / AVOID`
 
-## Skill 06: Shot-by-Shot `OPTICS` & Rectilinear Anti-Drift Lock
+## Skill 01: `SCENE CONTEXT` — Narrative Completeness & Fixed Screen Geography
 
-* **Purpose:** Map every individual shot to a dedicated prime lens field of view (`FOV`) instead of applying a single blanket FOV across an entire multi-shot sequence.  
-* **Rules:**  
-  1. List every shot number explicitly with its diagonal `FOV` and depth-of-field character:  
-     * `84°`: Extreme wide / aerial crane establishing shot (deep focus).  
-     * `63°`: Wide dynamic tracking shot or multi-subject physical tableau.  
-     * `47°`: Standard normal two-shot, medium shot, over-the-shoulder (OTS), or flat frontal title card.  
-     * `29°`: Short telephoto medium close-up, OTS reaction, or detail/thought insert (shallow focus).  
-     * `18°`: Tight emotional/reaction close-up (very shallow focus).  
-     * `12°`: Macro insert or long-telephoto compressed POV.  
-  2. Close the `OPTICS` section with the mandatory lock: `"Each shot is a clean rectilinear prime with no drift mid-segment and natural motion blur on the running shots."` (Adjust motion blur clause if no running occurs).  
-* **Pass Criteria:** 100% of shots in `SHOTS` are explicitly accounted for by number in `OPTICS`.
+* **Rule:** Never summarize a scene with two vague action lines. Write a complete narrative paragraph establishing time of day, setting, character ages, core dramatic beat, and spatial layout.
 
-## Skill 07: Dedicated `CAMERA` Operator & Height Specification
+* **Mandatory Screen Geography Block:** Immediately follow the narrative paragraph with an explicit `Screen geography, fixed for all [N] shots:` bullet list locking camera orientation and left-to-right placement of every landmark and character.
 
-* **Purpose:** Control physical camera elevation (`m`), operator positioning, movement motivation, and highlight roll-off in a standalone section.  
-* **Rules:**  
-  1. Define operator side and axis (`The operator stays on the [shadow/open] side of the [set], with the camera axis [direction]`).  
-  2. Specify exact camera elevations in meters per shot group:  
-     * High crane (`[25°–30°]` downward tilt from above structure height)  
-     * Adult eye level (`~1.5 m`)  
-     * Child eye level (`~1.0 m–1.1 m`)  
-     * Small animal / ground-seated eye level (`~0.3 m–0.4 m`)  
-     * Top-down vertical insert (`90°` downward)  
-  3. State movement motivation (`All camera moves are smooth and motivated by the characters`) and tonal roll-off (`The tonal look is soft, with gentle highlight roll-off on sunlit surfaces`).  
-* **Pass Criteria:** Numeric camera heights (`m`) and operator side rules are explicitly stated.
+* **Example Pattern:**
 
-## Skill 08: `PERFORMANCE` Choreography, Eye-Lines & Catch-Lights
+  > Early morning in a small ancient hillside village. Seven-year-old Miri runs down the main dirt lane hugging a small cloth bundle, with her young fox friend Nim bounding beside her... Screen geography, fixed for all 8 shots:
 
-* **Purpose:** Direct subtle, readable character animation through silhouette poses, secondary motion, eye-line geometry, and anticipation beats.  
-* **Rules:**  
-  1. Require clear poses and continuous **secondary motion** (`hair bounce`, `ear flop`, `tail follow-through`, `fabric/fringe sway`).  
-  2. Map exact **eye-line targets** per character across the sequence (`[Entity A] looks at [target 1] then [target 2]`).  
-  3. Mandate living eyes with directional catch-lights (`Both have living eyes with warm catch-lights from the light source at [direction]`).  
-  4. Enforce anticipation timing (`Comic/dramatic timing is crisp: each line comes after a small anticipation beat`).  
-* **Pass Criteria:** Eye-line targets, secondary motion elements, and directional eye catch-lights are all present.
+  * Courtyard and oven are frame-left; lane rises frame-right; low curved limestone wall crosses the foreground.
 
-## Skill 09: Quantified `PHYSICS`, Material Texture & Contact Shadows
+  * Ima is always frame-left; Miri is frame-centre to centre-right; Nim is frame-right of Miri.
 
-* **Purpose:** Ground stylized 3D motion with measurable settling times, surface imprints, prop surface physics, atmospheric particulates, and contact shadows.  
-* **Rules:**  
-  1. Quantify particulate settling (`Footwear kicks up small puffs of [material] dust that settle within 1 second`).  
-  2. Specify ground contact and fur/cloth response (`Paws/feet leave light prints and fur/fabric ripples with each landing`).  
-  3. Define prop mass and surface finish (`Cloth/container swings with real weight`, `surface glaze is thick and glossy`, `embers flicker and steam rises`, `paper flexes and settles flat`).  
-  4. Specify floating air particles and directional drift (`[Particles] drift slowly through the light, and smoke rises gently and leans slightly [screen direction]`).  
-  5. Mandate ground contact shadows (`Every figure casts a soft contact shadow on the ground`).  
-* **Pass Criteria:** Dust settling time (`1 second`), prop surface/mass physics, and soft contact shadows are explicitly specified.
+## Skill 02: `ACTIVE REFERENCES` — Static Visual & Vocal Anatomy (Zero Scene Verbs)
 
-## Skill 10: Kelvin-Locked `LIGHTING`, Haze % & Depth Visibility
+* **Rule:** Describe **what entities look and sound like permanently**, never *what they are doing in the current clip*. Move voice persona specs here to eliminate cross-clip token repetition.
 
-* **Purpose:** Prevent cross-cut lighting flips by locking key-light direction, color temperature (`K`), bounce fill, practical sources, haze density (`%`), and depth visibility distance (`m`).  
-* **Rules:**  
-  1. Lock key light across all shots: `"Warm [time-of-day] light comes from [direction, e.g., high frame-right] at [XXXX]K, kept identical across all [N] shots."`  
-  2. Define bounce fill, shadow edge quality, and practical lights (`Soft warm bounce comes off [surfaces], soft-edged shadows fall across [ground], and [practical source] gives a warm practical glow on [screen side]`).  
-  3. Quantify atmospheric haze and depth visibility: `"Dry/ambient haze holds at [XX]% density with faint [dust/mist] visible at [XX] meters depth."`  
-  4. Lock subject exposure (`Faces are lit evenly and gently, with exposure balanced for sunlit surfaces`).  
-* **Pass Criteria:** Exact Kelvin (`K`), key direction, haze `%`, and visibility distance (`m`) are present and identical across shots.
+* **Mandatory Entity Anatomy:**
 
-## Skill 11: Material-Driven `COLOR GRADE` & Accent Hierarchy
+  * **Environment References:** Full zone-by-zone architectural and prop inventory (`Frame-left:`, `Foreground:`, `Frame-right:`, `Background:`) ending with `"The location 100% matches the reference."`
 
-* **Purpose:** Anchor scene color harmony in physical surface materials, cool/warm contrast, and specular highlight priority.  
-* **Rules:**  
-  1. Define primary architectural and ground material hues (`[Wall material] glows [hue 1] and [hue 2], [ground] is [hue 3], [stone/trim] is [hue 4]`).  
-  2. Name the **cool color accent** contrasting against warm surroundings (`[Garment/prop color] is the cool accent against the warm earth`).  
-  3. Name character midtones (`[Fur/skin/tunic hues]`).  
-  4. Name the **brightest focal highlight** whenever visible (`[Hero prop] is the brightest [hue] in each frame it appears in`).  
-  5. Define overall contrast curve (`The grade is warm and painterly with soft contrast`).  
-* **Pass Criteria:** Background hues, cool accent, midtones, and brightest focal highlight are all explicitly defined.
+  * **Human Characters:** Exact age, build, skin tone, facial features, hair, full layer-by-layer wardrobe (tunic, over-dress, sash, pendant, footwear), and `Voice:` timbre/cadence. End with `"She/He 100% matches the reference."`
 
-## Skill 12: Layered `AUDIO` Bed, Timestamped SFX/Score & Lip-Sync Lock
+  * **Animal Characters:** Exact species and gender (*young male fox*), relative height (*child-sized / waist-height*), complete fur color map (*golden-orange fur, cream chest/cheeks/muzzle, oversized upright ears with dark-brown tips and cream insides, dark-brown lower legs, bushy tail with cream-white tip*), eye/brow/nose details, `"He wears no clothing"`, and `Voice:` profile. End with `"He 100% matches the reference."`
 
-* **Purpose:** Structure audio into a continuous ambient bed, timestamped foley/score events, and strict lip-sync attribution without repeating voice profiles.  
-* **Rules:**  
-  1. Define the continuous **`Ambient bed throughout:`** (environmental animals, practical fire/water crackle, distant background activity, footsteps, material rustles).  
-  2. List **timestamped score cues and foley SFX** per shot (`A gentle music sting starts at [X.X]s`, `footsteps stop at [X.X]s`, `gasp at [X.X]s with musical sting`).  
-  3. Close with the mandatory lip-sync lock: `"Dialogue is spoken only by the speaker named at each timestamp, with the speaker's lips moving in sync with their line."`  
-* **Pass Criteria:** Continuous ambient bed, timestamped SFX/score cues, and lip-sync lock are present; full vocal bios are not duplicated from `ACTIVE REFERENCES`.
+  * **Prop References:** Exact material, color, dimensions relative to character hands, and internal item count/geometry (e.g., three small round domed golden honey-date cakes arranged in a tight triangle with glossy amber honey glaze and a single dark date on top).
 
-## Skill 13: Tactile `STYLE` & Deterministic `OUTPUT SETTINGS`
+## Skill 03: `LOCATION MAP` — Depth-Layer Layout Separated from Movement
 
-* **Purpose:** Lock rendering aesthetic, material tactility, resolution, aspect ratio, frame rate, playback speed, and exact runtime.  
-* **Rules:**  
-  * **`STYLE`:** `"High-end 3D stylized animated feature: stylized yet grounded characters with soft rounded forms, and tactile [list 5–6 scene materials: clay, stone, reed, linen, fur, wood] textures. The look has global illumination, cinematic depth of field and a warm painterly finish."`  
-  * **`OUTPUT SETTINGS`:** `"16:9, 4K, 24 fps, real-time speed in every shot, [XX.X] seconds total."`  
-* **Pass Criteria:** Both `STYLE` (with tactile material list) and `OUTPUT SETTINGS` (with exact total duration) are present.
+* **Rule:** Separate static set dressing from character travel paths.
 
-## Skill 14: Seven-Point `POSITIVE LOCKS` & `NEGATIVE / AVOID` Guardrails
+* **Mandatory Structure:**
 
-* **Purpose:** Enforce non-negotiable visual, spatial, prop, lighting, and dialogue invariants at the end of every prompt.  
-* **Rules:**  
-  1. Include all **7 mandatory `POSITIVE LOCKS`**:  
-     * **Location & Landmark Lock:** `"The setting is identical to [env_ref_id] in every shot: [left landmarks] frame-left, [foreground landmark] in the foreground, [right landmarks] frame-right."`  
-     * **Protagonist Wardrobe Lock:** `"[Protagonist] wears [exact layered outfit & accessories] in every shot."`  
-     * **Companion Anatomy Lock:** `"[Companion] stays a natural [unclothed/attired] [species] in the same [exact markings/colors] in every shot."`  
-     * **Hero Prop & Count Lock:** `"The [container/prop] is always [material/color] and holds/has exactly [N] [items/parts]"` (plus visibility state lock: visible only in specified open/insert shots; hidden/closed in all others).  
-     * **Key Light & Kelvin Lock:** `"The light source stays [direction] at [XXXX]K in every shot."`  
-     * **Screen Direction Lock:** `"Screen direction stays the same: [exact travel vectors per shot]."`  
-     * **Speaker Attribution Lock:** `"Each line is spoken only by the named character."`  
-  2. Include **`NEGATIVE / AVOID`** guardrails blocking: autonomous cuts, mid-segment camera drift, duplicate/twin characters, unscripted background people (when locked), self-repairing broken props, period anachronisms, modern objects/wires/signage, 2D flat/anime/photoreal live-action drift, harsh noon light, blown highlights, subtitles, captions, logos, and watermarks.
+  * `Foreground:` Tactile ground elements, low walls, scatter, and foreground props.
 
-&nbsp;
+  * `Midground:` Zone-by-zone structures (`frame-left`, `centre-right`, `frame-right`) and static anchors.
+
+  * `Background:` Distant terrain, rooflines, foliage, smoke wisps, and sky.
+
+  * `Movement path:` Explicit travel vector (e.g., characters enter from upper lane background, run toward camera, and veer frame-left to stop beside the low wall) plus locked sun direction.
+
+## Skill 04: `FIRST FRAME / BLOCKING` — Frame-One Readiness & Error-Isolated Chaining
+
+* **Rule:** Frame 1 (`0.0s`) must immediately display active subjects, key props, and ongoing micro-motion (`Every figure is already moving in the first frame`). Never open character clips on blank frames or delayed entrances.
+
+* **Chained-Clip Rule:** When chaining `clip[n]` from `clip[n-1]`'s end frame, anchor Frame 1 to the continuity frame **and** bind all canonical entity reference IDs so minor artifacts do not compound across clips.
+
+## Skill 05: `FORMAT MODE` — Exact Total Runtime & Cut Discipline
+
+* **Rule:** State the exact shot count, total runtime to one decimal place, and strict anti-autonomous-cut guardrail.
+
+* **Mandatory Phrasing:**
+
+  > `Timed multishot of [N] shots and [XX.X] seconds. Cuts happen only at the stated points, and the camera does not cut on its own.`
+
+* **Cut Markers:** Separate every shot explicitly with `X.Xs HARD CUT`, `X.Xs INSERT CUT`, or `X.Xs REVERSE CUT`.
+
+## Skill 06: `SHOTS` — Camera Speeds, Exact Dialogue Timestamps, Silent-Beat Life & Tail Holds
+
+* **Rule:** Decompose multi-line exchanges into atomic 2.0s–5.0s shots (up to 6.0s–8.0s only for continuous physical choreography). Never cram 4–5 rapid dialogue lines into a single uncut shot.
+
+* **Mandatory Shot Elements:**
+
+  1. **Header:** `0.0s to 5.0s — SHOT 1 · [SHORT TITLE]`
+
+  2. **Creative Framing, Elevation, FOV & Speed:** Explicit shot angle/composition type (e.g., *low companion-height heroic/comic angle*, *over-the-shoulder*, *high adult-to-child angle*, *tight expression close-up*, *macro prop insert*), camera height in meters, `FOV`, focus depth, quantified camera speed in `km/h` (`0.3 km/h`, `2 km/h`, `3 km/h`, `6 km/h`, `9 km/h`), and `"with no drift mid-segment"`.
+
+  3. **Timestamped Dialogue:** Exact second offset, speaker name, parenthetical delivery cue, and verbatim line: `8.6s — NIM (eager, sniffing at the bundle): "Is it bread?"`
+
+  4. **Living Non-Dialogue Beats ("No-Still-Frame Rule"):** Whenever a shot or sub-interval (`>= 1.0s`) has **no spoken dialogue**, specify **both** foreground character micro-acting and continuous background  like dynamic motion or ambient motion living-world motion so the video never looks like a frozen still frame.  
+  5. **Mandatory `TAIL HOLD` (Alive, Never Frozen):** End the final shot with an explicit continuous hold window (`29.0s to 30.0s — TAIL HOLD (same shot, continuous)`) specifying `"no new dialogue"` and `"no major blocking change"`, while explicitly preserving subtle living motion (breathing, eye catch-light shifts, ear/nose settle, background hens pecking/goat chewing, drifting dust motes).
+
+### Two-Stage Silent-Beat & Hold Discipline
+
+Never leave a silent window (`>= 1.0s` without dialogue) as an empty pause, and never ask for large new actions during the final `1.0s` cut buffer. Split silent moments into two stages:
+
+1. **Active Silent Beat (Before the Final `1.0s`):** Script a readable, character-motivated physical action (e.g., a child tilting their head sideways in quiet skepticism, shifting weight onto one hip, or a small companion striking a deadpan comic-heroic posture—chest puffed, chin lifted, one paw raised, or a slow sideways eye-check).
+
+2. **Living Settle (`TAIL HOLD` — Final `1.0s`):** The active beat must **complete and land** before the final second begins. During the final `1.0s`, hold that landed pose steady with living micro-motion only (natural blinks, breathing, ear/tail settle, and continuous background life) like dynamic motion or ambient motion so the frame feels alive while giving the editor a clean cut point.
+
+## Skill 07: `OPTICS` — Creative Angle Variety, Shot-by-Shot FOV Roster & Prime Lock
+
+* **Creative Angle & Lens Variety Rule (No Consecutive `47°` Eye-Level Monotony):**
+
+  * Never default consecutive shots in a multi-shot clip to a flat `47°` eye-level medium shot when an emotional, comic, or spatial shift occurs. Pair camera elevation, angle geometry, and focal length to the character's point of view:
+
+    * **Low Creature / Heroic-Comic Angle (`0.30 m–0.45 m` looking slightly up, `63°` or `29°` FOV):** Use for Nim's deadpan proclamations, belly pats, nose twitches, paw-to-chest gasps, or Tav's seated perspective beside his broken toy cart.
+
+    * **High Adult-to-Child Angle (`1.35 m–1.55 m` looking down, `29°` or `47°` FOV):** Use from Ima's standing eye height onto Miri or from Miri's standing height onto seated Tav to emphasize scale and vulnerability.
+
+    * **Over-the-Shoulder (`OTS`) & Reverse OTS (`29°` or `47°` FOV):** Use during bargaining, hiding props behind the back, or quiet refusal exchanges to heighten conversational tension while keeping both parties spatially anchored.
+
+    * **Tight Expression Close-Up (`18°–29°` FOV, shallow DOF):** Use on silent reaction beats (Miri's glistening eyes and swallow, Nim's slow door-hinge head turn and narrowing eyes) so subtle facial acting reads clearly.
+
+    * **Macro / Long-Tele Insert & POV (`12°–29°` FOV):** Use for tactile prop details (hands gripping cloth, three honey-date cakes, thought vignette) or a compressed `12°` over-the-shoulder glance back down the lane.
+
+* **Full Prime Lens Roster:**
+
+  * `84°`: Extreme wide / rooftop crane establishing (deep focus).
+
+  * `63°`: Wide / dynamic running lane / low-angle comic tableau.
+
+  * `47°`: Standard normal (dialogue medium shots, OTS pairs, profile two-shots, frontal title cards).
+
+  * `29°`: Short telephoto (shallow-focus close-ups, OTS reactions, thought vignettes).
+
+  * `18°`: Tight expression close-up (very shallow focus for gasps or unspoken emotion).
+
+  * `12°`: Macro top-down prop insert or compressed long-telephoto POV.
+
+* **Mandatory Closing Clause:**
+
+  > `Each shot is a clean rectilinear prime with no drift mid-segment and natural motion blur on the running shots.`
+
+## Skill 08: `CAMERA` — Operator Axis, Exact Heights & Tonal Highlight Roll-Off
+
+* **Rule:** Always include a dedicated `CAMERA` section defining:
+
+  1. **Operator Side Rule:** Keep camera on the shadow side of the lane / one side of the line of action so left-to-right screen geography never flips.
+
+  2. **Exact Camera Heights & Angles:** Specify height and angle per shot (`rooftop crane ~30° down`, `adult standing eye height ~1.5 m looking down`, `child eye level ~1.0–1.1 m`, `kneeling shared eye level`, `low creature/ground height ~0.30–0.45 m looking slightly up`, `top-down insert`).
+
+  3. **Motion & Tonal Roll-Off:** Confirm moves are smooth and character-motivated, ending with `"The tonal look is soft, with gentle highlight roll-off on the sunlit clay."`
+
+## Skill 09: `PERFORMANCE` — Living Silent-Beat Micro-Acting, Eye-Lines & Secondary Motion
+
+* **Rule:** Replace vague emotional labels with observable physical acting, eye-line targets, anticipation beats, and continuous background life so silent intervals never appear lifeless.
+
+* **Mandatory Components:**
+
+  * **Secondary Motion:** Hair bounce, ear flop, tail follow-through, shawl fringe sway, frayed tunic movement.
+
+  * **Exact Eye-Lines & Living Eyes:** Explicit look-at sequences per character plus warm specular catch-lights matching the key sun direction.
+
+  * **Comic & Emotional Timing:** Precede dialogue lines with a `0.2s–1.4s` physical anticipation beat.
+
+### Silent-Beat Storytelling & Living Background ("No-Still-Frame Rule")
+
+Whenever a shot or beat contains no spoken dialogue (`>= 1.0s`), keep the video engaging and alive by pairing two layers of restrained motion:
+
+* **Foreground Silent Micro-Acting (Expressive & Comic-Heroic):** Assign at least one clear, in-character silent beat—such as a sideways head tilt, a subtle brow raise, a weight shift, a protective hand adjustment, or a deadpan comic-heroic pose (small companion sitting upright, puffing its chest, or nodding gravely). Keep it grounded in character logic rather than exaggerated cartoon mugging.
+
+* **Continuous Staggered Background Life:** Include at least one subtle, non-distracting background world action already established in the scene (e.g., two background birds/hens pecking scattered grain, livestock chewing and flicking ears, distant villagers shifting baskets, or woodsmoke curling) so the frame never freezes like a still photograph.
+
+## Skill 10: `PHYSICS` — Settling Timings, Micro-Details & Contact Shadows
+
+* **Rule:** Specify measurable settling times, surface textures, environmental particles, and ground contact shadows.
+
+* **Mandatory Components:**
+
+  * **Dust & Impact Settling:** Sandals kick up small puffs of ochre dust that **settle within 1 second**; animal paws leave light prints in dust and fur ripples on each landing.
+
+  * **Prop & Material Physics:** Cloth bundle swings with real weight; honey glaze is thick and glossy; wicker basket has weight and folded linen holds its shape; parchment flexes and settles flat.
+
+  * **Environmental Micro-Motion:** Oven embers flicker, steam rises off fresh bread, straw motes drift slowly through sunbeams, and woodsmoke rises gently and leans slightly frame-left.
+
+  * **Grounding:** `"Every figure casts a soft contact shadow on the packed earth."`
+
+## Skill 11: `LIGHTING` — Kelvin Lock, Zone-Scoped Thresholds, Haze % & Visibility Distance
+
+* **Rule:** Lock exact color temperature, sun direction, practical lights, atmospheric haze percentage, and depth visibility across exterior sunlit shots in a scene.
+
+* **Mandatory Parameters:**
+
+  * **Key Light:** `Warm early-morning sun from high frame-right at 4200K, kept identical across all exterior shots.`
+
+  * **Zone-Scoped Lighting & Threshold Transition Rule:** When a subject transitions between a **low-light interior enclosure** (such as a doorway, covered passage, or shaded interior) and an exterior lit zone, never force a single uniform Kelvin temperature across both zones. Define two distinct light zones—**(a) Interior Shadow Zone** (low-key ambient occlusion, local bounce, or dim practical fill) and **(b) Exterior Key-Lit Zone** (locked to the scene's target Kelvin, e.g., `4200K`–`4300K`, and directional sun axis)—and describe the **threshold transition beat** (rim light catching hair/shoulders at the boundary before full exposure wraps onto the subject).
+
+  * **Fill & Practicals:** Soft warm bounce off pale clay walls, soft-edged shadows across the lane, warm practical ember glow from the clay oven mouth on frame-left.
+
+  * **Haze & Depth Visibility:** `Dry morning haze holds at 15% density with faint flour dust visible at 10 meters depth` (rising to `25%` in compressed `12°` long-tele POVs).
+
+## Skill 12: `COLOR GRADE` — Material-Driven Palette & Focal Highlight Hierarchy
+
+* **Rule:** Always include a dedicated `COLOR GRADE` section anchoring colors to physical materials rather than generic filters:
+
+  * **Warm Earth Base:** Pale tan and rose-beige sun-baked clay walls, warm ochre packed lane, creamy sand limestone wall.
+
+  * **Cool Accent Anchor:** Name the single cool contrast color tying subjects against warm earth (e.g., Miri's dusty indigo over-dress and Ima's dusty-blue shawl).
+
+  * **Brightest Focal Highlight:** Explicitly designate the highest-luminance golden focal point whenever visible (e.g., golden-orange fur and the three golden honey-date cakes).
+
+  * **Contrast Profile:** `"The grade is warm and painterly with soft contrast."`
+
+## Skill 13: `AUDIO` — Ambient Bed, Timestamped SFX/Score Toggle & Lip-Sync Lock
+
+* **Rule:** Structure audio into three synchronized layers without duplicating voice biographies inside every clip:
+
+  1. **Ambient Bed Throughout:** Continuous environmental soundscape (goat bleating and nosing straw, hens pecking softly, clay oven crackling, low distant adult chatter, bread handling, sandals on packed earth, baskets rustling), with explicit `%` dips during intimate moments (`softens to 50%` or `dips to near silence`).
+
+  2. **Timestamped SFX & Optional Score Stem Mode:** Exact second marks for every sound effect (`0.5s`, `16.5s`, `22.3s`). Support a pipeline toggle (`include_score_cues: true | false`): when `true`, include subtle timed musical stings/swells; when `false` (post-production stem mode), emit `"no background music"` while keeping rich timestamped foley and ambience.
+
+  3. **Strict Lip-Sync & Speaker Lock:**
+
+     > `Dialogue is spoken only by the speaker named at each timestamp, with the speaker's lips moving in sync with their line.`
+
+## Skill 14: `STYLE`, `OUTPUT SETTINGS`, `POSITIVE LOCKS` & `NEGATIVE / AVOID`
+
+* **`STYLE`:** Specify high-end 3D stylized animated feature aesthetic with soft rounded forms, tactile material list (`clay, stone, reed, linen, fur and wood textures`), global illumination, cinematic depth of field, and warm painterly finish.
+
+* **`OUTPUT SETTINGS`:** Mandatory technical delivery line:
+
+  > `16:9, 4K, 24 fps, real-time speed in every shot, [XX.X] seconds total.`
+
+* **`POSITIVE LOCKS` (8-Point Mandatory Checklist):**
+
+  1. **Location Identity Lock:** Village/environment is identical to `[ref_id]` in every shot, with fixed landmark positions.
+
+  2. **Human Wardrobe Lock:** Full list of tunic, over-dress, border, sash, pendant, headscarf/apron, and laced sandals in every shot.
+
+  3. **Animal Anatomy Lock:** Natural unclothed fox with exact fur colors, dark ear tips, dark lower legs, and cream tail tip.
+
+  4. **Prop State & Count Lock:** Exact bundle/basket state (`open` vs. `folded shut` vs. `covered in linen`) and exact count (`three round golden honey-date cakes` or `three-wheeled hand-held toy cart with one wheel off`).
+
+  5. **Zone-Scoped Kelvin Lock:** Exterior sunlit zones stay locked to `[XXXX]K` from `[sun_direction]` across all exterior shots, while low-light interior enclosures preserve natural shadow depth and threshold rim-light transitions.
+
+  6. **Screen Direction Lock:** Explicit movement and left-to-right placement lock across cuts.
+
+  7. **Living Frame & Creative Angle Lock:** Shots vary camera elevation/angle purposefully for emotional and comic beats, and all silent beats and tail holds preserve subtle character micro-acting and staggered background life (never a frozen statue frame).
+
+  8. **Speaker Attribution Lock:** `Each line is spoken only by the named character.`
+
+* **`NEGATIVE / AVOID`:** Explicit blocklist covering autonomous cuts, mid-segment drift, repetitive flat framing, frozen statue holds, duplicate characters, unscripted props/cakes, period anachronisms, modern objects, 2D flat/anime/photoreal drift, harsh noon light, blown highlights, subtitles, logos, and watermarks.
+
+## Credibility & Quality Linter (Pre-Generation Validation Checklist)
+
+Run these automated checks on every compiled prompt/JSON before rendering:
+
+* \[ \] **No-Still-Frame Check:** Every shot containing a non-dialogue gap `>= 1.0s` specifies both a foreground `silent_beat_action` (e.g., sideways head tilt, weight shift, or deadpan comic-heroic posture) and a subtle `background_life_action` (e.g., background animals or villagers moving).
+
+* \[ \] **Two-Stage Tail-Hold Check:** Any active silent beat or comic-heroic pose finishes landing *before* the final `1.0s` `TAIL HOLD`, leaving only living micro-motion (blinks, breathing, settle, ambient background life) in the final second.
+
+* \[ \] **Creative Angle Check:** Consecutive shots vary elevation/FOV purposefully rather than repeating flat `47°` eye-level medium framing across emotional or comic shifts.
+
+* \[ \] **Zone-Scoped Lighting Check:** Exterior shots lock to the scene's target Kelvin (`4200K`–`4300K`) and sun axis, while low-light interior enclosures preserve shadow depth and threshold rim-light transitions.
+
+* \[ \] **Prop State & Speaker Parity Check:** All prop visibility states (open vs. closed bundle, hidden cakes, loose cart wheel) match across cuts, and every dialogue line has an exact timestamp and named speaker.

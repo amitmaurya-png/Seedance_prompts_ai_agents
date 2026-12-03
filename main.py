@@ -1,6 +1,7 @@
 """Entry point: turn a skit PDF into Seedance 2.0 prompts and curl commands.
 
-skit PDF -> breakdown -> acting profiles -> asset prompts -> prompt.json -> curl_commands.json
+skit PDF -> breakdown -> acting profiles -> asset prompts -> prompt.json -> review
+         -> curl_commands.json
 
     source .venv/bin/activate
     pip install -U -r requirements.txt
@@ -22,7 +23,14 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from agent import build_graph, initial_state, tracing  # noqa: E402
-from agent.config import ASSET_PROMPTS_JSON, CHARACTERS_JSON, CURL_JSON, PROMPT_JSON, SKIT_PDF  # noqa: E402
+from agent.config import (  # noqa: E402
+    ASSET_PROMPTS_JSON,
+    CHARACTERS_JSON,
+    CURL_JSON,
+    PROMPT_JSON,
+    PROMPT_REVIEWS_JSON,
+    SKIT_PDF,
+)
 from agent.errors import describe_openai_error  # noqa: E402
 
 
@@ -50,6 +58,9 @@ def main() -> None:
         f"asset prompts:      {ASSET_PROMPTS_JSON} ({len(result['asset_prompts'])} images to make)"
     )
     print(f"prompt.json:        {PROMPT_JSON}")
+    if reviews := result.get("reviews"):
+        passed = sum(1 for r in reviews.values() if r["verdict"] == "pass")
+        print(f"prompt reviews:     {PROMPT_REVIEWS_JSON} ({passed}/{len(reviews)} pass)")
     print(f"curl commands:      {CURL_JSON} ({ready}/{len(commands)} ready to send)")
 
     if result["warnings"]:

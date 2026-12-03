@@ -254,7 +254,7 @@ ENHANCER_SYSTEM = (
 
 def enhancer_request(clips: list[dict[str, Any]], style_line: str) -> str:
     """One request to enhance several finished prompts of the same scene."""
-    sections = "\n\n".join(_enhance_section(clip) for clip in clips)
+    sections = "\n\n".join(_prompt_section(clip, "Prompt to enhance") for clip in clips)
     ids = ", ".join(clip["id"] for clip in clips)
     return f"""Enhance the Seedance 2.0 prompt of each of these clips of one scene: {ids}.
 
@@ -279,7 +279,8 @@ Reply with JSON, one enhanced prompt per clip id:
 {{"prompts": {{"{clips[0]["id"]}": "SCENE CONTEXT\\n..."}}}}"""
 
 
-def _enhance_section(clip: dict[str, Any]) -> str:
+def _prompt_section(clip: dict[str, Any], label: str) -> str:
+    """A clip's references, shots and lines, then its prompt under `label`."""
     references = "\n".join(f"  - @Image {r['n']}: {r['role']}" for r in clip["references"])
     shots = "\n".join(
         f"  {number}. {shot.get('title', '')} ({shot.get('seconds')} s)"
@@ -300,10 +301,71 @@ Shots:
 {shots}
 Spoken lines, in order:
 {dialogue}
-Prompt to enhance:
+{label}:
 \"\"\"
 {clip["prompt"]}
 \"\"\""""
+
+
+# --- review_prompts ----------------------------------------------------------
+
+REVIEWER_SYSTEM = (
+    "You are the prompt reviewer for a stylised 3D animated film made with Seedance "
+    "2.0. You receive finished, enhanced clip prompts and judge each one as a strict "
+    "but fair supervising director would before money is spent on generation, following "
+    "the prompt-reviewer skill: is it faithful to the script, internally consistent, "
+    "specific enough to be repeatable, and realistic for Seedance to render in the "
+    "time given? The enhancer-prompt skill is the standard the prompts were written "
+    "to. You never rewrite a prompt; you point at problems and say how to fix them. " + UNATTENDED
+)
+
+# What the reviewer checks, in the order its issues name them.
+REVIEW_CRITERIA = (
+    "story: no characters, actions, props or lines beyond the listed shots and dialogue",
+    "dialogue: every listed line word for word, in order, by its speaker; no other speech",
+    "timing: shots in order with the listed seconds; the action fits the time it is given",
+    "continuity: the clip's own @Image tags only, characters matching their references, "
+    "screen directions and positions that stay consistent",
+    "specificity: measurable values (FOV, camera speed, timestamps, positions, lighting) "
+    "instead of vague wording",
+    "consistency: no block contradicts another (lighting, sun side, directions, prop states)",
+    "feasibility: one camera move per shot, no crowded choreography, nothing Seedance "
+    "renders badly (text, logos, duplicate characters, sudden morphs)",
+    "project rules: the STYLE line, no OUTPUT SETTINGS block, AUDIO with voices and "
+    "no music, ending with POSITIVE LOCKS and NEGATIVE / AVOID",
+)
+
+
+def reviewer_request(clips: list[dict[str, Any]], style_line: str) -> str:
+    """One request to review several finished prompts of the same scene."""
+    sections = "\n\n".join(_prompt_section(clip, "Prompt to review") for clip in clips)
+    ids = ", ".join(clip["id"] for clip in clips)
+    criteria = "\n".join(f"- {c}" for c in REVIEW_CRITERIA)
+    return f"""Review the Seedance 2.0 prompt of each of these clips of one scene: {ids}.
+
+Apply the prompt-reviewer skill. Judge each prompt on its own against these criteria:
+{criteria}
+
+The locked STYLE line is: {style_line}
+
+For each clip give:
+- "score": a whole number from 1 to 10 (10 = ready to generate as is, 7 = good with small fixes, 4 = needs real work, 1 = unusable).
+- "strengths": up to 3 short points the prompt gets right.
+- "issues": every problem worth fixing, most serious first. Each issue has
+  "severity": "major" (would visibly break the clip, the story or continuity) or "minor" (polish),
+  "criterion": the criterion's first word (story, dialogue, timing, continuity, specificity, consistency, feasibility, project rules),
+  "quote": the exact words in the prompt it is about ("" if it is about something missing),
+  "problem": what is wrong, in one sentence,
+  "fix": the concrete change to make, in one sentence.
+  An empty list is fine for a prompt with nothing worth fixing; don't invent issues.
+- "summary": one sentence on the prompt overall.
+
+The clips:
+
+{sections}
+
+Reply with JSON, one review per clip id:
+{{"reviews": {{"{clips[0]["id"]}": {{"score": 8, "strengths": ["..."], "issues": [{{"severity": "minor", "criterion": "specificity", "quote": "...", "problem": "...", "fix": "..."}}], "summary": "..."}}}}}}"""
 
 
 def prompts_fix_request(problems: dict[str, list[str]]) -> str:

@@ -1,9 +1,11 @@
 """Graph wiring:
 
 START -> load_skit -> extract_breakdown -> profile_characters -> asset_prompts
-      -> plan_clips -> direct_prompts -> enhance_prompts -> build_curl -> END
+      -> plan_clips -> direct_prompts -> enhance_prompts -> review_prompts
+      -> build_curl -> END
 
-enhance_prompts is left out when ENHANCE_PROMPTS is False in agent/config.py.
+enhance_prompts and review_prompts are left out when ENHANCE_PROMPTS or
+REVIEW_PROMPTS is False in agent/config.py.
 """
 
 from langgraph.graph import END, START, StateGraph
@@ -22,6 +24,7 @@ from agent.nodes import (
     make_extract_breakdown,
     make_plan_clips,
     make_profile_characters,
+    make_review_prompts,
 )
 from agent.state import PipelineState
 
@@ -41,6 +44,7 @@ def build_graph(client: OpenAI | None = None) -> CompiledStateGraph:
     plan_llm = llm(prompts.PLAN_SYSTEM, config.PLAN_SKILLS)
     director_llm = llm(prompts.DIRECTOR_SYSTEM, config.DIRECTOR_SKILLS)
     enhancer_llm = llm(prompts.ENHANCER_SYSTEM, config.ENHANCER_SKILLS)
+    reviewer_llm = llm(prompts.REVIEWER_SYSTEM, config.REVIEWER_SKILLS)
 
     # Nodes in run order.
     pipeline = [
@@ -51,10 +55,18 @@ def build_graph(client: OpenAI | None = None) -> CompiledStateGraph:
         ("plan_clips", make_plan_clips(plan_llm)),
         ("direct_prompts", make_direct_prompts(director_llm)),
         ("enhance_prompts", make_enhance_prompts(enhancer_llm)),
+        ("review_prompts", make_review_prompts(reviewer_llm)),
         ("build_curl", build_curl),
     ]
-    if not config.ENHANCE_PROMPTS:
-        pipeline = [(name, node) for name, node in pipeline if name != "enhance_prompts"]
+    skipped = {
+        name
+        for name, on in (
+            ("enhance_prompts", config.ENHANCE_PROMPTS),
+            ("review_prompts", config.REVIEW_PROMPTS),
+        )
+        if not on
+    }
+    pipeline = [(name, node) for name, node in pipeline if name not in skipped]
 
     graph = StateGraph(PipelineState)
     for name, node in pipeline:

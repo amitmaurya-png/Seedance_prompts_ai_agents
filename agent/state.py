@@ -32,6 +32,8 @@ class PipelineState(TypedDict, total=False):
     asset_prompts: list[dict[str, Any]]
     # plan_clips -> direct_prompts -> enhance_prompts: the clips of data/prompt.json
     clips: list[Clip]
+    # review_prompts: {clip id: {"score", "verdict", "summary", "strengths", "issues", ...}}
+    reviews: dict[str, Any]
     # build_curl: {"clips": {clip id: {...}}}
     curl_commands: dict[str, Any]
     # Any node can append; `operator.add` concatenates the lists.

@@ -21,6 +21,7 @@ CLIP_PLANS_JSON = DATA_DIR / "clip_plans.json"  # plan_clips checkpoint, after e
 CLIP_PROMPTS_JSON = DATA_DIR / "clip_prompts.json"  # direct_prompts checkpoint, after every call
 ENHANCED_PROMPTS_JSON = DATA_DIR / "enhanced_prompts.json"  # enhance_prompts checkpoint
 PROMPT_JSON = DATA_DIR / "prompt.json"  # every clip with its final prompt (after enhancing)
+PROMPT_REVIEWS_JSON = DATA_DIR / "prompt_reviews.json"  # review_prompts, after every call
 CURL_JSON = PROJECT_ROOT / "curl" / "curl_commands.json"  # build_curl
 
 # Hosted media, one `NAME : url` per line (see skills/seedance-curl/SKILL.md)
@@ -41,6 +42,9 @@ DIRECTOR_SKILLS: tuple[str, ...] = (
     "stylized-3d-film-director",
 )
 ENHANCER_SKILLS: tuple[str, ...] = ("enhancer-prompt",)
+# prompt-reviewer says how to review; enhancer-prompt is the standard each prompt
+# was written to, so the reviewer can check its blocks.
+REVIEWER_SKILLS: tuple[str, ...] = ("prompt-reviewer", "enhancer-prompt")
 # build_curl is plain code: it follows seedance-curl/SKILL.md and reads the URL
 # files in seedance-curl/references/.
 
@@ -59,6 +63,14 @@ ENHANCE_PROMPTS = True
 # enhance_prompts rewrites this many clips per LLM call. Lower than the director's
 # because the reply carries the full rewritten prompts (~1,000 words each).
 ENHANCER_CLIPS_PER_CALL = 4
+# Run the review_prompts node: scores every final prompt and lists its issues,
+# without changing it. False skips it (no extra LLM calls).
+REVIEW_PROMPTS = True
+# review_prompts reviews this many clips per LLM call. The reply is short (scores and
+# issues), but every prompt is sent in full, so keep it modest.
+REVIEWER_CLIPS_PER_CALL = 4
+# A prompt passes the review with this score (out of 10) or higher and no major issue.
+REVIEW_PASS_SCORE = 7
 
 # --- Project rules -----------------------------------------------------------
 

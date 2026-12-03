@@ -8,6 +8,7 @@
     plan_clips          LLM   breakdown -> clips
     direct_prompts      LLM   clips -> prompts, data/prompt.json
     enhance_prompts     LLM   prompts -> enhanced prompts, data/prompt.json
+    review_prompts      LLM   final prompts -> scores and issues, data/prompt_reviews.json
     build_curl          code  clips -> curl/curl_commands.json (follows seedance-curl)
 
 The skills each LLM node loads are listed in agent/config.py.
@@ -23,6 +24,7 @@ from agent.nodes.extract_breakdown import make_extract_breakdown
 from agent.nodes.load_skit import load_skit
 from agent.nodes.plan_clips import make_plan_clips
 from agent.nodes.profile_characters import make_profile_characters
+from agent.nodes.review_prompts import make_review_prompts
 
 __all__ = [
     "build_curl",
@@ -33,4 +35,5 @@ __all__ = [
     "make_extract_breakdown",
     "make_plan_clips",
     "make_profile_characters",
+    "make_review_prompts",
 ]

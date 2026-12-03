@@ -10,8 +10,8 @@ lighting) without changing the story.
   (verbatim dialogue, the clip's own @Image tags, style block, voices). A clip
   whose enhanced prompt still fails after the retries keeps its director
   prompt, with a warning.
-- Results are saved to data/enhanced_prompts.json after every call, next to
-  the director prompt they came from. A later run reuses a saved prompt when
+- Results are saved to data/enhanced_prompts.json after every call (the
+  director prompts stay in data/clip_prompts.json). A later run reuses a saved prompt when
   the director prompt, the skill and the clip are unchanged.
 - Set ENHANCE_PROMPTS = False in agent/config.py to skip this node.
 """
@@ -72,7 +72,6 @@ def make_enhance_prompts(llm: OpenAILLM) -> Node:
 
             for clip in batch:
                 enhanced, problems = results[clip["id"]]
-                director_prompt = clip["prompt"]
                 if problems:
                     warnings += [
                         f"enhancer {clip['id']}: kept the director prompt ({p})" for p in problems
@@ -85,7 +84,6 @@ def make_enhance_prompts(llm: OpenAILLM) -> Node:
                         "scene": clip["scene"],
                         "input": input_keys[clip["id"]],
                         "problems": problems,
-                        "director_prompt": director_prompt,
                         "prompt": enhanced,
                     },
                 )

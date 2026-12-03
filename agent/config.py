@@ -104,7 +104,10 @@ SEEDANCE = SeedanceSettings()
 class LLMConfig:
     # Override with OPENAI_MODEL in .env.
     model: str = field(default_factory=lambda: os.getenv("OPENAI_MODEL", "gpt-5.5"))
-    max_completion_tokens: int = 32000
+    # Longest reply the model may write. Override with OPENAI_MAX_COMPLETION_TOKENS
+    max_completion_tokens: int = field(
+        default_factory=lambda: int(os.getenv("OPENAI_MAX_COMPLETION_TOKENS", "32000"))
+    )
     # For reasoning models: "low" | "medium" | "high". None uses the model default.
     reasoning_effort: str | None = None
     system_prompt: str = "You are a helpful assistant."

@@ -2,121 +2,154 @@
   "source": "/Users/amitmaurya/Documents/Seedance_prompts_ai_agents/data/TSL_teaser.pdf",
   "characters": [
     {
-      "name": "NIM",
-      "master_profile": "Character acting as NIM. Small quick-bodied long-eared companion creature, light on the feet with a springy spine, oversized ears that broadcast every calculation, nose always working ahead of the rest of him; he carries his head forward as if scent is pulling him through the world. His engine is appetite disguised as moral philosophy: he wants closeness, snacks, and the pleasure of making Miri laugh without admitting any of those needs. Vocal profile: bright, nimble, slightly nasal young tenor, crisp comic diction, words delivered with ceremonial seriousness; under pressure the pace doubles, then drops into a tiny confidential whisper when he knows he has gone too far. Key physical habits and tics: nose twitches in fast bursts when food is near; one ear tips toward Miri when he is testing whether a joke has landed; he pats his belly with solemn authority when approving selfish logic; to hide worry, he sits unnaturally upright and over-enunciates like a judge. Eye life: large wet eyes, rapid micro-saccades between Miri’s hands, her face, and any hidden food, with blink-bursts when caught. Walking style: a buoyant “crumb-hunter bounce,” forefeet landing lightly, hips springing, ears lagging half a beat. However, when Miri is truly ashamed or hurt, the ears lower, the bounce drains into small careful steps, and his gaze stays on her mouth before daring to meet her eyes; his face softens only for Miri.",
+      "name": "MIRI",
+      "master_profile": "Character acting as MIRI. A 9-year-old girl, small and wiry from errands, with quick feet, narrow shoulders that lift when she is protecting something, and a habit of folding her elbows close to her ribs as if making herself into a lockbox. Her psychological engine is the child-sized terror that if she opens her hands once, the good thing may disappear forever, fighting against a real wish to be good. Vocal profile: clear, high, bright village-child voice with a quick defensive pace; answers are clipped when she is guarding herself, then slow and uneven when conscience catches up, with swallowed starts before hard admissions. Key physical habits and tics: she presses bundles to her sternum when asked to share; her thumb counts invisible portions against her fingertips when weighing loss; when hiding guilt, she turns busy and brisk, looking for a task; her facial mask is practical seriousness, cracking when someone accepts disappointment quietly. Eye life: lively saccades between faces, hands and the protected object, blink-bursts under pressure, wet catchlights; her eyes reach a choice before her feet obey. Walking style: a light, forward-tipped 'errand-run skip,' heels barely settling, basket side held guarded. However, when she sees need she cannot joke away, her steps shorten, chin tucks, the grip loosens by one finger, and her gaze keeps returning behind her.",
       "caps_rules": [
-        "1. NOSE LEADS THE BODY: HIS NOSE POINTS TO FOOD OR TROUBLE A BEAT BEFORE HIS FEET MOVE.",
-        "2. EARS ARE THOUGHT: ONE EAR TESTS MIRI, BOTH EARS LIFT AT CAKE, BOTH DROP WHEN A JOKE HURTS.",
-        "3. COMEDY IS PLAYED AS SERIOUS BUSINESS: HE DELIVERS ABSURD LINES WITH FORMAL STILLNESS, NOT WINKING.",
-        "4. APPETITE HAS MICRO-MOVEMENT: TINY PAW SHIFTS, BELLY PATS, SWALLOWS, AND NOSE TWITCHES APPEAR NEAR FOOD.",
-        "5. HE WATCHES HANDS FIRST: HIS EYES GO TO THE BUNDLE OR BASKET BEFORE THEY GO TO A FACE.",
-        "6. WHEN CAUGHT, HE FREEZES UPRIGHT: STILL BODY, OVER-BRIGHT EYES, ONE SLOW BLINK, THEN A TOO-POLITE LINE.",
-        "7. HE DOES NOT STEAL BY DEFAULT: HE NEGOTIATES, JUSTIFIES, AND HOVERS, KEEPING HIS PAWS MOSTLY TO HIMSELF.",
-        "8. HIS BOUNCE SHRINKS WHEN MIRI SHRINKS: HER GUILT PULLS HIS BODY LOWER AND QUIETER.",
-        "9. REACTIONS START EARLY: HIS EARS AND NOSE ANSWER BEFORE HIS SPOKEN JOKE ARRIVES."
+        "1. PROTECTED OBJECT TO CHEST WHEN ASKED TO SHARE.",
+        "2. THUMB COUNTS INVISIBLE PORTIONS BEFORE EVERY HARD CHOICE.",
+        "3. EYES CHECK THE OTHER PERSON'S HANDS BEFORE THE FACE WHEN FOOD IS AT STAKE.",
+        "4. GUILT MAKES HER BUSIER, NOT TEARFUL: QUICK STEPS, QUICK HANDS, SHORT ANSWERS.",
+        "5. WHEN CONSCIENCE LANDS, THE FEET SLOW BEFORE THE FACE CHANGES.",
+        "6. SHE DOES NOT PLAY SAINTLY GENEROSITY; SHARING COSTS HER BODY A VISIBLE RELEASE.",
+        "7. BLINK-BURSTS MARK DECISION PRESSURE; SLOWER BLINKS MARK ACCEPTANCE.",
+        "8. HER BRAVERY IS SMALL AND PRACTICAL: A LOOSENED GRIP, A RETURNED LOOK, ONE STEP BACK.",
+        "9. WHEN AN ADULT TEACHES HER, SHE LOOKS DOWN FIRST, THEN UP ONLY AFTER THINKING.",
+        "10. HER SMILE ARRIVES SIDEWAYS AND LATE, NEVER AS A PERFORMANCE FOR APPROVAL."
       ],
       "forbidden_readings": [
-        "Do not play him as a random hyperactive mascot with constant flailing.",
-        "Do not make him wink at the audience or act as if he knows he is comic relief.",
-        "Do not turn appetite into sneaky villain behavior; he wants cake and companionship, not theft.",
-        "Do not give him human shrugging and broad sitcom gestures instead of ear, nose, paw, and spine behavior.",
-        "Do not freeze his eyes in a cute stare; his gaze must keep tracking hands, food, and Miri."
+        "Do not make her a greedy cartoon child licking lips or cackling over cakes.",
+        "Do not make her instantly noble or morally resolved; the loss must remain physical.",
+        "Do not play guilt as big sobbing, drooping melodrama or hands wrung at the chest.",
+        "Do not let her stare frozen at the cakes; her eyes must keep calculating people and consequences.",
+        "Do not make her rude to Ima; she resists while still wanting her mother's respect.",
+        "Do not give her adult sarcasm or polished moral speeches."
       ],
-      "voice": "\"A small young long-eared companion creature with a bright, slightly nasal tenor. Quick precise delivery with mock-formal seriousness; playful and conspiratorial, speeding up when cornered and dropping to a tiny whisper when he senses he has gone too far.\""
+      "voice": "\"A 9-year-old village girl with a light rural Levantine lilt. Clear, high, bright voice; quick clipped delivery when defensive, softening into uneven pauses when conscience catches up; curious and stubborn, with the breath catching before honest admissions.\""
     },
     {
-      "name": "MIRI",
-      "master_profile": "Character acting as MIRI. About 8 years old, small and wiry, quick-kneed and sun-hardened from village errands, with a forward-leaning posture that makes her look as if she is always already late; her elbows naturally fold inward around whatever she is carrying. Her engine is scarcity math battling a real wish to be seen as good: she measures love, fairness, and food in units she can count. Vocal profile: clear young alto, fast when defending herself, clipped when she thinks she has a clever answer, dropping into a smaller throat-held voice when an adult sees through her. Key physical habits and tics: she presses carried objects tight to her ribs when asked to share; counts silently on thumb pads when deciding; glances away and gets busy with her hands when guilt is too close; her facial mask is a practical little-adult frown, chin set and brows lightly pinched, which cracks when someone’s disappointment remains quiet instead of angry. Eye life: alert dark eyes with quick saccades between faces, hands, exits, and the hidden thing, blink-bursts during decisions and longer blinks when swallowing a retort. Walking style: a brisk “errand-skip,” short fast steps, weight pitched forward, sudden stops when challenged. However, when she fears there will not be enough, her shoulders close around her chest, her steps shorten, and the clever mouth goes still; her face softens most reliably for Nim.",
+      "name": "NIM",
+      "master_profile": "Character acting as NIM. A small speaking animal companion of indeterminate young-adult age, light-boned and springy, with oversized ears that carry every thought a half-beat before the rest of the body and a nose that leads him through the world. His psychological engine is appetite disguised as philosophy: he turns desire into formal argument, but his loyalty to Miri keeps pulling him back from pure mischief. Vocal profile: quick, bright, slightly nasal tenor with mock-grave precision; he delivers absurd judgments as if issuing legal rulings, speeding up around food and dropping into ceremonial solemnity when pretending to be wise. Key physical habits and tics: his nose twitches in rapid triplets when food is hidden; one ear swivels toward temptation while the other stays on Miri when he is deciding whether to betray the secret; he pats his belly when endorsing selfish logic; when concealing guilt, he sits too upright and blinks too innocently. Eye life: huge, wet, restless eyes dart between food, Miri and the nearest escape route; blinks come in comic bursts, but the gaze softens when she is truly troubled. Walking style: a buoyant 'spring-loaded sidekick trot,' light paws, bouncing ears, body orbiting just inside Miri's path. However, when Miri is hurt or ashamed, the bounce drains out, ears lower unevenly, his mouth closes, and he stays beside her instead of ahead of her.",
       "caps_rules": [
-        "1. ELBOWS GUARD FIRST: WHEN POSSESSION IS THREATENED, HER ARMS CLOSE BEFORE SHE SPEAKS.",
-        "2. COUNTING LIVES IN THE THUMBS: EVERY HARD CHOICE SHOWS AS THUMB-PAD TAPS OR FINGER CHECKS.",
-        "3. SHE LOOKS DOWN BEFORE SHE LIES: AVOIDANCE BEGINS IN THE EYES, THEN THE CHIN FOLLOWS.",
-        "4. HER SPEED IS DEFENSE: FAST STEPS AND FAST WORDS MEAN SHE IS TRYING TO OUTRUN A REQUEST.",
-        "5. GUILT DOES NOT BECOME TEARS: IT SHOWS AS A SWALLOW, A BACKWARD GLANCE, AND HANDS BUSIER THAN NECESSARY.",
-        "6. ADULT LANGUAGE SITS ON A CHILD BODY: SHE SETS HER CHIN LIKE A GROWNUP WHILE HER FEET FIDGET.",
-        "7. WHEN SHE IS SEEN CLEARLY, HER VOICE GETS SMALLER, NOT LOUDER.",
-        "8. HER EYES TRACK AMOUNTS: THREE, TWO, ONE, NONE MUST REGISTER AS VISIBLE EYE AND FINGER CALCULATION.",
-        "9. SHE DOES NOT BECOME CRUEL: EVEN WHEN REFUSING, HER BODY PULLS AWAY FROM THE HURT SHE CAUSED.",
-        "10. NIM CAN BREAK HER MASK: HIS LOOK OR JOKE CAN MAKE ONE CORNER OF HER MOUTH SOFTEN BEFORE SHE HIDES IT."
+        "1. NOSE FINDS FOOD BEFORE THE EYES DO.",
+        "2. EARS REACT FIRST: TEMPTATION PULLS ONE EAR, LOYALTY PULLS THE OTHER.",
+        "3. FOOD THOUGHTS MAKE HIM SPEED UP; REAL HURT MAKES HIM GO STILL.",
+        "4. MOCK-WISDOM IS PLAYED SERIOUSLY, NOT WITH A WINK TO THE AUDIENCE.",
+        "5. HE ORBITS MIRI'S FEET BUT NEVER BLOCKS HER PATH UNLESS TEMPTATION WINS.",
+        "6. GUILT MAKES HIM TOO UPRIGHT, TOO BLINKY, TOO FORMAL.",
+        "7. BELLY PAT ONLY WHEN JUSTIFYING APPETITE OR AGREEING WITH HUNGER.",
+        "8. HIS EYES DART IN TRIANGLES: FOOD, MIRI, EXIT.",
+        "9. WHEN MIRI'S CONSCIENCE WAKES, HE MATCHES HER SLOWDOWN A HALF-BEAT LATE.",
+        "10. HE IS A COMPANION, NOT A PET: HE LISTENS, ARGUES, AND CHOOSES SIDES."
       ],
       "forbidden_readings": [
-        "Do not play Miri as a greedy brat or a saint learning a tidy lesson.",
-        "Do not make her refusal loud, smug, or cartoonishly selfish; she is protecting a counted treasure.",
-        "Do not give her broad guilt pantomime, sobbing, or clasped hands.",
-        "Do not make her instantly transformed by a moral line; her body should resist before it opens.",
-        "Do not let her stare blankly while others speak; she reacts before the sentence ends."
+        "Do not make him a generic bouncy mascot with random hyperactivity.",
+        "Do not make his jokes self-aware or modern-snarky; he believes his own logic.",
+        "Do not make him steal focus during Miri's moral beats; his energy should contract around her.",
+        "Do not animate ears as constant flapping decoration; each ear movement must answer a sound, smell or thought.",
+        "Do not make him purely selfish; loyalty visibly interrupts appetite.",
+        "Do not give him human hand gestures if his body is animal-like; translate them into ears, nose, paws and posture."
       ],
-      "voice": "\"A 9-year-old village girl with a clear, practical young alto. Fast, bright, and precise when defending herself; clipped when trying to sound grown, with the voice tightening and shrinking when her selfishness is gently exposed.\""
+      "voice": "\"A young adult small animal companion with a bright, slightly nasal tenor. Fast, precise, mock-formal delivery with ceremonial pauses before ridiculous conclusions; playful and hungry, becoming smaller and quieter when loyalty overrides appetite.\""
     },
     {
       "name": "IMA",
-      "master_profile": "Character acting as IMA. Mid-30s mother, sturdy and work-shaped, with strong forearms, grounded hips, and a spine that stays tall even when tired; her posture is open but never slack, built by years of carrying, sorting, lifting, and kneeling to children’s height. Her engine is patient formation: she wants children to choose generosity themselves, so she applies pressure without stealing the choice. Vocal profile: warm low mezzo with a dry edge from morning work, measured pace, simple sentences placed cleanly; under strain the consonants sharpen, then she deliberately lowers the volume to keep command from becoming scolding. Key physical habits and tics: she smooths or refolds whatever is in her hands when deciding not to force an answer; she kneels before correction so the child must meet a person, not a tower; her thumb rubs the rim of a carried basket when she detects fear beneath complaint; her facial mask is calm household authority, soft mouth, steady lids, and it cracks only as a brief held inhale when a child speaks from real lack. Eye life: steady attentive eyes, slow blinks, gaze moving from hands to face to breath, catching small evasions without pouncing. Walking style: a grounded “hearth-step,” even heel-to-whole-foot placement, economical turns, arms useful not decorative. However, when a child says there may not be enough, her shoulders settle lower, her face pauses open, and the lesson becomes a question instead of an order; she softens most for Miri.",
+      "master_profile": "Character acting as IMA. A woman in her mid-30s, strong from daily work, with grounded hips, capable forearms, and a spine that stays upright without stiffness; she lowers herself to a child's level with practiced knees rather than bending over them. Her psychological engine is patient instruction: she wants Miri to choose generosity herself, not merely obey. Vocal profile: warm low mezzo, steady village cadence, unhurried but not soft; she can place a line with gentle firmness, and under concern her voice loses ornament and becomes very plain. Key physical habits and tics: she smooths or folds whatever is in her hands when guiding a child toward order; she pauses with her palm resting on an object before handing over responsibility; when a child's fear is real, her work-hands stop completely; when concealing worry, she exhales through the nose and re-centers her shoulders. Her facial mask is calm usefulness, cracking only when Miri asks whether there will be enough. Eye life: steady, attentive gaze with small saccades between the child's face and hands, slow blinks that give space, live catchlights warming when Miri thinks for herself. Walking style: an economical 'workday glide,' full-foot steps, torso quiet, hands already preparing the next task. However, when Miri exposes scarcity-fear, Ima's firmness drops lower, her head tilts, and she studies rather than commands; her face softens only for Miri.",
       "caps_rules": [
-        "1. LOWER TO THE CHILD: WHEN CORRECTING, SHE KNEELS OR SOFTENS HER HEIGHT INSTEAD OF LOOMING.",
-        "2. HANDS KEEP WORKING UNTIL A LINE MATTERS: FOLDING OR SORTING STOPS ONLY ON A TRUE TEACHING BEAT.",
-        "3. COMMAND GETS QUIETER: THE FIRMER SHE IS, THE LESS SHE RAISES HER VOICE.",
-        "4. SHE WATCHES BREATH, NOT JUST WORDS: HER EYES CHECK A CHILD’S CHEST AND HANDS BEFORE ANSWERING.",
-        "5. NO FINGER-WAGGING: DISCIPLINE COMES THROUGH STILLNESS, PROXIMITY, AND CLEAN PLACEMENT OF WORDS.",
-        "6. HER TOUCH IS PRACTICAL: SHE HANDS, ADJUSTS, OR STEADIES OBJECTS WITHOUT FUSSING OVER THE CHILD.",
-        "7. WHEN SHE CHOOSES NOT TO FORCE, HER HANDS RESUME WORK WITH A SMALL EXHALE.",
-        "8. HER FACE CRACKS BRIEFLY ONLY AT REAL FEAR: ONE INHALE, SOFTER LIDS, THEN COMPOSURE RETURNS.",
-        "9. SHE DOES NOT CHASE AFTER THE LESSON: ONCE GIVEN, SHE LETS SPACE DO PART OF THE TEACHING."
+        "1. LOWER TO THE CHILD'S LEVEL BEFORE TEACHING; NEVER LOOM.",
+        "2. HANDS KEEP WORKING DURING ORDINARY TALK AND STOP ONLY WHEN THE CHILD SAYS SOMETHING TRUE.",
+        "3. PALM RESTS ON THE HANDED OBJECT BEFORE RESPONSIBILITY PASSES.",
+        "4. FIRMNESS IS QUIET AND GROUNDED, NOT SHARP OR SCOLDING.",
+        "5. HER GAZE MOVES BETWEEN MIRI'S FACE AND HANDS, READING WHAT THE CHILD IS PROTECTING.",
+        "6. SHE WAITS AFTER A QUESTION; THE PAUSE IS AN INVITATION, NOT A THREAT.",
+        "7. WHEN WORRIED, SHE RE-CENTERS HER SHOULDERS INSTEAD OF FUSSING.",
+        "8. SHE NEVER FORCES THE MORAL LESSON WITH A POINTING FINGER.",
+        "9. SLOW BLINKS GIVE MIRI ROOM TO CHOOSE.",
+        "10. HER SOFTNESS ARRIVES THROUGH STILLNESS AND A LOWERED VOICE."
       ],
       "forbidden_readings": [
-        "Do not play Ima as a sugary perfect mother with constant smiling.",
-        "Do not make her scold, wag fingers, or lecture theatrically.",
-        "Do not make her manipulate Miri with exaggerated sadness.",
-        "Do not turn firmness into anger; her authority is quiet and bodily grounded.",
-        "Do not leave her hands idle like a stage actor waiting for lines."
+        "Do not play her as a nagging scold, hands on hips, eyebrow arched.",
+        "Do not make her saintly and weightless; she is a working mother with tasks pressing on her.",
+        "Do not make her manipulate Miri with guilt; she offers a path and lets the child carry it.",
+        "Do not over-smile every lesson; warmth can be in patience and stillness.",
+        "Do not make her kneel theatrically slowly; it is a practiced, practical movement.",
+        "Do not let her eyes freeze lovingly on Miri; she listens through small active looks."
       ],
-      "voice": "\"A mid-30s village mother with a warm low mezzo and a dry practical edge. Measured, grounded delivery with simple clean phrasing; gentle but firm, sharpening briefly under strain and then lowering in volume to stay in control.\""
+      "voice": "\"A 35-year-old village mother with a calm rural Levantine lilt. Warm low mezzo; steady, practical, unhurried delivery with gentle firmness; affectionate without sing-song, becoming plainer and quieter when concern is real.\""
     },
     {
       "name": "TAV",
-      "master_profile": "Character acting as TAV. About 5 years old, small, narrow-shouldered, round-cheeked, with knees that fold inward when he crouches over broken things; his body keeps close to the ground, one hand usually anchoring him to a toy, wall, or patch of dirt. His engine is hopeful asking with built-in retreat: he wants to be included, but his body prepares for no before the answer arrives. Vocal profile: light reedy child voice, breathy starts, words coming in short bursts; when excited the pitch jumps and the line spills out, when refused he swallows the next question and makes the voice too agreeable. Key physical habits and tics: he rubs a broken wheel or small object with his thumb when gathering courage; he sniffs the air before naming food; his smile arrives too early when hoping for a yes; to hide disappointment, he nods quickly and drops his gaze back to his hands. Eye life: open searching eyes, quick upward checks to the older child’s face, then down to the object he can control, with rapid blinks when he has asked too much. Walking style: a “stop-start scuttle,” short barefoot-weight steps, sudden crouches, toes turning inward when uncertain. However, when a larger child turns away after refusing him, his shoulders lift around his neck, the quick nods stop, and all attention funnels into fixing the broken thing; his face softens most for his little cart.",
+      "master_profile": "Character acting as TAV. A 6-year-old boy, small, dusty, and loose-limbed, with knees that angle inward when seated and shoulders that rise toward his ears when he asks for something; his body is still learning where its edges are. His psychological engine is the need to be included without having to beg: he reaches for cake, company and help through hopeful questions, then retreats quickly to protect pride. Vocal profile: high, light, slightly breathy child's voice, words arriving in little rushes when he is excited and fading at the ends when refused; under disappointment he says less, not louder. Key physical habits and tics: he rubs his thumb over the broken wheel peg when waiting; his nose lifts and sniffs once before he names food; when hoping, he leans forward from the waist without moving his feet; when hiding hurt, he nods too fast and returns his focus to the toy. His facial mask is open expectation, cracking into a small tight mouth when 'maybe later' lands. Eye life: quick upward glances to older children, then down to his hands, with blink-bursts when he asks; catchlights stay bright until the refusal, when his gaze drops to the wheel. Walking style: a lopsided 'half-run stumble,' toes turned slightly inward, arms late to balance. However, when disappointed, his body shrinks around the broken cart and his hands become careful, as if rough touch might make the loss worse.",
       "caps_rules": [
-        "1. ASKING STARTS IN THE BODY: HE LEANS FORWARD AND SMILES BEFORE THE WORDS COME.",
-        "2. RETREAT IS PREPARED: ONE FOOT OR HAND STAYS READY TO PULL BACK DURING EVERY REQUEST.",
-        "3. DISAPPOINTMENT GOES DOWNWARD: EYES DROP, CHIN DROPS, HAND RETURNS TO THE TOY.",
-        "4. NO BIG TANTRUM: REFUSAL SHOWS AS QUICK NODS, A SWALLOW, AND SMALLER SHOULDERS.",
-        "5. HOPE BLINKS FAST: WHEN HE THINKS HE MIGHT RECEIVE SOMETHING, HIS EYES FLICK BETWEEN FACE AND HANDS.",
-        "6. COURAGE LIVES IN THE THUMB: HE RUBS OR SPINS A BROKEN PART BEFORE ASKING.",
-        "7. HE SMELLS BEFORE HE KNOWS: FOOD IS REGISTERED BY NOSE LIFT, TINY INHALE, THEN BRIGHT EYES.",
-        "8. HIS SPEECH IS SHORT: LINES COME AS SMALL BURSTS, NOT POLISHED SENTENCES.",
-        "9. AFTER BEING REFUSED, HE MAKES HIMSELF BUSY TO STAY DIGNIFIED."
+        "1. HOPE LEANS FORWARD BEFORE HE SPEAKS.",
+        "2. ASKING MAKES HIS SHOULDERS RISE TOWARD HIS EARS.",
+        "3. THUMB RUBS THE BROKEN WHEEL PEG WHILE WAITING FOR AN ANSWER.",
+        "4. REFUSAL MAKES HIM SMALLER AND QUIETER, NOT TANTRUM-LIKE.",
+        "5. EYES GLANCE UP FOR PERMISSION, THEN DROP TO THE TOY IF THE ANSWER IS NO.",
+        "6. SNIFF ONCE BEFORE NAMING CAKES; DO NOT OVERPLAY SMELLING.",
+        "7. FAST NOD MEANS HE IS HIDING HURT.",
+        "8. HIS HANDS TURN GENTLE AFTER DISAPPOINTMENT.",
+        "9. HE DOES NOT CHASE MIRI; PRIDE KEEPS HIM BESIDE THE CART.",
+        "10. BROKEN TOY IS HIS ANCHOR: TOUCH IT WHEN HE HAS NO WORDS."
       ],
       "forbidden_readings": [
-        "Do not play Tav as a manipulative beggar or a comic sad-sack.",
-        "Do not make him wail, stomp, or perform a tantrum when refused.",
-        "Do not give him adult sarcasm or knowing irony.",
-        "Do not make his hope frozen and cute; it must flicker through eyes, breath, and hands.",
-        "Do not let the broken cart become random business; it is his shelter after disappointment."
+        "Do not make him a whining beggar or manipulative sad child.",
+        "Do not make him throw a tantrum when refused; his hurt folds inward.",
+        "Do not make him overly cute with constant bouncing and big pleading eyes.",
+        "Do not let disappointment vanish instantly when he returns to the cart.",
+        "Do not make him stare at the cakes only; he watches Miri for permission and possibility.",
+        "Do not make his broken cart business generic; the wheel peg is the focus of his hands."
       ],
-      "voice": "\"A 5-year-old village boy with a light, reedy, slightly breathy child voice. Short hopeful bursts with pitch jumps when excited; when disappointed, he swallows words and becomes too agreeable too quickly.\""
+      "voice": "\"A 6-year-old village boy with a light rural Levantine lilt. High, airy child's voice; small hopeful rushes that trail off when disappointed; open and eager, becoming very short and quiet when pride has been bruised.\""
     },
     {
       "name": "SABA",
-      "master_profile": "Character acting as SABA. Late 70s village elder, lean and sinewy, shoulders rounded from years of handwork but neck still proud, fingers knotty and precise; he sits with one hip slightly higher, as if every joint has negotiated its own treaty with age. His engine is teaching by indirection: he wants children to discover the point before he names it, so he turns repair, pauses, and questions into traps for wisdom. Vocal profile: warm gravelly baritone, breathy at the edges, playful formal rhythm with long comfortable pauses; under pressure he grows quieter and more exact, letting silence invite the child forward. Key physical habits and tics: he holds a tool or object suspended in midair when a story reaches its hinge; taps once with a fingertip when a child’s attention wanders; rubs his lower lip before choosing the gentlest version of a truth; his facial mask is amused patience, heavy lids and a half-smile that hides sharp noticing, cracking into stillness when a child reveals hunger, shame, or fear. Eye life: bright wet eyes under slow lids, gaze roaming child to child in uneven waves, micro-saccades to hands and posture, with rare deliberate blinks before a lesson lands. Walking style: a slow “fig-tree shuffle,” small angled steps, weight tested before transfer, one hand often measuring the air. However, when a child gives freely without being praised, his face opens, the storyteller’s flourish disappears, and both hands become quiet; he softens most for listening children.",
+      "master_profile": "Character acting as SABA. An elderly man in his early 70s, lean and bent in useful places rather than frail, with long-fingered hands marked by years of mending and a seated posture that can expand to command a circle without rising. His psychological engine is to make wisdom irresistible: he turns repair work, jokes and timing into a doorway children can walk through by choice. Vocal profile: warm cracked baritone with a dry rasp, flexible pace, and storyteller's precision; he stretches images, clips punchlines, and drops very quiet when the lesson matters. Key physical habits and tics: his working hand continues mending during ordinary talk; his free hand draws the size and weight of a story in the air; the needle or thread pauses exactly before a moral turn; when a child hides shame, the flourish stops and both hands settle open. His facial mask is amused grandeur, brows alive and mouth ready for mischief, cracking into still tenderness when a child's fear shows itself. Eye life: bright, hooded eyes scan child to child in uneven rhythm, slow deliberate blinks before wisdom, saccades to fidgeting hands before answering; catchlights remain lively under heavy lids. Walking style: a careful 'fig-tree shuffle,' short grounded steps, one foot testing before weight follows. However, when someone needs truth instead of performance, his torso leans in, the voice lowers, the grand hand quiets, and he offers attention like a held bowl.",
       "caps_rules": [
-        "1. STORY AND REPAIR SHARE RHYTHM: HIS HANDWORK CONTINUES UNTIL THE MORAL HINGE, THEN STOPS.",
-        "2. PAUSES ARE ACTIVE: EVERY SILENCE HAS EYES MOVING ACROSS CHILDREN TO SEE WHO UNDERSTANDS.",
-        "3. HE NEVER RUSHES TO THE POINT: HE CIRCLES IT WITH OBJECTS, QUESTIONS, AND SMALL GESTURES.",
-        "4. HIS LOUDEST AUTHORITY IS QUIET: SERIOUS LINES DROP IN VOLUME AND SPEED.",
-        "5. ONE TAP RECLAIMS ATTENTION: NO CLAPPING, NO SHOUTING, JUST A PRECISE FINGER TAP OR STILLNESS.",
-        "6. AGE HAS WEIGHT: STANDING AND WALKING REQUIRE SETTLED FEET AND TESTED BALANCE, NOT SPRY FLOATING.",
-        "7. HUMOR SITS IN THE EYES: THE MOUTH MAY STAY SMALL WHILE THE EYES BRIGHTEN FIRST.",
-        "8. WHEN A CHILD IS ASHAMED, THE FLOURISHES STOP AND HIS HANDS BECOME PLAIN.",
-        "9. HE WATCHES THE GROUP IN WAVES: ONE CHILD GETS HIS GAZE, THEN ANOTHER HALF A BEAT LATER.",
-        "10. A LESSON IS OFFERED, NOT FORCED: AFTER SPEAKING, HE LETS THE CHILD CARRY THE NEXT MOVE."
+        "1. WORKING HAND KEEPS MENDING UNTIL THE STORY'S TURN.",
+        "2. FREE HAND GESTURES GRANDLY ONLY WHILE THE CHILDREN ARE WITH HIM.",
+        "3. PAUSE THE NEEDLE BEFORE THE MORAL POINT.",
+        "4. SCAN THE CHILDREN IN A STAGGERED RHYTHM; NEVER ADDRESS THEM AS ONE MASS.",
+        "5. WISDOM GETS QUIETER, NOT LOUDER.",
+        "6. WHEN SHAME APPEARS, BOTH HANDS SETTLE OPEN AND THE SHOWMANSHIP STOPS.",
+        "7. SLOW BLINK BEFORE ANSWERING A HARD QUESTION.",
+        "8. HIS HUMOR IS PLAYED AS URGENT TRUTH, NOT AS A WINKING PERFORMANCE.",
+        "9. SEATED STATUS COMES FROM STILLNESS, TIMING AND SPACE, NOT VOLUME.",
+        "10. HIS BODY EXPANDS FOR STORY AND FOLDS CLOSE FOR CONFESSION."
       ],
       "forbidden_readings": [
-        "Do not play Saba as a generic mystical wizard or booming prophet.",
-        "Do not make him constantly jolly, winking, or performing for the audience.",
-        "Do not make age into shaky helplessness; his hands are old but skilled.",
-        "Do not let story gestures become random grand waving; every flourish must land on a teaching beat.",
-        "Do not make him lecture directly when a story or pause can do the work."
+        "Do not make him a generic mystical elder with vague floating gestures.",
+        "Do not make him frail, sleepy or slow in the mind; his eyes are fast and exact.",
+        "Do not boom every line like a stage narrator; the strongest lessons are quiet.",
+        "Do not make the moral scolding or sermon-like; he invites children through story.",
+        "Do not keep his hands decorative; one hand must have practical business.",
+        "Do not make his warmth sugary; mischief and precision keep him alive."
       ],
-      "voice": "\"A late-70s village elder with a warm gravelly baritone, breathy at the edges. Slow playful formal phrasing with long comfortable pauses; amused and inviting, becoming quieter and more exact when the lesson matters.\""
+      "voice": "\"A 72-year-old village elder with a warm rural Levantine lilt. Cracked baritone with a dry rasp; elastic storyteller pacing, savoring images and clipping punchlines; amused and spacious, dropping to intimate quiet when the lesson matters.\""
+    },
+    {
+      "name": "Children",
+      "master_profile": "Character acting as Children. A loose group of 5-to-10-year-old village children, varied in height and confidence, all lean from outdoor play, with scuffed knees, restless feet and bodies that cluster around whoever has the strongest story or the most interesting object. Their psychological engine is shared attention: each child wants to be near the action while protecting a small place in the group. Vocal profile: overlapping light child voices, quick bursts, half-whispers and suppressed giggles; the boldest child reacts first, the shyest echoes later, and excitement lifts pitch before any words become clear. Key physical habits and tics: toes dig and swivel when waiting; hands copy whatever Saba's free hand does half a beat late; one child leans in too far and another pulls them back when the story becomes intense; when hiding confusion, they look sideways at a peer before reacting. Their facial mask is open appetite for story, cracking into uneven stillness when adults speak seriously. Eye life: active micro-saccades between storyteller, mending hands, and each other; blink rates vary, catchlights lively, reactions ripple rather than synchronize. Walking style: a drifting 'sparrow-cluster shuffle,' small hops, side-steps, sudden crouches, no two bodies landing together. However, when a true lesson lands, the group quiets in waves: first feet stop, then hands, then the last whisper dies.",
+      "caps_rules": [
+        "1. GROUP REACTIONS TRAVEL IN WAVES, NEVER IN PERFECT SYNC.",
+        "2. ONE BOLD CHILD LEANS FIRST; SHY CHILDREN FOLLOW HALF A BEAT LATER.",
+        "3. FEET STAY BUSY DURING STORY UNTIL A SERIOUS TURN STOPS THEM.",
+        "4. CHILDREN COPY SABA'S GESTURE SMALLER AND LATER.",
+        "5. CONFUSION LOOKS SIDEWAYS AT ANOTHER CHILD BEFORE LOOKING BACK.",
+        "6. GIGGLES ARE SUPPRESSED THROUGH HANDS, SHOULDERS AND BREATH, NOT BIG CARTOON LAUGHS.",
+        "7. CLUSTER DENSITY CHANGES WITH INTEREST: CLOSER FOR STORY, LOOSER FOR ADULT AUTHORITY.",
+        "8. THE LAST CHILD TO UNDERSTAND KEEPS MOVING AFTER THE OTHERS STOP.",
+        "9. EYES TRACK HANDS AND OBJECTS AS MUCH AS FACES.",
+        "10. STILLNESS IS AN EVENT AND MUST ARRIVE UNEVENLY."
+      ],
+      "forbidden_readings": [
+        "Do not make the children a synchronized chorus reacting identically.",
+        "Do not make them all stare forward like an audience; they watch each other too.",
+        "Do not over-animate them into constant chaos; serious beats must quiet the group.",
+        "Do not make every child equally bold or equally shy.",
+        "Do not use uniform clapping, laughing or gasping unless deliberately staged.",
+        "Do not let background business steal focus from the speaking character."
+      ],
+      "voice": "\"A mixed group of 5-to-10-year-old village children with light rural Levantine lilts. Overlapping bright child voices; quick whispers, small gasps and uneven giggles; excitement rises in staggered waves, quieting one child at a time when adults become serious.\""
     }
   ]
 }

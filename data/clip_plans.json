@@ -15,6 +15,63 @@
             "references": [
               {
                 "n": 1,
+                "role": "Children group reference"
+              },
+              {
+                "n": 2,
+                "role": "Saba's courtyard scene reference"
+              }
+            ],
+            "scene_image": 2,
+            "shot_details": [
+              {
+                "title": "Morning light over the village",
+                "seconds": 3,
+                "continuity": "",
+                "action": "Warm sunlight spills over a small ancient village. Clay homes.",
+                "dialogue": []
+              },
+              {
+                "title": "Baskets and goats",
+                "seconds": 3,
+                "continuity": "",
+                "action": "Woven baskets. Goats nosing through straw.",
+                "dialogue": []
+              },
+              {
+                "title": "The baker at the oven",
+                "seconds": 3,
+                "continuity": "",
+                "action": "A baker pulls flatbread from a clay oven.",
+                "dialogue": []
+              },
+              {
+                "title": "Children cross the lane",
+                "seconds": 3,
+                "continuity": "",
+                "action": "Children dart between adults carrying water jars and bundles of reeds.",
+                "dialogue": []
+              }
+            ],
+            "audio": {
+              "ambience": "Warm morning village ambience; distant adults, goats, children, clay oven work; no music.",
+              "sfx": [
+                "goats nosing through straw",
+                "flatbread pulled from clay oven",
+                "children running past",
+                "water jars and reed bundles shifting"
+              ]
+            },
+            "constraints": []
+          },
+          {
+            "source": [
+              "s1-1"
+            ],
+            "duration_seconds": 10,
+            "references": [
+              {
+                "n": 1,
                 "role": "Miri character reference"
               },
               {
@@ -33,31 +90,31 @@
             "scene_image": 4,
             "shot_details": [
               {
-                "title": "Morning over the village",
-                "seconds": 3,
-                "continuity": "",
-                "action": "Warm sunlight spills over a small ancient village. Clay homes. Woven baskets.",
-                "dialogue": []
-              },
-              {
-                "title": "Work begins in the lane",
-                "seconds": 3,
-                "continuity": "The small ancient village remains present.",
-                "action": "Goats nosing through straw. A baker pulls flatbread from a clay oven.",
-                "dialogue": []
-              },
-              {
                 "title": "Miri runs through the lane",
                 "seconds": 3,
-                "continuity": "Adults, children, goats, clay homes and woven baskets remain present in the lane.",
-                "action": "Children dart between adults carrying water jars and bundles of reeds.\nMIRI runs through the lane with NIM at her heels.",
+                "continuity": "The morning village lane remains busy with children and adults nearby.",
+                "action": "MIRI runs through the lane with NIM at her heels.",
                 "dialogue": []
               },
               {
-                "title": "Nim guesses the bundle",
+                "title": "Nim bounds after her",
+                "seconds": 2,
+                "continuity": "Miri is still running ahead; Nim follows at her heels.",
+                "action": "Nim bounds lightly, oversized ears bouncing, nose twitching.",
+                "dialogue": []
+              },
+              {
+                "title": "Miri protects the bundle",
+                "seconds": 2,
+                "continuity": "Miri and Nim continue through the lane.",
+                "action": "Miri clutches a small cloth bundle close to her chest.",
+                "dialogue": []
+              },
+              {
+                "title": "Nim guesses what is inside",
                 "seconds": 3,
-                "continuity": "Miri and Nim remain in the village lane.",
-                "action": "Nim bounds lightly, oversized ears bouncing, nose twitching.\nMiri clutches a small cloth bundle close to her chest.",
+                "continuity": "Miri still clutches the small cloth bundle; Nim remains at her heels.",
+                "action": "",
                 "dialogue": [
                   {
                     "character": "NIM",
@@ -93,12 +150,12 @@
               }
             ],
             "audio": {
-              "ambience": "Morning village ambience with soft footsteps, distant adults, children moving through the lane, goats, clay oven fire; no music.",
+              "ambience": "Warm morning village lane ambience with people moving nearby; no music.",
               "sfx": [
-                "goats nosing through straw",
-                "flatbread pulled from clay oven",
-                "children running past",
-                "Nim's light bounding steps"
+                "light running footsteps on dust",
+                "Nim's quick pawsteps",
+                "oversized ears bouncing softly",
+                "cloth bundle rustle"
               ]
             },
             "constraints": []
@@ -107,7 +164,7 @@
             "source": [
               "s1-2"
             ],
-            "duration_seconds": 9,
+            "duration_seconds": 12,
             "references": [
               {
                 "n": 1,
@@ -125,16 +182,23 @@
             "scene_image": 3,
             "shot_details": [
               {
-                "title": "The cloth opens",
+                "title": "Miri stops beside the wall",
                 "seconds": 4,
-                "continuity": "Miri keeps the small cloth bundle close; Nim remains at her side.",
-                "action": "MIRI stops beside a low wall and peeks inside the bundle. Three small HONEY-DATE CAKES gleam in the cloth.",
+                "continuity": "Miri still holds the small cloth bundle; Nim is still beside her after the run.",
+                "action": "MIRI stops beside a low wall and peeks inside the bundle.",
                 "dialogue": []
               },
               {
-                "title": "Treasure in the cloth",
+                "title": "The cakes gleam",
+                "seconds": 3,
+                "continuity": "Miri and Nim remain beside the low wall.",
+                "action": "Three small HONEY-DATE CAKES gleam in the cloth.",
+                "dialogue": []
+              },
+              {
+                "title": "Nim sees treasure",
                 "seconds": 5,
-                "continuity": "Miri and Nim remain beside the low wall with the bundle open.",
+                "continuity": "The cloth bundle is open with three small HONEY-DATE CAKES inside.",
                 "action": "Nim gasps as though beholding treasure.",
                 "dialogue": [
                   {
@@ -183,21 +247,22 @@
               }
             ],
             "audio": {
-              "ambience": "Morning village ambience near the low wall with distant chatter, goats and foot traffic; no music.",
+              "ambience": "Quiet village lane ambience with soft morning activity; no music.",
               "sfx": [
-                "cloth bundle opening",
-                "soft gasp from Nim"
+                "Miri's feet stopping in dust",
+                "cloth unfolding",
+                "small Nim gasp"
               ]
             },
             "constraints": [
-              "exactly three small HONEY-DATE CAKES gleam in the cloth"
+              "Exactly three small HONEY-DATE CAKES are visible in the cloth."
             ]
           },
           {
             "source": [
               "s1-3"
             ],
-            "duration_seconds": 8,
+            "duration_seconds": 12,
             "references": [
               {
                 "n": 1,
@@ -223,16 +288,16 @@
             "scene_image": 5,
             "shot_details": [
               {
-                "title": "Miri closes the bundle",
-                "seconds": 3,
-                "continuity": "Miri and Nim remain beside the low wall; the small cloth bundle is in Miri's hands.",
+                "title": "Ima appears as Miri closes the bundle",
+                "seconds": 4,
+                "continuity": "Miri and Nim remain beside the low wall; the three small HONEY-DATE CAKES are in the cloth bundle.",
                 "action": "Miri smiles and folds the cloth shut just as IMA appears from the doorway with a basket of folded linen.",
                 "dialogue": []
               },
               {
                 "title": "Ima gives the errand",
                 "seconds": 5,
-                "continuity": "Ima remains in the doorway with a basket of folded linen; Miri holds the closed cloth bundle; Nim stays near Miri.",
+                "continuity": "Ima holds a basket of folded linen; Miri holds the cloth bundle; Nim stays close.",
                 "action": "",
                 "dialogue": [
                   {
@@ -246,7 +311,15 @@
                     "line": "Again?",
                     "parenthetical": "",
                     "voice_over": false
-                  },
+                  }
+                ]
+              },
+              {
+                "title": "Ima adds the cake instruction",
+                "seconds": 3,
+                "continuity": "Ima holds a basket of folded linen; Miri holds the cloth bundle; Nim stays close.",
+                "action": "",
+                "dialogue": [
                   {
                     "character": "IMA",
                     "line": "Again. And if you pass Tav on the way, give him one of the honey cakes.",
@@ -257,230 +330,20 @@
               }
             ],
             "audio": {
-              "ambience": "Morning village ambience at the doorway with soft household movement and distant lane sounds; no music.",
+              "ambience": "Morning courtyard doorway ambience, soft village movement nearby; no music.",
               "sfx": [
                 "cloth folding shut",
-                "linen shifting in basket"
+                "linen basket creak",
+                "Ima's soft footsteps from doorway"
               ]
             },
-            "constraints": []
+            "constraints": [
+              "The linen basket remains with Ima throughout this clip."
+            ]
           },
           {
             "source": [
               "s1-4"
-            ],
-            "duration_seconds": 7,
-            "references": [
-              {
-                "n": 1,
-                "role": "Miri character reference"
-              },
-              {
-                "n": 2,
-                "role": "Nim character reference"
-              },
-              {
-                "n": 3,
-                "role": "Ima character reference"
-              },
-              {
-                "n": 4,
-                "role": "Linen basket prop reference"
-              },
-              {
-                "n": 5,
-                "role": "Saba's courtyard scene reference"
-              }
-            ],
-            "scene_image": 5,
-            "shot_details": [
-              {
-                "title": "Miri freezes",
-                "seconds": 2,
-                "continuity": "Ima remains at the doorway with the basket of folded linen; Nim stays near Miri; Miri holds the cloth bundle.",
-                "action": "Miri freezes.",
-                "dialogue": []
-              },
-              {
-                "title": "Nim turns to Miri",
-                "seconds": 5,
-                "continuity": "Miri remains frozen; Ima remains at the doorway with the basket of folded linen.",
-                "action": "Nim freezes too. He slowly turns toward Miri, eyes wide.",
-                "dialogue": [
-                  {
-                    "character": "NIM",
-                    "line": "Perhaps there are two Tavs. We should confirm before making decisions.",
-                    "parenthetical": "",
-                    "voice_over": false
-                  },
-                  {
-                    "character": "MIRI",
-                    "line": "Ima, Tav had a cake yesterday.",
-                    "parenthetical": "",
-                    "voice_over": false
-                  },
-                  {
-                    "character": "IMA",
-                    "line": "And you have three today.",
-                    "parenthetical": "",
-                    "voice_over": false
-                  }
-                ]
-              }
-            ],
-            "audio": {
-              "ambience": "Morning village ambience with the lane briefly quieter around the pause; no music.",
-              "sfx": [
-                "small cloth bundle held still",
-                "linen basket creak"
-              ]
-            },
-            "constraints": []
-          },
-          {
-            "source": [
-              "s1-5"
-            ],
-            "duration_seconds": 7,
-            "references": [
-              {
-                "n": 1,
-                "role": "Miri character reference"
-              },
-              {
-                "n": 2,
-                "role": "Nim character reference"
-              },
-              {
-                "n": 3,
-                "role": "Ima character reference"
-              },
-              {
-                "n": 4,
-                "role": "Linen basket prop reference"
-              },
-              {
-                "n": 5,
-                "role": "Saba's courtyard scene reference"
-              }
-            ],
-            "scene_image": 5,
-            "shot_details": [
-              {
-                "title": "Miri counts the cost",
-                "seconds": 7,
-                "continuity": "Ima remains with the basket of folded linen; Nim stays near Miri; Miri holds the cloth bundle.",
-                "action": "MIRI looks down at the cloth bundle.",
-                "dialogue": [
-                  {
-                    "character": "MIRI",
-                    "line": "But if I give one away, I will only have two.",
-                    "parenthetical": "",
-                    "voice_over": false
-                  },
-                  {
-                    "character": "IMA",
-                    "line": "That is usually how giving works.",
-                    "parenthetical": "",
-                    "voice_over": false
-                  },
-                  {
-                    "character": "MIRI",
-                    "line": "But I was going to save one for later.",
-                    "parenthetical": "",
-                    "voice_over": false
-                  }
-                ]
-              }
-            ],
-            "audio": {
-              "ambience": "Morning village ambience at the doorway with distant footsteps, goats and soft household sounds; no music.",
-              "sfx": [
-                "cloth bundle rustle",
-                "linen basket held steady"
-              ]
-            },
-            "constraints": []
-          },
-          {
-            "source": [
-              "s1-6",
-              "s1-7"
-            ],
-            "duration_seconds": 8,
-            "references": [
-              {
-                "n": 1,
-                "role": "Miri character reference"
-              },
-              {
-                "n": 2,
-                "role": "Nim character reference"
-              },
-              {
-                "n": 3,
-                "role": "Ima character reference"
-              },
-              {
-                "n": 4,
-                "role": "Linen basket prop reference"
-              },
-              {
-                "n": 5,
-                "role": "Saba's courtyard scene reference"
-              }
-            ],
-            "scene_image": 5,
-            "shot_details": [
-              {
-                "title": "Ima kneels",
-                "seconds": 4,
-                "continuity": "Miri holds the cloth bundle; Nim remains beside Miri; the basket of folded linen stays with Ima.",
-                "action": "IMA kneels, warm but firm.",
-                "dialogue": [
-                  {
-                    "character": "IMA",
-                    "line": "Small hands can still be open hands.",
-                    "parenthetical": "",
-                    "voice_over": false
-                  },
-                  {
-                    "character": "MIRI",
-                    "line": "But what if there is not enough?",
-                    "parenthetical": "",
-                    "voice_over": false
-                  }
-                ]
-              },
-              {
-                "title": "Ima offers Saba's wisdom",
-                "seconds": 4,
-                "continuity": "Ima remains kneeling near Miri; Miri holds the cloth bundle; Nim stays beside Miri; the basket of folded linen remains present.",
-                "action": "Ima studies her. She does not force it.",
-                "dialogue": [
-                  {
-                    "character": "IMA",
-                    "line": "Then ask Saba what he thinks. He always has a story tucked somewhere.",
-                    "parenthetical": "",
-                    "voice_over": false
-                  }
-                ]
-              }
-            ],
-            "audio": {
-              "ambience": "Morning village ambience softened around the family exchange, with distant lane activity; no music.",
-              "sfx": [
-                "Ima kneeling beside the basket",
-                "soft cloth rustle"
-              ]
-            },
-            "constraints": []
-          },
-          {
-            "source": [
-              "s1-8",
-              "s1-9",
-              "s1-10"
             ],
             "duration_seconds": 9,
             "references": [
@@ -508,9 +371,251 @@
             "scene_image": 5,
             "shot_details": [
               {
-                "title": "Miri is not satisfied",
+                "title": "Miri freezes",
                 "seconds": 3,
-                "continuity": "Ima remains kneeling near Miri; Miri holds the cloth bundle; Nim stays beside Miri; the basket of folded linen remains present.",
+                "continuity": "Miri holds the closed cloth bundle; Ima is present with the linen basket; Nim is beside Miri.",
+                "action": "Miri freezes.",
+                "dialogue": []
+              },
+              {
+                "title": "Nim freezes too",
+                "seconds": 3,
+                "continuity": "Miri remains frozen; Ima remains present with the linen basket.",
+                "action": "Nim freezes too. He slowly turns toward Miri, eyes wide.",
+                "dialogue": []
+              },
+              {
+                "title": "They debate Tav",
+                "seconds": 3,
+                "continuity": "Miri holds the closed cloth bundle; Ima holds the linen basket; Nim is still turned toward Miri.",
+                "action": "",
+                "dialogue": [
+                  {
+                    "character": "NIM",
+                    "line": "Perhaps there are two Tavs. We should confirm before making decisions.",
+                    "parenthetical": "",
+                    "voice_over": false
+                  },
+                  {
+                    "character": "MIRI",
+                    "line": "Ima, Tav had a cake yesterday.",
+                    "parenthetical": "",
+                    "voice_over": false
+                  },
+                  {
+                    "character": "IMA",
+                    "line": "And you have three today.",
+                    "parenthetical": "",
+                    "voice_over": false
+                  }
+                ]
+              }
+            ],
+            "audio": {
+              "ambience": "Village courtyard ambience held quiet under the pause; no music.",
+              "sfx": [
+                "tiny cloth squeeze",
+                "Nim's small turn in dust"
+              ]
+            },
+            "constraints": []
+          },
+          {
+            "source": [
+              "s1-5"
+            ],
+            "duration_seconds": 8,
+            "references": [
+              {
+                "n": 1,
+                "role": "Miri character reference"
+              },
+              {
+                "n": 2,
+                "role": "Nim character reference"
+              },
+              {
+                "n": 3,
+                "role": "Ima character reference"
+              },
+              {
+                "n": 4,
+                "role": "Linen basket prop reference"
+              },
+              {
+                "n": 5,
+                "role": "Saba's courtyard scene reference"
+              }
+            ],
+            "scene_image": 5,
+            "shot_details": [
+              {
+                "title": "Miri looks at the bundle",
+                "seconds": 3,
+                "continuity": "Miri holds the closed cloth bundle; Ima holds the linen basket; Nim remains nearby.",
+                "action": "MIRI looks down at the cloth bundle.",
+                "dialogue": [
+                  {
+                    "character": "MIRI",
+                    "line": "But if I give one away, I will only have two.",
+                    "parenthetical": "",
+                    "voice_over": false
+                  }
+                ]
+              },
+              {
+                "title": "Ima explains giving",
+                "seconds": 3,
+                "continuity": "Miri is looking down at the cloth bundle; Ima is present with the linen basket; Nim remains nearby.",
+                "action": "",
+                "dialogue": [
+                  {
+                    "character": "IMA",
+                    "line": "That is usually how giving works.",
+                    "parenthetical": "",
+                    "voice_over": false
+                  }
+                ]
+              },
+              {
+                "title": "Miri wants to save one",
+                "seconds": 2,
+                "continuity": "Miri still holds the cloth bundle close; Ima is present with the linen basket; Nim remains nearby.",
+                "action": "",
+                "dialogue": [
+                  {
+                    "character": "MIRI",
+                    "line": "But I was going to save one for later.",
+                    "parenthetical": "",
+                    "voice_over": false
+                  }
+                ]
+              }
+            ],
+            "audio": {
+              "ambience": "Soft morning courtyard ambience; no music.",
+              "sfx": [
+                "cloth bundle held tight",
+                "subtle basket creak"
+              ]
+            },
+            "constraints": []
+          },
+          {
+            "source": [
+              "s1-6",
+              "s1-7"
+            ],
+            "duration_seconds": 10,
+            "references": [
+              {
+                "n": 1,
+                "role": "Miri character reference"
+              },
+              {
+                "n": 2,
+                "role": "Nim character reference"
+              },
+              {
+                "n": 3,
+                "role": "Ima character reference"
+              },
+              {
+                "n": 4,
+                "role": "Saba character reference"
+              },
+              {
+                "n": 5,
+                "role": "Linen basket prop reference"
+              },
+              {
+                "n": 6,
+                "role": "Saba's courtyard scene reference"
+              }
+            ],
+            "scene_image": 6,
+            "shot_details": [
+              {
+                "title": "Ima kneels",
+                "seconds": 5,
+                "continuity": "Miri holds the cloth bundle; Ima has the linen basket nearby; Nim remains beside Miri.",
+                "action": "IMA kneels, warm but firm.",
+                "dialogue": [
+                  {
+                    "character": "IMA",
+                    "line": "Small hands can still be open hands.",
+                    "parenthetical": "",
+                    "voice_over": false
+                  },
+                  {
+                    "character": "MIRI",
+                    "line": "But what if there is not enough?",
+                    "parenthetical": "",
+                    "voice_over": false
+                  }
+                ]
+              },
+              {
+                "title": "Ima does not force it",
+                "seconds": 5,
+                "continuity": "Ima is kneeling with Miri; Miri holds the cloth bundle; Nim remains beside Miri.",
+                "action": "Ima studies her. She does not force it.",
+                "dialogue": [
+                  {
+                    "character": "IMA",
+                    "line": "Then ask Saba what he thinks. He always has a story tucked somewhere.",
+                    "parenthetical": "",
+                    "voice_over": false
+                  }
+                ]
+              }
+            ],
+            "audio": {
+              "ambience": "Gentle morning courtyard ambience with distant village work; no music.",
+              "sfx": [
+                "Ima kneeling in fabric",
+                "small linen basket shift"
+              ]
+            },
+            "constraints": [
+              "Saba is only referenced by dialogue, not shown in this clip."
+            ]
+          },
+          {
+            "source": [
+              "s1-8",
+              "s1-9",
+              "s1-10"
+            ],
+            "duration_seconds": 8,
+            "references": [
+              {
+                "n": 1,
+                "role": "Miri character reference"
+              },
+              {
+                "n": 2,
+                "role": "Nim character reference"
+              },
+              {
+                "n": 3,
+                "role": "Ima character reference"
+              },
+              {
+                "n": 4,
+                "role": "Linen basket prop reference"
+              },
+              {
+                "n": 5,
+                "role": "Saba's courtyard scene reference"
+              }
+            ],
+            "scene_image": 5,
+            "shot_details": [
+              {
+                "title": "Miri exhales",
+                "seconds": 2,
+                "continuity": "Ima is near Miri; Miri holds the cloth bundle; Nim remains beside Miri.",
                 "action": "Miri exhales, not satisfied.",
                 "dialogue": [
                   {
@@ -522,9 +627,9 @@
                 ]
               },
               {
-                "title": "Nim agrees",
+                "title": "Nim pats his belly",
                 "seconds": 3,
-                "continuity": "Miri, Ima, Nim, the cloth bundle and the basket of folded linen remain present.",
+                "continuity": "Miri holds the cloth bundle; Ima is present with the linen basket nearby.",
                 "action": "Nim pats his own belly with grave agreement.",
                 "dialogue": [
                   {
@@ -536,23 +641,25 @@
                 ]
               },
               {
-                "title": "Basket and cakes",
+                "title": "Ima hands over the basket",
                 "seconds": 3,
-                "continuity": "Miri, Ima and Nim remain at the doorway; the cloth bundle remains in Miri's hands.",
+                "continuity": "Miri still has the cloth bundle with the honey cakes inside; Ima has the linen basket ready.",
                 "action": "Ima hands Miri the linen basket. Miri tucks the honey cakes deeper inside the cloth.",
                 "dialogue": []
               }
             ],
             "audio": {
-              "ambience": "Morning village ambience with distant chatter, goats and household movement; no music.",
+              "ambience": "Morning courtyard ambience, distant goats and village work; no music.",
               "sfx": [
-                "Miri exhaling",
-                "Nim patting his belly",
-                "linen basket changing hands",
-                "cloth bundle opening and closing"
+                "Miri exhale",
+                "Nim belly pat",
+                "linen basket handoff",
+                "cloth bundle tuck"
               ]
             },
-            "constraints": []
+            "constraints": [
+              "Miri ends the clip holding both the linen basket and the cloth bundle with the honey cakes tucked deeper inside."
+            ]
           }
         ]
       },
@@ -575,6 +682,84 @@
           "references": [
             {
               "n": 1,
+              "role": "Children group reference"
+            },
+            {
+              "n": 2,
+              "role": "Saba's courtyard scene reference"
+            }
+          ],
+          "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 2)",
+          "shot_details": [
+            {
+              "title": "Morning light over the village",
+              "seconds": 3,
+              "continuity": "",
+              "action": "Warm sunlight spills over a small ancient village. Clay homes.",
+              "dialogue": []
+            },
+            {
+              "title": "Baskets and goats",
+              "seconds": 3,
+              "continuity": "",
+              "action": "Woven baskets. Goats nosing through straw.",
+              "dialogue": []
+            },
+            {
+              "title": "The baker at the oven",
+              "seconds": 3,
+              "continuity": "",
+              "action": "A baker pulls flatbread from a clay oven.",
+              "dialogue": []
+            },
+            {
+              "title": "Children cross the lane",
+              "seconds": 3,
+              "continuity": "",
+              "action": "Children dart between adults carrying water jars and bundles of reeds.",
+              "dialogue": []
+            }
+          ],
+          "audio": {
+            "ambience": "Warm morning village ambience; distant adults, goats, children, clay oven work; no music.",
+            "sfx": [
+              "goats nosing through straw",
+              "flatbread pulled from clay oven",
+              "children running past",
+              "water jars and reed bundles shifting"
+            ]
+          },
+          "constraints": [
+            "One camera move per shot",
+            "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+            "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+            "Each character appears only once; no duplicate or twin characters",
+            "End on a calm, held frame with no new action in the final second",
+            "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark"
+          ],
+          "continuity": {
+            "mode": "new_scene",
+            "previous_clip": null
+          }
+        },
+        {
+          "id": "clip-02",
+          "scene": "EXT. MIRI’S VILLAGE — MORNING",
+          "scene_number": 1,
+          "source": [
+            "s1-1"
+          ],
+          "duration_seconds": 10,
+          "api_params": {
+            "model": "dreamina-seedance-2-0-260128",
+            "ratio": "16:9",
+            "duration": 10,
+            "return_last_frame": true
+          },
+          "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+          "references": [
+            {
+              "n": 1,
               "role": "Miri character reference"
             },
             {
@@ -588,36 +773,40 @@
             {
               "n": 4,
               "role": "Saba's courtyard scene reference"
+            },
+            {
+              "n": 5,
+              "role": "last frame of clip-01 (continuity reference)"
             }
           ],
           "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 4)",
           "shot_details": [
             {
-              "title": "Morning over the village",
-              "seconds": 3,
-              "continuity": "",
-              "action": "Warm sunlight spills over a small ancient village. Clay homes. Woven baskets.",
-              "dialogue": []
-            },
-            {
-              "title": "Work begins in the lane",
-              "seconds": 3,
-              "continuity": "The small ancient village remains present.",
-              "action": "Goats nosing through straw. A baker pulls flatbread from a clay oven.",
-              "dialogue": []
-            },
-            {
               "title": "Miri runs through the lane",
               "seconds": 3,
-              "continuity": "Adults, children, goats, clay homes and woven baskets remain present in the lane.",
-              "action": "Children dart between adults carrying water jars and bundles of reeds.\nMIRI runs through the lane with NIM at her heels.",
+              "continuity": "Continue the same moment from @Image 5: keep the lighting, positions, props, and character appearance exactly as in that frame; The morning village lane remains busy with children and adults nearby.",
+              "action": "MIRI runs through the lane with NIM at her heels.",
               "dialogue": []
             },
             {
-              "title": "Nim guesses the bundle",
+              "title": "Nim bounds after her",
+              "seconds": 2,
+              "continuity": "Miri is still running ahead; Nim follows at her heels.",
+              "action": "Nim bounds lightly, oversized ears bouncing, nose twitching.",
+              "dialogue": []
+            },
+            {
+              "title": "Miri protects the bundle",
+              "seconds": 2,
+              "continuity": "Miri and Nim continue through the lane.",
+              "action": "Miri clutches a small cloth bundle close to her chest.",
+              "dialogue": []
+            },
+            {
+              "title": "Nim guesses what is inside",
               "seconds": 3,
-              "continuity": "Miri and Nim remain in the village lane.",
-              "action": "Nim bounds lightly, oversized ears bouncing, nose twitching.\nMiri clutches a small cloth bundle close to her chest.",
+              "continuity": "Miri still clutches the small cloth bundle; Nim remains at her heels.",
+              "action": "",
               "dialogue": [
                 {
                   "character": "NIM",
@@ -653,12 +842,12 @@
             }
           ],
           "audio": {
-            "ambience": "Morning village ambience with soft footsteps, distant adults, children moving through the lane, goats, clay oven fire; no music.",
+            "ambience": "Warm morning village lane ambience with people moving nearby; no music.",
             "sfx": [
-              "goats nosing through straw",
-              "flatbread pulled from clay oven",
-              "children running past",
-              "Nim's light bounding steps"
+              "light running footsteps on dust",
+              "Nim's quick pawsteps",
+              "oversized ears bouncing softly",
+              "cloth bundle rustle"
             ]
           },
           "constraints": [
@@ -667,25 +856,27 @@
             "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
             "Each character appears only once; no duplicate or twin characters",
             "End on a calm, held frame with no new action in the final second",
-            "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark"
+            "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
+            "Match lighting, positions, props, and character appearance to @Image 5"
           ],
           "continuity": {
-            "mode": "new_scene",
-            "previous_clip": null
+            "mode": "continue_scene",
+            "previous_clip": "clip-01",
+            "handoff_image": 5
           }
         },
         {
-          "id": "clip-02",
+          "id": "clip-03",
           "scene": "EXT. MIRI’S VILLAGE — MORNING",
           "scene_number": 1,
           "source": [
             "s1-2"
           ],
-          "duration_seconds": 9,
+          "duration_seconds": 12,
           "api_params": {
             "model": "dreamina-seedance-2-0-260128",
             "ratio": "16:9",
-            "duration": 9,
+            "duration": 12,
             "return_last_frame": true
           },
           "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
@@ -704,22 +895,29 @@
             },
             {
               "n": 4,
-              "role": "last frame of clip-01 (continuity reference)"
+              "role": "last frame of clip-02 (continuity reference)"
             }
           ],
           "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 3)",
           "shot_details": [
             {
-              "title": "The cloth opens",
+              "title": "Miri stops beside the wall",
               "seconds": 4,
-              "continuity": "Continue the same moment from @Image 4: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri keeps the small cloth bundle close; Nim remains at her side.",
-              "action": "MIRI stops beside a low wall and peeks inside the bundle. Three small HONEY-DATE CAKES gleam in the cloth.",
+              "continuity": "Continue the same moment from @Image 4: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri still holds the small cloth bundle; Nim is still beside her after the run.",
+              "action": "MIRI stops beside a low wall and peeks inside the bundle.",
               "dialogue": []
             },
             {
-              "title": "Treasure in the cloth",
+              "title": "The cakes gleam",
+              "seconds": 3,
+              "continuity": "Miri and Nim remain beside the low wall.",
+              "action": "Three small HONEY-DATE CAKES gleam in the cloth.",
+              "dialogue": []
+            },
+            {
+              "title": "Nim sees treasure",
               "seconds": 5,
-              "continuity": "Miri and Nim remain beside the low wall with the bundle open.",
+              "continuity": "The cloth bundle is open with three small HONEY-DATE CAKES inside.",
               "action": "Nim gasps as though beholding treasure.",
               "dialogue": [
                 {
@@ -768,10 +966,11 @@
             }
           ],
           "audio": {
-            "ambience": "Morning village ambience near the low wall with distant chatter, goats and foot traffic; no music.",
+            "ambience": "Quiet village lane ambience with soft morning activity; no music.",
             "sfx": [
-              "cloth bundle opening",
-              "soft gasp from Nim"
+              "Miri's feet stopping in dust",
+              "cloth unfolding",
+              "small Nim gasp"
             ]
           },
           "constraints": [
@@ -782,111 +981,12 @@
             "End on a calm, held frame with no new action in the final second",
             "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
             "Match lighting, positions, props, and character appearance to @Image 4",
-            "exactly three small HONEY-DATE CAKES gleam in the cloth"
-          ],
-          "continuity": {
-            "mode": "continue_scene",
-            "previous_clip": "clip-01",
-            "handoff_image": 4
-          }
-        },
-        {
-          "id": "clip-03",
-          "scene": "EXT. MIRI’S VILLAGE — MORNING",
-          "scene_number": 1,
-          "source": [
-            "s1-3"
-          ],
-          "duration_seconds": 8,
-          "api_params": {
-            "model": "dreamina-seedance-2-0-260128",
-            "ratio": "16:9",
-            "duration": 8,
-            "return_last_frame": true
-          },
-          "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
-          "references": [
-            {
-              "n": 1,
-              "role": "Miri character reference"
-            },
-            {
-              "n": 2,
-              "role": "Nim character reference"
-            },
-            {
-              "n": 3,
-              "role": "Ima character reference"
-            },
-            {
-              "n": 4,
-              "role": "Linen basket prop reference"
-            },
-            {
-              "n": 5,
-              "role": "Saba's courtyard scene reference"
-            },
-            {
-              "n": 6,
-              "role": "last frame of clip-02 (continuity reference)"
-            }
-          ],
-          "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 5)",
-          "shot_details": [
-            {
-              "title": "Miri closes the bundle",
-              "seconds": 3,
-              "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri and Nim remain beside the low wall; the small cloth bundle is in Miri's hands.",
-              "action": "Miri smiles and folds the cloth shut just as IMA appears from the doorway with a basket of folded linen.",
-              "dialogue": []
-            },
-            {
-              "title": "Ima gives the errand",
-              "seconds": 5,
-              "continuity": "Ima remains in the doorway with a basket of folded linen; Miri holds the closed cloth bundle; Nim stays near Miri.",
-              "action": "",
-              "dialogue": [
-                {
-                  "character": "IMA",
-                  "line": "Miri, take these to Saba Elior, please. His old sleeves are more patch than sleeve.",
-                  "parenthetical": "",
-                  "voice_over": false
-                },
-                {
-                  "character": "MIRI",
-                  "line": "Again?",
-                  "parenthetical": "",
-                  "voice_over": false
-                },
-                {
-                  "character": "IMA",
-                  "line": "Again. And if you pass Tav on the way, give him one of the honey cakes.",
-                  "parenthetical": "",
-                  "voice_over": false
-                }
-              ]
-            }
-          ],
-          "audio": {
-            "ambience": "Morning village ambience at the doorway with soft household movement and distant lane sounds; no music.",
-            "sfx": [
-              "cloth folding shut",
-              "linen shifting in basket"
-            ]
-          },
-          "constraints": [
-            "One camera move per shot",
-            "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
-            "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
-            "Each character appears only once; no duplicate or twin characters",
-            "End on a calm, held frame with no new action in the final second",
-            "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
-            "Match lighting, positions, props, and character appearance to @Image 6"
+            "Exactly three small HONEY-DATE CAKES are visible in the cloth."
           ],
           "continuity": {
             "mode": "continue_scene",
             "previous_clip": "clip-02",
-            "handoff_image": 6
+            "handoff_image": 4
           }
         },
         {
@@ -894,13 +994,13 @@
           "scene": "EXT. MIRI’S VILLAGE — MORNING",
           "scene_number": 1,
           "source": [
-            "s1-4"
+            "s1-3"
           ],
-          "duration_seconds": 7,
+          "duration_seconds": 12,
           "api_params": {
             "model": "dreamina-seedance-2-0-260128",
             "ratio": "16:9",
-            "duration": 7,
+            "duration": 12,
             "return_last_frame": true
           },
           "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
@@ -933,33 +1033,41 @@
           "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 5)",
           "shot_details": [
             {
-              "title": "Miri freezes",
-              "seconds": 2,
-              "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Ima remains at the doorway with the basket of folded linen; Nim stays near Miri; Miri holds the cloth bundle.",
-              "action": "Miri freezes.",
+              "title": "Ima appears as Miri closes the bundle",
+              "seconds": 4,
+              "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri and Nim remain beside the low wall; the three small HONEY-DATE CAKES are in the cloth bundle.",
+              "action": "Miri smiles and folds the cloth shut just as IMA appears from the doorway with a basket of folded linen.",
               "dialogue": []
             },
             {
-              "title": "Nim turns to Miri",
+              "title": "Ima gives the errand",
               "seconds": 5,
-              "continuity": "Miri remains frozen; Ima remains at the doorway with the basket of folded linen.",
-              "action": "Nim freezes too. He slowly turns toward Miri, eyes wide.",
+              "continuity": "Ima holds a basket of folded linen; Miri holds the cloth bundle; Nim stays close.",
+              "action": "",
               "dialogue": [
                 {
-                  "character": "NIM",
-                  "line": "Perhaps there are two Tavs. We should confirm before making decisions.",
+                  "character": "IMA",
+                  "line": "Miri, take these to Saba Elior, please. His old sleeves are more patch than sleeve.",
                   "parenthetical": "",
                   "voice_over": false
                 },
                 {
                   "character": "MIRI",
-                  "line": "Ima, Tav had a cake yesterday.",
+                  "line": "Again?",
                   "parenthetical": "",
                   "voice_over": false
-                },
+                }
+              ]
+            },
+            {
+              "title": "Ima adds the cake instruction",
+              "seconds": 3,
+              "continuity": "Ima holds a basket of folded linen; Miri holds the cloth bundle; Nim stays close.",
+              "action": "",
+              "dialogue": [
                 {
                   "character": "IMA",
-                  "line": "And you have three today.",
+                  "line": "Again. And if you pass Tav on the way, give him one of the honey cakes.",
                   "parenthetical": "",
                   "voice_over": false
                 }
@@ -967,10 +1075,11 @@
             }
           ],
           "audio": {
-            "ambience": "Morning village ambience with the lane briefly quieter around the pause; no music.",
+            "ambience": "Morning courtyard doorway ambience, soft village movement nearby; no music.",
             "sfx": [
-              "small cloth bundle held still",
-              "linen basket creak"
+              "cloth folding shut",
+              "linen basket creak",
+              "Ima's soft footsteps from doorway"
             ]
           },
           "constraints": [
@@ -980,7 +1089,8 @@
             "Each character appears only once; no duplicate or twin characters",
             "End on a calm, held frame with no new action in the final second",
             "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
-            "Match lighting, positions, props, and character appearance to @Image 6"
+            "Match lighting, positions, props, and character appearance to @Image 6",
+            "The linen basket remains with Ima throughout this clip."
           ],
           "continuity": {
             "mode": "continue_scene",
@@ -993,13 +1103,13 @@
           "scene": "EXT. MIRI’S VILLAGE — MORNING",
           "scene_number": 1,
           "source": [
-            "s1-5"
+            "s1-4"
           ],
-          "duration_seconds": 7,
+          "duration_seconds": 9,
           "api_params": {
             "model": "dreamina-seedance-2-0-260128",
             "ratio": "16:9",
-            "duration": 7,
+            "duration": 9,
             "return_last_frame": true
           },
           "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
@@ -1032,26 +1142,40 @@
           "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 5)",
           "shot_details": [
             {
-              "title": "Miri counts the cost",
-              "seconds": 7,
-              "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Ima remains with the basket of folded linen; Nim stays near Miri; Miri holds the cloth bundle.",
-              "action": "MIRI looks down at the cloth bundle.",
+              "title": "Miri freezes",
+              "seconds": 3,
+              "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri holds the closed cloth bundle; Ima is present with the linen basket; Nim is beside Miri.",
+              "action": "Miri freezes.",
+              "dialogue": []
+            },
+            {
+              "title": "Nim freezes too",
+              "seconds": 3,
+              "continuity": "Miri remains frozen; Ima remains present with the linen basket.",
+              "action": "Nim freezes too. He slowly turns toward Miri, eyes wide.",
+              "dialogue": []
+            },
+            {
+              "title": "They debate Tav",
+              "seconds": 3,
+              "continuity": "Miri holds the closed cloth bundle; Ima holds the linen basket; Nim is still turned toward Miri.",
+              "action": "",
               "dialogue": [
                 {
+                  "character": "NIM",
+                  "line": "Perhaps there are two Tavs. We should confirm before making decisions.",
+                  "parenthetical": "",
+                  "voice_over": false
+                },
+                {
                   "character": "MIRI",
-                  "line": "But if I give one away, I will only have two.",
+                  "line": "Ima, Tav had a cake yesterday.",
                   "parenthetical": "",
                   "voice_over": false
                 },
                 {
                   "character": "IMA",
-                  "line": "That is usually how giving works.",
-                  "parenthetical": "",
-                  "voice_over": false
-                },
-                {
-                  "character": "MIRI",
-                  "line": "But I was going to save one for later.",
+                  "line": "And you have three today.",
                   "parenthetical": "",
                   "voice_over": false
                 }
@@ -1059,10 +1183,10 @@
             }
           ],
           "audio": {
-            "ambience": "Morning village ambience at the doorway with distant footsteps, goats and soft household sounds; no music.",
+            "ambience": "Village courtyard ambience held quiet under the pause; no music.",
             "sfx": [
-              "cloth bundle rustle",
-              "linen basket held steady"
+              "tiny cloth squeeze",
+              "Nim's small turn in dust"
             ]
           },
           "constraints": [
@@ -1085,8 +1209,7 @@
           "scene": "EXT. MIRI’S VILLAGE — MORNING",
           "scene_number": 1,
           "source": [
-            "s1-6",
-            "s1-7"
+            "s1-5"
           ],
           "duration_seconds": 8,
           "api_params": {
@@ -1125,34 +1248,42 @@
           "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 5)",
           "shot_details": [
             {
-              "title": "Ima kneels",
-              "seconds": 4,
-              "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri holds the cloth bundle; Nim remains beside Miri; the basket of folded linen stays with Ima.",
-              "action": "IMA kneels, warm but firm.",
+              "title": "Miri looks at the bundle",
+              "seconds": 3,
+              "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri holds the closed cloth bundle; Ima holds the linen basket; Nim remains nearby.",
+              "action": "MIRI looks down at the cloth bundle.",
               "dialogue": [
                 {
-                  "character": "IMA",
-                  "line": "Small hands can still be open hands.",
-                  "parenthetical": "",
-                  "voice_over": false
-                },
-                {
                   "character": "MIRI",
-                  "line": "But what if there is not enough?",
+                  "line": "But if I give one away, I will only have two.",
                   "parenthetical": "",
                   "voice_over": false
                 }
               ]
             },
             {
-              "title": "Ima offers Saba's wisdom",
-              "seconds": 4,
-              "continuity": "Ima remains kneeling near Miri; Miri holds the cloth bundle; Nim stays beside Miri; the basket of folded linen remains present.",
-              "action": "Ima studies her. She does not force it.",
+              "title": "Ima explains giving",
+              "seconds": 3,
+              "continuity": "Miri is looking down at the cloth bundle; Ima is present with the linen basket; Nim remains nearby.",
+              "action": "",
               "dialogue": [
                 {
                   "character": "IMA",
-                  "line": "Then ask Saba what he thinks. He always has a story tucked somewhere.",
+                  "line": "That is usually how giving works.",
+                  "parenthetical": "",
+                  "voice_over": false
+                }
+              ]
+            },
+            {
+              "title": "Miri wants to save one",
+              "seconds": 2,
+              "continuity": "Miri still holds the cloth bundle close; Ima is present with the linen basket; Nim remains nearby.",
+              "action": "",
+              "dialogue": [
+                {
+                  "character": "MIRI",
+                  "line": "But I was going to save one for later.",
                   "parenthetical": "",
                   "voice_over": false
                 }
@@ -1160,10 +1291,10 @@
             }
           ],
           "audio": {
-            "ambience": "Morning village ambience softened around the family exchange, with distant lane activity; no music.",
+            "ambience": "Soft morning courtyard ambience; no music.",
             "sfx": [
-              "Ima kneeling beside the basket",
-              "soft cloth rustle"
+              "cloth bundle held tight",
+              "subtle basket creak"
             ]
           },
           "constraints": [
@@ -1186,15 +1317,121 @@
           "scene": "EXT. MIRI’S VILLAGE — MORNING",
           "scene_number": 1,
           "source": [
+            "s1-6",
+            "s1-7"
+          ],
+          "duration_seconds": 10,
+          "api_params": {
+            "model": "dreamina-seedance-2-0-260128",
+            "ratio": "16:9",
+            "duration": 10,
+            "return_last_frame": true
+          },
+          "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
+          "references": [
+            {
+              "n": 1,
+              "role": "Miri character reference"
+            },
+            {
+              "n": 2,
+              "role": "Nim character reference"
+            },
+            {
+              "n": 3,
+              "role": "Ima character reference"
+            },
+            {
+              "n": 4,
+              "role": "Saba character reference"
+            },
+            {
+              "n": 5,
+              "role": "Linen basket prop reference"
+            },
+            {
+              "n": 6,
+              "role": "Saba's courtyard scene reference"
+            },
+            {
+              "n": 7,
+              "role": "last frame of clip-06 (continuity reference)"
+            }
+          ],
+          "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 6)",
+          "shot_details": [
+            {
+              "title": "Ima kneels",
+              "seconds": 5,
+              "continuity": "Continue the same moment from @Image 7: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri holds the cloth bundle; Ima has the linen basket nearby; Nim remains beside Miri.",
+              "action": "IMA kneels, warm but firm.",
+              "dialogue": [
+                {
+                  "character": "IMA",
+                  "line": "Small hands can still be open hands.",
+                  "parenthetical": "",
+                  "voice_over": false
+                },
+                {
+                  "character": "MIRI",
+                  "line": "But what if there is not enough?",
+                  "parenthetical": "",
+                  "voice_over": false
+                }
+              ]
+            },
+            {
+              "title": "Ima does not force it",
+              "seconds": 5,
+              "continuity": "Ima is kneeling with Miri; Miri holds the cloth bundle; Nim remains beside Miri.",
+              "action": "Ima studies her. She does not force it.",
+              "dialogue": [
+                {
+                  "character": "IMA",
+                  "line": "Then ask Saba what he thinks. He always has a story tucked somewhere.",
+                  "parenthetical": "",
+                  "voice_over": false
+                }
+              ]
+            }
+          ],
+          "audio": {
+            "ambience": "Gentle morning courtyard ambience with distant village work; no music.",
+            "sfx": [
+              "Ima kneeling in fabric",
+              "small linen basket shift"
+            ]
+          },
+          "constraints": [
+            "One camera move per shot",
+            "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
+            "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
+            "Each character appears only once; no duplicate or twin characters",
+            "End on a calm, held frame with no new action in the final second",
+            "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
+            "Match lighting, positions, props, and character appearance to @Image 7",
+            "Saba is only referenced by dialogue, not shown in this clip."
+          ],
+          "continuity": {
+            "mode": "continue_scene",
+            "previous_clip": "clip-06",
+            "handoff_image": 7
+          }
+        },
+        {
+          "id": "clip-08",
+          "scene": "EXT. MIRI’S VILLAGE — MORNING",
+          "scene_number": 1,
+          "source": [
             "s1-8",
             "s1-9",
             "s1-10"
           ],
-          "duration_seconds": 9,
+          "duration_seconds": 8,
           "api_params": {
             "model": "dreamina-seedance-2-0-260128",
             "ratio": "16:9",
-            "duration": 9,
+            "duration": 8,
             "return_last_frame": true
           },
           "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
@@ -1221,15 +1458,15 @@
             },
             {
               "n": 6,
-              "role": "last frame of clip-06 (continuity reference)"
+              "role": "last frame of clip-07 (continuity reference)"
             }
           ],
           "scene_setting": "EXT. MIRI’S VILLAGE — MORNING (@Image 5)",
           "shot_details": [
             {
-              "title": "Miri is not satisfied",
-              "seconds": 3,
-              "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Ima remains kneeling near Miri; Miri holds the cloth bundle; Nim stays beside Miri; the basket of folded linen remains present.",
+              "title": "Miri exhales",
+              "seconds": 2,
+              "continuity": "Continue the same moment from @Image 6: keep the lighting, positions, props, and character appearance exactly as in that frame; Ima is near Miri; Miri holds the cloth bundle; Nim remains beside Miri.",
               "action": "Miri exhales, not satisfied.",
               "dialogue": [
                 {
@@ -1241,9 +1478,9 @@
               ]
             },
             {
-              "title": "Nim agrees",
+              "title": "Nim pats his belly",
               "seconds": 3,
-              "continuity": "Miri, Ima, Nim, the cloth bundle and the basket of folded linen remain present.",
+              "continuity": "Miri holds the cloth bundle; Ima is present with the linen basket nearby.",
               "action": "Nim pats his own belly with grave agreement.",
               "dialogue": [
                 {
@@ -1255,20 +1492,20 @@
               ]
             },
             {
-              "title": "Basket and cakes",
+              "title": "Ima hands over the basket",
               "seconds": 3,
-              "continuity": "Miri, Ima and Nim remain at the doorway; the cloth bundle remains in Miri's hands.",
+              "continuity": "Miri still has the cloth bundle with the honey cakes inside; Ima has the linen basket ready.",
               "action": "Ima hands Miri the linen basket. Miri tucks the honey cakes deeper inside the cloth.",
               "dialogue": []
             }
           ],
           "audio": {
-            "ambience": "Morning village ambience with distant chatter, goats and household movement; no music.",
+            "ambience": "Morning courtyard ambience, distant goats and village work; no music.",
             "sfx": [
-              "Miri exhaling",
-              "Nim patting his belly",
-              "linen basket changing hands",
-              "cloth bundle opening and closing"
+              "Miri exhale",
+              "Nim belly pat",
+              "linen basket handoff",
+              "cloth bundle tuck"
             ]
           },
           "constraints": [
@@ -1278,11 +1515,12 @@
             "Each character appears only once; no duplicate or twin characters",
             "End on a calm, held frame with no new action in the final second",
             "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
-            "Match lighting, positions, props, and character appearance to @Image 6"
+            "Match lighting, positions, props, and character appearance to @Image 6",
+            "Miri ends the clip holding both the linen basket and the cloth bundle with the honey cakes tucked deeper inside."
           ],
           "continuity": {
             "mode": "continue_scene",
-            "previous_clip": "clip-06",
+            "previous_clip": "clip-07",
             "handoff_image": 6
           }
         }
@@ -1300,46 +1538,38 @@
               "s2-2",
               "s2-3"
             ],
-            "duration_seconds": 15,
+            "duration_seconds": 12,
             "references": [
               {
-                "n": 1,
-                "role": "MIRI — Miri character reference"
-              },
-              {
-                "n": 2,
-                "role": "NIM — Nim character reference"
-              },
-              {
-                "n": 3,
-                "role": "TAV — Tav character reference (no image provided; small boy with dust on his cheeks)"
-              },
-              {
-                "n": 4,
-                "role": "COURTYARD_CHILDREN — Children group reference"
-              },
-              {
                 "n": 5,
-                "role": "LINEN BASKET — Linen basket prop reference"
+                "role": "Miri character reference"
               },
               {
                 "n": 6,
-                "role": "SABA's COURTYARD — Saba's courtyard scene reference"
+                "role": "Nim character reference"
+              },
+              {
+                "n": null,
+                "role": "Tav character reference"
+              },
+              {
+                "n": 4,
+                "role": "Linen basket prop reference"
               }
             ],
-            "scene_image": 6,
+            "scene_image": null,
             "shot_details": [
               {
-                "title": "Miri and Nim approach with the basket",
-                "seconds": 4,
+                "title": "Miri and Nim enter the village lane",
+                "seconds": 3,
                 "continuity": "",
                 "action": "Miri walks with the linen basket. Nim trots beside her, eyes glued to the hidden cakes.",
                 "dialogue": []
               },
               {
-                "title": "Tav calls from beside the broken cart",
-                "seconds": 4,
-                "continuity": "Miri, Nim and the linen basket still present.",
+                "title": "Tav by the broken cart",
+                "seconds": 3,
+                "continuity": "Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
                 "action": "TAV, a small boy with dust on his cheeks, sits beside a broken toy cart. One wooden wheel has popped off.",
                 "dialogue": [
                   {
@@ -1352,8 +1582,8 @@
               },
               {
                 "title": "Miri shields the basket",
-                "seconds": 4,
-                "continuity": "Tav still beside the broken toy cart; Nim still beside Miri.",
+                "seconds": 3,
+                "continuity": "Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
                 "action": "Miri instinctively shields the basket.",
                 "dialogue": [
                   {
@@ -1377,9 +1607,9 @@
                 ]
               },
               {
-                "title": "Tav asks hopefully",
+                "title": "Tav asks",
                 "seconds": 3,
-                "continuity": "Miri still shielding the linen basket; Nim still beside her.",
+                "continuity": "Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
                 "action": "Tav looks hopeful.",
                 "dialogue": [
                   {
@@ -1392,17 +1622,15 @@
               }
             ],
             "audio": {
-              "ambience": "quiet village lane ambience; no music",
+              "ambience": "quiet village lane ambience, light breeze, distant household activity, soft footfalls on dust; no music",
               "sfx": [
-                "soft footsteps on dust",
-                "small paws trotting",
                 "linen basket creak",
-                "distant village animals",
-                "wooden toy cart rattle"
+                "small paws or feet pattering beside Miri",
+                "faint wooden toy cart wobble"
               ]
             },
             "constraints": [
-              "Cakes remain hidden under the basket cloth."
+              "Keep the cakes hidden inside the linen basket under the cloth."
             ]
           },
           {
@@ -1413,44 +1641,29 @@
             "duration_seconds": 12,
             "references": [
               {
-                "n": 1,
-                "role": "MIRI — Miri character reference"
-              },
-              {
-                "n": 2,
-                "role": "NIM — Nim character reference"
-              },
-              {
-                "n": 3,
-                "role": "TAV — Tav character reference (no image provided; small boy with dust on his cheeks)"
-              },
-              {
-                "n": 4,
-                "role": "COURTYARD_CHILDREN — Children group reference"
-              },
-              {
                 "n": 5,
-                "role": "LINEN BASKET — Linen basket prop reference"
+                "role": "Miri character reference"
               },
               {
                 "n": 6,
-                "role": "SABA's COURTYARD — Saba's courtyard scene reference"
-              }
-            ],
-            "scene_image": 6,
-            "shot_details": [
-              {
-                "title": "Miri hesitates at the cloth",
-                "seconds": 4,
-                "continuity": "Nim still beside Miri; Tav still beside the broken toy cart.",
-                "action": "Miri hesitates. Her hand goes to the cloth.",
-                "dialogue": []
+                "role": "Nim character reference"
               },
               {
-                "title": "The cakes diminish in Miri's imagination",
-                "seconds": 5,
-                "continuity": "The linen basket is still in Miri's hands.",
-                "action": "She imagines the three cakes becoming two. Two becoming one. One becoming none.",
+                "n": null,
+                "role": "Tav character reference"
+              },
+              {
+                "n": 4,
+                "role": "Linen basket prop reference"
+              }
+            ],
+            "scene_image": null,
+            "shot_details": [
+              {
+                "title": "Miri imagines the cakes dwindling",
+                "seconds": 7,
+                "continuity": "Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
+                "action": "Miri hesitates. Her hand goes to the cloth. She imagines the three cakes becoming two. Two becoming one. One becoming none.",
                 "dialogue": [
                   {
                     "character": "MIRI",
@@ -1479,9 +1692,9 @@
                 ]
               },
               {
-                "title": "Miri pushes past the guilt",
-                "seconds": 3,
-                "continuity": "Tav still by the broken cart; Nim still beside Miri.",
+                "title": "Miri pushes past guilt",
+                "seconds": 5,
+                "continuity": "Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
                 "action": "Miri looks down, feeling a pinch of guilt, but she pushes past it.",
                 "dialogue": [
                   {
@@ -1494,63 +1707,48 @@
               }
             ],
             "audio": {
-              "ambience": "quiet village lane ambience; no music",
+              "ambience": "quiet village lane ambience, light breeze, distant household activity, soft footfalls on dust; no music",
               "sfx": [
-                "soft cloth rustle",
-                "basket wicker creak",
-                "small disappointed breath",
-                "distant village animals"
+                "cloth shifting over the basket",
+                "subtle basket creak",
+                "small wooden cart wheel rattle"
               ]
             },
             "constraints": [
-              "The imagined cakes change in clear order: three becoming two, two becoming one, one becoming none."
+              "Keep the cakes hidden inside the linen basket except during the imagined count of three cakes becoming two, one, none."
             ]
           },
           {
             "source": [
-              "s2-6"
+              "s2-6",
+              "s2-7"
             ],
-            "duration_seconds": 12,
+            "duration_seconds": 15,
             "references": [
               {
-                "n": 1,
-                "role": "MIRI — Miri character reference"
-              },
-              {
-                "n": 2,
-                "role": "NIM — Nim character reference"
-              },
-              {
-                "n": 3,
-                "role": "TAV — Tav character reference (no image provided; small boy with dust on his cheeks)"
-              },
-              {
-                "n": 4,
-                "role": "COURTYARD_CHILDREN — Children group reference"
-              },
-              {
                 "n": 5,
-                "role": "LINEN BASKET — Linen basket prop reference"
+                "role": "Miri character reference"
               },
               {
                 "n": 6,
-                "role": "SABA's COURTYARD — Saba's courtyard scene reference"
-              }
-            ],
-            "scene_image": 6,
-            "shot_details": [
-              {
-                "title": "Tav returns to his broken cart",
-                "seconds": 5,
-                "continuity": "Miri, Nim and the linen basket still present nearby.",
-                "action": "Tav nods, disappointed, and returns to his broken cart.",
-                "dialogue": []
+                "role": "Nim character reference"
               },
               {
-                "title": "Miri and Nim hurry away",
-                "seconds": 7,
-                "continuity": "Tav still by the broken cart; the wheel is still off.",
-                "action": "Miri hurries away. Nim follows.",
+                "n": null,
+                "role": "Tav character reference"
+              },
+              {
+                "n": 4,
+                "role": "Linen basket prop reference"
+              }
+            ],
+            "scene_image": null,
+            "shot_details": [
+              {
+                "title": "Tav returns to the cart as Miri and Nim leave",
+                "seconds": 6,
+                "continuity": "Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
+                "action": "Tav nods, disappointed, and returns to his broken cart.\nMiri hurries away. Nim follows.",
                 "dialogue": [
                   {
                     "character": "NIM",
@@ -1571,95 +1769,41 @@
                     "voice_over": false
                   }
                 ]
-              }
-            ],
-            "audio": {
-              "ambience": "quiet village lane ambience; no music",
-              "sfx": [
-                "wooden cart scrape",
-                "loose wheel clatter",
-                "quick footsteps on dust",
-                "small paws following",
-                "basket wicker creak"
-              ]
-            },
-            "constraints": [
-              "The broken cart keeps one wooden wheel off."
-            ]
-          },
-          {
-            "source": [
-              "s2-7"
-            ],
-            "duration_seconds": 12,
-            "references": [
-              {
-                "n": 1,
-                "role": "MIRI — Miri character reference"
               },
-              {
-                "n": 2,
-                "role": "NIM — Nim character reference"
-              },
-              {
-                "n": 3,
-                "role": "TAV — Tav character reference (no image provided; small boy with dust on his cheeks)"
-              },
-              {
-                "n": 4,
-                "role": "COURTYARD_CHILDREN — Children group reference"
-              },
-              {
-                "n": 5,
-                "role": "LINEN BASKET — Linen basket prop reference"
-              },
-              {
-                "n": 6,
-                "role": "SABA's COURTYARD — Saba's courtyard scene reference"
-              }
-            ],
-            "scene_image": 6,
-            "shot_details": [
               {
                 "title": "Miri glances back",
-                "seconds": 4,
-                "continuity": "Miri still carrying the linen basket; Nim still following; Tav still by the broken cart.",
-                "action": "Miri glances back at Tav. His little cart wobbles, wheel still off.",
-                "dialogue": []
-              },
-              {
-                "title": "Miri keeps walking",
                 "seconds": 3,
-                "continuity": "Nim still with Miri; Tav remains behind with the cart.",
-                "action": "She keeps walking.",
+                "continuity": "Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
+                "action": "Miri glances back at Tav. His little cart wobbles, wheel still off.\nShe keeps walking.",
                 "dialogue": []
               },
               {
-                "title": "Main titles unfurl",
-                "seconds": 5,
+                "title": "Main titles",
+                "seconds": 6,
                 "continuity": "",
                 "action": "MAIN TITLES\nA warm, painted title card unfurls like parchment.\nLITTLE WITNESSES “THE SMALLEST LUNCH”\nACT ONE",
                 "dialogue": []
               }
             ],
             "audio": {
-              "ambience": "quiet village lane ambience fading into parchment movement; no music",
+              "ambience": "quiet village lane ambience, light breeze, distant household activity, soft footfalls on dust; no music",
               "sfx": [
-                "distant wooden cart wobble",
-                "soft footsteps receding",
+                "small wooden cart wobble",
+                "loose wooden wheel clatter",
                 "linen basket creak",
-                "gentle parchment unfurl"
+                "soft parchment unfurl"
               ]
             },
             "constraints": [
-              "Title card text must read exactly: LITTLE WITNESSES “THE SMALLEST LUNCH” ACT ONE."
+              "The broken toy cart keeps one wooden wheel off.",
+              "The title text reads exactly: LITTLE WITNESSES “THE SMALLEST LUNCH” ACT ONE"
             ]
           }
         ]
       },
       "clips": [
         {
-          "id": "clip-08",
+          "id": "clip-09",
           "scene": "EXT. VILLAGE LANE — MOMENTS LATER",
           "scene_number": 2,
           "source": [
@@ -1667,53 +1811,45 @@
             "s2-2",
             "s2-3"
           ],
-          "duration_seconds": 15,
+          "duration_seconds": 12,
           "api_params": {
             "model": "dreamina-seedance-2-0-260128",
             "ratio": "16:9",
-            "duration": 15,
+            "duration": 12,
             "return_last_frame": true
           },
           "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
           "references": [
             {
               "n": 1,
-              "role": "MIRI — Miri character reference"
+              "role": "Miri character reference"
             },
             {
               "n": 2,
-              "role": "NIM — Nim character reference"
+              "role": "Nim character reference"
             },
             {
               "n": 3,
-              "role": "TAV — Tav character reference (no image provided; small boy with dust on his cheeks)"
+              "role": "Tav character reference"
             },
             {
               "n": 4,
-              "role": "COURTYARD_CHILDREN — Children group reference"
-            },
-            {
-              "n": 5,
-              "role": "LINEN BASKET — Linen basket prop reference"
-            },
-            {
-              "n": 6,
-              "role": "SABA's COURTYARD — Saba's courtyard scene reference"
+              "role": "Linen basket prop reference"
             }
           ],
-          "scene_setting": "EXT. VILLAGE LANE — MOMENTS LATER (@Image 6)",
+          "scene_setting": "EXT. VILLAGE LANE — MOMENTS LATER",
           "shot_details": [
             {
-              "title": "Miri and Nim approach with the basket",
-              "seconds": 4,
+              "title": "Miri and Nim enter the village lane",
+              "seconds": 3,
               "continuity": "",
               "action": "Miri walks with the linen basket. Nim trots beside her, eyes glued to the hidden cakes.",
               "dialogue": []
             },
             {
-              "title": "Tav calls from beside the broken cart",
-              "seconds": 4,
-              "continuity": "Miri, Nim and the linen basket still present.",
+              "title": "Tav by the broken cart",
+              "seconds": 3,
+              "continuity": "Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
               "action": "TAV, a small boy with dust on his cheeks, sits beside a broken toy cart. One wooden wheel has popped off.",
               "dialogue": [
                 {
@@ -1726,8 +1862,8 @@
             },
             {
               "title": "Miri shields the basket",
-              "seconds": 4,
-              "continuity": "Tav still beside the broken toy cart; Nim still beside Miri.",
+              "seconds": 3,
+              "continuity": "Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
               "action": "Miri instinctively shields the basket.",
               "dialogue": [
                 {
@@ -1751,9 +1887,9 @@
               ]
             },
             {
-              "title": "Tav asks hopefully",
+              "title": "Tav asks",
               "seconds": 3,
-              "continuity": "Miri still shielding the linen basket; Nim still beside her.",
+              "continuity": "Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
               "action": "Tav looks hopeful.",
               "dialogue": [
                 {
@@ -1766,13 +1902,11 @@
             }
           ],
           "audio": {
-            "ambience": "quiet village lane ambience; no music",
+            "ambience": "quiet village lane ambience, light breeze, distant household activity, soft footfalls on dust; no music",
             "sfx": [
-              "soft footsteps on dust",
-              "small paws trotting",
               "linen basket creak",
-              "distant village animals",
-              "wooden toy cart rattle"
+              "small paws or feet pattering beside Miri",
+              "faint wooden toy cart wobble"
             ]
           },
           "constraints": [
@@ -1782,15 +1916,15 @@
             "Each character appears only once; no duplicate or twin characters",
             "End on a calm, held frame with no new action in the final second",
             "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
-            "Cakes remain hidden under the basket cloth."
+            "Keep the cakes hidden inside the linen basket under the cloth."
           ],
           "continuity": {
             "mode": "new_scene",
-            "previous_clip": "clip-07"
+            "previous_clip": "clip-08"
           }
         },
         {
-          "id": "clip-09",
+          "id": "clip-10",
           "scene": "EXT. VILLAGE LANE — MOMENTS LATER",
           "scene_number": 2,
           "source": [
@@ -1808,47 +1942,32 @@
           "references": [
             {
               "n": 1,
-              "role": "MIRI — Miri character reference"
+              "role": "Miri character reference"
             },
             {
               "n": 2,
-              "role": "NIM — Nim character reference"
+              "role": "Nim character reference"
             },
             {
               "n": 3,
-              "role": "TAV — Tav character reference (no image provided; small boy with dust on his cheeks)"
+              "role": "Tav character reference"
             },
             {
               "n": 4,
-              "role": "COURTYARD_CHILDREN — Children group reference"
+              "role": "Linen basket prop reference"
             },
             {
               "n": 5,
-              "role": "LINEN BASKET — Linen basket prop reference"
-            },
-            {
-              "n": 6,
-              "role": "SABA's COURTYARD — Saba's courtyard scene reference"
-            },
-            {
-              "n": 7,
-              "role": "last frame of clip-08 (continuity reference)"
+              "role": "last frame of clip-09 (continuity reference)"
             }
           ],
-          "scene_setting": "EXT. VILLAGE LANE — MOMENTS LATER (@Image 6)",
+          "scene_setting": "EXT. VILLAGE LANE — MOMENTS LATER",
           "shot_details": [
             {
-              "title": "Miri hesitates at the cloth",
-              "seconds": 4,
-              "continuity": "Continue the same moment from @Image 7: keep the lighting, positions, props, and character appearance exactly as in that frame; Nim still beside Miri; Tav still beside the broken toy cart.",
-              "action": "Miri hesitates. Her hand goes to the cloth.",
-              "dialogue": []
-            },
-            {
-              "title": "The cakes diminish in Miri's imagination",
-              "seconds": 5,
-              "continuity": "The linen basket is still in Miri's hands.",
-              "action": "She imagines the three cakes becoming two. Two becoming one. One becoming none.",
+              "title": "Miri imagines the cakes dwindling",
+              "seconds": 7,
+              "continuity": "Continue the same moment from @Image 5: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
+              "action": "Miri hesitates. Her hand goes to the cloth. She imagines the three cakes becoming two. Two becoming one. One becoming none.",
               "dialogue": [
                 {
                   "character": "MIRI",
@@ -1877,9 +1996,9 @@
               ]
             },
             {
-              "title": "Miri pushes past the guilt",
-              "seconds": 3,
-              "continuity": "Tav still by the broken cart; Nim still beside Miri.",
+              "title": "Miri pushes past guilt",
+              "seconds": 5,
+              "continuity": "Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
               "action": "Miri looks down, feeling a pinch of guilt, but she pushes past it.",
               "dialogue": [
                 {
@@ -1892,12 +2011,11 @@
             }
           ],
           "audio": {
-            "ambience": "quiet village lane ambience; no music",
+            "ambience": "quiet village lane ambience, light breeze, distant household activity, soft footfalls on dust; no music",
             "sfx": [
-              "soft cloth rustle",
-              "basket wicker creak",
-              "small disappointed breath",
-              "distant village animals"
+              "cloth shifting over the basket",
+              "subtle basket creak",
+              "small wooden cart wheel rattle"
             ]
           },
           "constraints": [
@@ -1907,74 +2025,60 @@
             "Each character appears only once; no duplicate or twin characters",
             "End on a calm, held frame with no new action in the final second",
             "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
-            "Match lighting, positions, props, and character appearance to @Image 7",
-            "The imagined cakes change in clear order: three becoming two, two becoming one, one becoming none."
+            "Match lighting, positions, props, and character appearance to @Image 5",
+            "Keep the cakes hidden inside the linen basket except during the imagined count of three cakes becoming two, one, none."
           ],
           "continuity": {
             "mode": "continue_scene",
-            "previous_clip": "clip-08",
-            "handoff_image": 7
+            "previous_clip": "clip-09",
+            "handoff_image": 5
           }
         },
         {
-          "id": "clip-10",
+          "id": "clip-11",
           "scene": "EXT. VILLAGE LANE — MOMENTS LATER",
           "scene_number": 2,
           "source": [
-            "s2-6"
+            "s2-6",
+            "s2-7"
           ],
-          "duration_seconds": 12,
+          "duration_seconds": 15,
           "api_params": {
             "model": "dreamina-seedance-2-0-260128",
             "ratio": "16:9",
-            "duration": 12,
+            "duration": 15,
             "return_last_frame": true
           },
           "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
           "references": [
             {
               "n": 1,
-              "role": "MIRI — Miri character reference"
+              "role": "Miri character reference"
             },
             {
               "n": 2,
-              "role": "NIM — Nim character reference"
+              "role": "Nim character reference"
             },
             {
               "n": 3,
-              "role": "TAV — Tav character reference (no image provided; small boy with dust on his cheeks)"
+              "role": "Tav character reference"
             },
             {
               "n": 4,
-              "role": "COURTYARD_CHILDREN — Children group reference"
+              "role": "Linen basket prop reference"
             },
             {
               "n": 5,
-              "role": "LINEN BASKET — Linen basket prop reference"
-            },
-            {
-              "n": 6,
-              "role": "SABA's COURTYARD — Saba's courtyard scene reference"
-            },
-            {
-              "n": 7,
-              "role": "last frame of clip-09 (continuity reference)"
+              "role": "last frame of clip-10 (continuity reference)"
             }
           ],
-          "scene_setting": "EXT. VILLAGE LANE — MOMENTS LATER (@Image 6)",
+          "scene_setting": "EXT. VILLAGE LANE — MOMENTS LATER",
           "shot_details": [
             {
-              "title": "Tav returns to his broken cart",
-              "seconds": 5,
-              "continuity": "Continue the same moment from @Image 7: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri, Nim and the linen basket still present nearby.",
-              "action": "Tav nods, disappointed, and returns to his broken cart.",
-              "dialogue": []
-            },
-            {
-              "title": "Miri and Nim hurry away",
-              "seconds": 7,
-              "continuity": "Tav still by the broken cart; the wheel is still off.",
-              "action": "Miri hurries away. Nim follows.",
+              "title": "Tav returns to the cart as Miri and Nim leave",
+              "seconds": 6,
+              "continuity": "Continue the same moment from @Image 5: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
+              "action": "Tav nods, disappointed, and returns to his broken cart.\nMiri hurries away. Nim follows.",
               "dialogue": [
                 {
                   "character": "NIM",
@@ -1995,110 +2099,29 @@
                   "voice_over": false
                 }
               ]
-            }
-          ],
-          "audio": {
-            "ambience": "quiet village lane ambience; no music",
-            "sfx": [
-              "wooden cart scrape",
-              "loose wheel clatter",
-              "quick footsteps on dust",
-              "small paws following",
-              "basket wicker creak"
-            ]
-          },
-          "constraints": [
-            "One camera move per shot",
-            "Render everything in stylized 3D animation; use the reference images for character design only, not for their 2D drawing style",
-            "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
-            "Each character appears only once; no duplicate or twin characters",
-            "End on a calm, held frame with no new action in the final second",
-            "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
-            "Match lighting, positions, props, and character appearance to @Image 7",
-            "The broken cart keeps one wooden wheel off."
-          ],
-          "continuity": {
-            "mode": "continue_scene",
-            "previous_clip": "clip-09",
-            "handoff_image": 7
-          }
-        },
-        {
-          "id": "clip-11",
-          "scene": "EXT. VILLAGE LANE — MOMENTS LATER",
-          "scene_number": 2,
-          "source": [
-            "s2-7"
-          ],
-          "duration_seconds": 12,
-          "api_params": {
-            "model": "dreamina-seedance-2-0-260128",
-            "ratio": "16:9",
-            "duration": 12,
-            "return_last_frame": true
-          },
-          "style": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy",
-          "references": [
-            {
-              "n": 1,
-              "role": "MIRI — Miri character reference"
             },
-            {
-              "n": 2,
-              "role": "NIM — Nim character reference"
-            },
-            {
-              "n": 3,
-              "role": "TAV — Tav character reference (no image provided; small boy with dust on his cheeks)"
-            },
-            {
-              "n": 4,
-              "role": "COURTYARD_CHILDREN — Children group reference"
-            },
-            {
-              "n": 5,
-              "role": "LINEN BASKET — Linen basket prop reference"
-            },
-            {
-              "n": 6,
-              "role": "SABA's COURTYARD — Saba's courtyard scene reference"
-            },
-            {
-              "n": 7,
-              "role": "last frame of clip-10 (continuity reference)"
-            }
-          ],
-          "scene_setting": "EXT. VILLAGE LANE — MOMENTS LATER (@Image 6)",
-          "shot_details": [
             {
               "title": "Miri glances back",
-              "seconds": 4,
-              "continuity": "Continue the same moment from @Image 7: keep the lighting, positions, props, and character appearance exactly as in that frame; Miri still carrying the linen basket; Nim still following; Tav still by the broken cart.",
-              "action": "Miri glances back at Tav. His little cart wobbles, wheel still off.",
-              "dialogue": []
-            },
-            {
-              "title": "Miri keeps walking",
               "seconds": 3,
-              "continuity": "Nim still with Miri; Tav remains behind with the cart.",
-              "action": "She keeps walking.",
+              "continuity": "Miri, Nim, the linen basket, the hidden cakes, Tav, and the broken toy cart are still present.",
+              "action": "Miri glances back at Tav. His little cart wobbles, wheel still off.\nShe keeps walking.",
               "dialogue": []
             },
             {
-              "title": "Main titles unfurl",
-              "seconds": 5,
+              "title": "Main titles",
+              "seconds": 6,
               "continuity": "",
               "action": "MAIN TITLES\nA warm, painted title card unfurls like parchment.\nLITTLE WITNESSES “THE SMALLEST LUNCH”\nACT ONE",
               "dialogue": []
             }
           ],
           "audio": {
-            "ambience": "quiet village lane ambience fading into parchment movement; no music",
+            "ambience": "quiet village lane ambience, light breeze, distant household activity, soft footfalls on dust; no music",
             "sfx": [
-              "distant wooden cart wobble",
-              "soft footsteps receding",
+              "small wooden cart wobble",
+              "loose wooden wheel clatter",
               "linen basket creak",
-              "gentle parchment unfurl"
+              "soft parchment unfurl"
             ]
           },
           "constraints": [
@@ -2108,13 +2131,14 @@
             "Each character appears only once; no duplicate or twin characters",
             "End on a calm, held frame with no new action in the final second",
             "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
-            "Match lighting, positions, props, and character appearance to @Image 7",
-            "Title card text must read exactly: LITTLE WITNESSES “THE SMALLEST LUNCH” ACT ONE."
+            "Match lighting, positions, props, and character appearance to @Image 5",
+            "The broken toy cart keeps one wooden wheel off.",
+            "The title text reads exactly: LITTLE WITNESSES “THE SMALLEST LUNCH” ACT ONE"
           ],
           "continuity": {
             "mode": "continue_scene",
             "previous_clip": "clip-10",
-            "handoff_image": 7
+            "handoff_image": 5
           }
         }
       ]
@@ -2147,7 +2171,7 @@
             "scene_image": 3,
             "shot_details": [
               {
-                "title": "Saba tells the sparrow and camel tale",
+                "title": "Saba tells the children a fable under the fig tree",
                 "seconds": 10,
                 "continuity": "",
                 "action": "SABA ELIOR sits beneath a fig tree, surrounded by several village children. He is repairing a sandal with one hand and gesturing grandly with the other.",
@@ -2162,18 +2186,15 @@
               }
             ],
             "audio": {
-              "ambience": "late morning courtyard ambience with soft breeze through fig leaves, distant village life, quiet children shifting nearby",
+              "ambience": "late-morning courtyard ambience, soft breeze through fig leaves, distant village life, quiet children gathered close; no music",
               "sfx": [
-                "leather sandal creaks softly as it is repaired",
-                "small hand-tool scrape against worn leather",
-                "children’s quiet attentive rustles"
+                "soft leather creak from the sandal",
+                "small tool scraping against worn leather",
+                "subtle cloth rustle as children shift",
+                "leaves stirring overhead"
               ]
             },
-            "constraints": [
-              "Keep SABA ELIOR seated beneath the fig tree for the whole clip.",
-              "Keep several village children surrounding him throughout the shot.",
-              "The sandal remains in SABA ELIOR’s working hand while his other hand gestures."
-            ]
+            "constraints": []
           }
         ]
       },
@@ -2210,7 +2231,7 @@
           "scene_setting": "EXT. SABA ELIOR’S COURTYARD — LATE MORNING (@Image 3)",
           "shot_details": [
             {
-              "title": "Saba tells the sparrow and camel tale",
+              "title": "Saba tells the children a fable under the fig tree",
               "seconds": 10,
               "continuity": "",
               "action": "SABA ELIOR sits beneath a fig tree, surrounded by several village children. He is repairing a sandal with one hand and gesturing grandly with the other.",
@@ -2225,11 +2246,12 @@
             }
           ],
           "audio": {
-            "ambience": "late morning courtyard ambience with soft breeze through fig leaves, distant village life, quiet children shifting nearby",
+            "ambience": "late-morning courtyard ambience, soft breeze through fig leaves, distant village life, quiet children gathered close; no music",
             "sfx": [
-              "leather sandal creaks softly as it is repaired",
-              "small hand-tool scrape against worn leather",
-              "children’s quiet attentive rustles"
+              "soft leather creak from the sandal",
+              "small tool scraping against worn leather",
+              "subtle cloth rustle as children shift",
+              "leaves stirring overhead"
             ]
           },
           "constraints": [
@@ -2238,10 +2260,7 @@
             "Faces and body proportions stay stable without deformation; movements are slow, natural, and smooth, with no stutter or flicker",
             "Each character appears only once; no duplicate or twin characters",
             "End on a calm, held frame with no new action in the final second",
-            "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark",
-            "Keep SABA ELIOR seated beneath the fig tree for the whole clip.",
-            "Keep several village children surrounding him throughout the shot.",
-            "The sandal remains in SABA ELIOR’s working hand while his other hand gestures."
+            "Keep it subtitle-free; avoid generating any text or subtitles; do not generate a logo; do not generate a watermark"
           ],
           "continuity": {
             "mode": "new_scene",

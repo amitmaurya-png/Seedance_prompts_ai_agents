@@ -154,7 +154,6 @@ def _review_entry(returned: Any, clip: Clip) -> Review:
         "strengths": [str(s) for s in review.get("strengths") or []],
         "issues": issues,
         "checks": checks,
-        "prompt": clip["prompt"],
     }
 
 

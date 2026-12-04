@@ -5,97 +5,121 @@
       "name": "NIM",
       "kind": "character",
       "model": "Higgsfield Soul 2.0",
-      "platform_settings": "aspect 16:9, quality 2k, Soul ID optional if continuing this character",
-      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Three-panel character sheet on a flat light-grey background with even soft studio light. Nim is a small nimble desert fox-like companion, child-sized beside Miri, lean and springy, sandy cream fur, oversized upright ears, bright curious eyes, tiny twitching nose, expressive brows, narrow paws, fluffy tail, comic seriousness in the posture. Left panel: full body from the front, cut at the chin so the face appears only in the portrait panel, paws relaxed and belly slightly forward. Centre panel: full body from behind with head attached, showing the big ears, shoulder line, tail shape and small padded feet. Right panel: one large dead-on face from crown to collarbones, wide hopeful eyes and a solemn food-obsessed expression.",
-      "notes": "Watch that Nim stays animal-like and small, with oversized ears and a readable comedic face. Toggle Soul ID if Nim must stay identical across shots."
+      "platform_settings": "aspect 16:9, quality 2k, create Soul ID NIM",
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Three-panel character sheet on a flat light-grey studio background, even soft light. Left panel: full body front view of Nim, cropped at the chin with the head outside frame. Centre panel: full body back view with head attached. Right panel: one large dead-on face from crown to collarbones. Nim is a tiny fennec-like village pup, quick and comic, sandy tan fur, cream belly, oversized soft ears, twitchy dark nose, bright amber-brown eyes, small paws, springy tail, expressive brows. He wears a simple little woven collar with a small clay bead charm. Keep the same body markings, collar, ear shape and proportions in all panels.",
+      "notes": "Watch that Nim stays a small animal companion, not a human child. Toggle for stylized CG/animation if available; make sure the right face is the main identity source and the left panel remains chin-cropped."
     },
     {
       "name": "MIRI",
       "kind": "character",
       "model": "Higgsfield Soul 2.0",
-      "platform_settings": "aspect 16:9, quality 2k, Soul ID optional if continuing this character",
-      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Three-panel character sheet on a flat light-grey background with even soft studio light. Miri is a lively village girl, about eight years old, small build, warm olive skin, round cheeks, large thoughtful brown eyes, dark curly hair tied back with a simple cloth ribbon, quick guarded posture as if protecting something precious. She wears a simple woven sand-colored tunic, short rust-red sash, small leather sandals, and a plain shoulder wrap with hand-stitched edges. Left panel: full body from the front, cut at the chin, arms close to the body. Centre panel: full body from behind with head attached, showing hair tie, sash knot, tunic hem and sandals. Right panel: one large dead-on face from crown to collarbones, hesitant but clever expression, lips pressed as if deciding whether to share.",
-      "notes": "Keep her child proportions warm and appealing, not miniature adult. Toggle Soul ID for all Miri shots."
+      "platform_settings": "aspect 16:9, quality 2k, create Soul ID MIRI",
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Three-panel character sheet on a flat light-grey studio background, even soft light. Left panel: full body front view of Miri, cropped at the chin with the head outside frame. Centre panel: full body back view with head attached. Right panel: one large dead-on face from crown to collarbones. Miri is a lively village girl about eight years old, small build, warm olive-brown skin, round cheeks, wide curious brown eyes, expressive eyebrows, a stubborn little mouth, dark curly hair tied back with a faded cloth ribbon. She wears a simple ochre linen tunic, short dusty blue sash, soft sandals, small woven wrist cord, and lightly dusty knees and hem. Keep the same wardrobe, ribbon, wrist cord and face in all panels.",
+      "notes": "Watch that Miri reads as warm but stubborn, not older than a child. Keep her base sheet clean of carried props; use the delivery state asset when she carries the basket and cakes."
     },
     {
       "name": "IMA",
       "kind": "character",
       "model": "Higgsfield Soul 2.0",
-      "platform_settings": "aspect 16:9, quality 2k, Soul ID optional if continuing this character",
-      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Three-panel character sheet on a flat light-grey background with even soft studio light. Ima is Miri’s mother, early thirties, sturdy gentle build, warm brown skin, kind oval face, calm observant eyes, dark hair wrapped in a practical cream headscarf, hands that look used to baking and folding linen. She wears a soft indigo woven dress under a natural linen apron, rolled sleeves, simple sandals, a few floury pale marks on the apron, and neat hand-mended seams. Left panel: full body from the front, cut at the chin, one hand lowered as if offering guidance. Centre panel: full body from behind with head attached, showing headscarf wrap, apron ties and dress shape. Right panel: one large dead-on face from crown to collarbones, warm but firm motherly expression.",
-      "notes": "Watch for a gentle authority: warm face, practical wardrobe, no ornamental royal styling. Toggle Soul ID if Ima recurs."
+      "platform_settings": "aspect 16:9, quality 2k, create Soul ID IMA",
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Three-panel character sheet on a flat light-grey studio background, even soft light. Left panel: full body front view of Ima, cropped at the chin with the head outside frame. Centre panel: full body back view with head attached. Right panel: one large dead-on face from crown to collarbones. Ima is Miri's mother, early thirties, sturdy gentle build, warm brown skin, calm deep-set brown eyes, soft smile lines, strong practical hands, dark hair mostly wrapped in a cream headscarf with a few curls at the temples. She wears a rust-red linen dress under a natural undyed apron, rolled sleeves, simple sandals, and a small woven belt pouch. Keep the same headscarf, apron, rolled sleeves and warm firm expression in all panels.",
+      "notes": "Watch that her expression is kind but firm. The hands should feel capable and practical; avoid making the apron ornate."
     },
     {
       "name": "TAV",
       "kind": "character",
       "model": "Higgsfield Soul 2.0",
-      "platform_settings": "aspect 16:9, quality 2k, Soul ID optional if continuing this character",
-      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Three-panel character sheet on a flat light-grey background with even soft studio light. Tav is a small village boy, about six years old, slight build, dusty tan skin, soft round face, large hopeful eyes, dark tousled hair, dust smudges on both cheeks, knees and elbows lightly scuffed from playing in the lane. He wears a faded blue-grey tunic, short rope belt, simple sandals, and a patched shoulder seam. Left panel: full body from the front, cut at the chin, hands held shyly near the waist. Centre panel: full body from behind with head attached, showing messy hair, tunic patches and dusty sandals. Right panel: one large dead-on face from crown to collarbones, hopeful expression touched with disappointment.",
-      "notes": "Keep Tav younger and smaller than Miri, with dust and broken-toy energy. Toggle Soul ID if he appears in multiple shots."
+      "platform_settings": "aspect 16:9, quality 2k, create Soul ID TAV",
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Three-panel character sheet on a flat light-grey studio background, even soft light. Left panel: full body front view of Tav, cropped at the chin with the head outside frame. Centre panel: full body back view with head attached. Right panel: one large dead-on face from crown to collarbones. Tav is a small village boy about six years old, slight build, dusty cheeks, hopeful brown eyes, soft rounded face, short tousled dark hair, a few straw bits caught in it. He wears a faded green tunic with patched elbows, tan shorts, simple sandals, and a small string bracelet. His knees, hands and cheeks carry soft clay dust from playing. Keep the same patches, dust marks, bracelet and hopeful face in all panels.",
+      "notes": "Watch the dusty cheeks and hopeful expression; these sell the cake moment. Keep the broken cart as a separate prop, not fused into the body sheet."
     },
     {
       "name": "SABA",
       "kind": "character",
       "model": "Higgsfield Soul 2.0",
-      "platform_settings": "aspect 16:9, quality 2k, Soul ID optional if continuing this character",
-      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Three-panel character sheet on a flat light-grey background with even soft studio light. Saba Elior is an elderly village storyteller, late seventies, compact wiry build, deep warm brown skin with soft wrinkles, bright amused eyes, thick white eyebrows, short white beard, expressive hands, one sleeve visibly patched more than once. He wears a loose ochre robe, faded teal under-tunic, rope belt with a small repair kit pouch, worn sandals, and hand-stitched sleeve patches. Left panel: full body from the front, cut at the chin, one hand posed mid-gesture. Centre panel: full body from behind with head attached, showing robe drape, patched sleeves and pouch. Right panel: one large dead-on face from crown to collarbones, wise playful expression as if hiding a story.",
-      "notes": "Watch that he reads as kind and funny, not frail. The patched sleeves and repair-kit pouch should remain consistent. Toggle Soul ID for Saba shots."
+      "platform_settings": "aspect 16:9, quality 2k, create Soul ID SABA",
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Three-panel character sheet on a flat light-grey studio background, even soft light. Left panel: full body front view of Saba Elior, cropped at the chin with the head outside frame. Centre panel: full body back view with head attached. Right panel: one large dead-on face from crown to collarbones. Saba Elior is an elderly village storyteller, slim and slightly stooped, warm dark skin with deep laugh lines, bright amused eyes, bushy white brows, short white beard, large expressive hands. He wears a patched sand-colored robe, faded teal shawl, worn leather sandals, and old sleeves visibly mended many times. Keep the same beard, brows, shawl, patched sleeves and gentle mischievous expression in all panels.",
+      "notes": "Watch that Saba feels wise and funny, not stern. Make his patched sleeves clear enough for continuity with Ima's linen errand."
+    },
+    {
+      "name": "CHILDREN",
+      "kind": "character",
+      "model": "Higgsfield Soul 2.0",
+      "platform_settings": "aspect 16:9, quality 2k, create Soul ID CHILDREN",
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Three-panel group character sheet on a flat light-grey studio background, even soft light. Left panel: five village children shown as full bodies from the front, cropped at the chin with heads outside frame. Centre panel: the same five children from behind with heads attached. Right panel: a large dead-on face lineup from crown to collarbones for the same five children. They are ages four to nine, varied heights and builds, warm earth-tone skin range, dark curly or wavy hair, simple linen tunics in muted clay, cream, faded blue and olive, woven belts, dusty sandals, small bracelets, curious listening expressions. Keep the same five children, clothing colors and height order in all panels.",
+      "notes": "This is the required CHILDREN character sheet for Saba's courtyard group. Watch the count: exactly five recurring children, with the same height order and clothing colors across all panels."
     },
     {
       "name": "MIRI'S VILLAGE",
       "kind": "location",
       "model": "Higgsfield Soul Cinema",
       "platform_settings": "aspect 21:9, quality 2k",
-      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Empty of people, morning establishing plate of a small ancient village built from warm clay homes and rounded plaster walls. A dark foreground frame is made by the shadowed edge of a doorway, hanging reeds and a clay wall corner. The clear midground holds a lane with woven baskets, straw, low stone walls, water jars, a clay bread oven with warm embers, and a few goats nosing through straw. The misty distance shows layered rooftops, fig trees, pale hills and sun haze. Warm sunlight spills from upper left, soft long shadows, handcrafted clay, linen, wicker and baked earth textures, gentle rule-of-thirds composition.",
-      "notes": "Keep the plate people-free but alive with props, goats and morning work traces. Watch depth: dark foreground, readable midground, misty distance."
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Empty-of-people morning village establishing plate, composed with rule of thirds. Dark foreground frame made by a shaded clay doorway and hanging reed mat; clear midground of small ancient clay homes, woven baskets, straw piles, a clay oven with fresh flatbread on a paddle, water jars near thresholds; misty distance with sunlit rooftops, low hills and warm dust in the air. A few goats nose through straw as environmental life. Warm sunlight spills from frame right, long soft shadows, palette of sun-baked clay, honey straw and faded blue cloth accents.",
+      "notes": "Watch that it stays empty of people while retaining village life through props and goats. Toggle for wide establishing/environment plate; preserve depth: dark foreground, clear midground, misty distance."
     },
     {
       "name": "VILLAGE LANE",
       "kind": "location",
       "model": "Higgsfield Soul Cinema",
       "platform_settings": "aspect 21:9, quality 2k",
-      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Empty of people, a narrow ancient village lane for Miri and Nim’s walk. A dark foreground frame comes from two close clay walls and a strip of hanging woven shade. The clear midground shows a dusty path, a low wall where a child might sit, scattered straw, a small broken wooden toy cart near the wall, water jars, reed bundles and soft footprints in the dust. The misty distance bends gently between sunlit clay homes toward pale hills and fig leaves. Late morning warm light from frame left, soft shadows, rounded handcrafted forms, textured plaster, wicker, wood and dust, gentle rule-of-thirds composition.",
-      "notes": "Make the lane simple enough for blocking: low wall, toy cart, bend in road. Keep it empty of people for clean video references."
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Empty-of-people village lane plate, composed with rule of thirds. Dark foreground frame from a shaded low wall and overhanging woven awning; clear midground shows the dusty lane where Miri and Nim travel, a low stone wall, water jars, bundles of reeds, footprints, scattered straw, and a small broken toy cart resting beside the wall with one wooden wheel off. Misty distance narrows between clay homes toward a bright sunlit turn. Late morning warmth, soft bounced light, tactile clay walls, rounded stones and handwoven textures.",
+      "notes": "Watch that Tav is absent from the plate; the broken cart marks his spot. Keep the lane readable for left-to-right travel and shot-reverse continuity."
     },
     {
-      "name": "SABA'S COURTYARD",
+      "name": "SABA's COURTYARD",
       "kind": "location",
       "model": "Higgsfield Soul Cinema",
       "platform_settings": "aspect 21:9, quality 2k",
-      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Empty of people, late morning courtyard plate for Saba Elior’s storytelling place. A dark foreground frame is created by the shadowed arch of a clay doorway, hanging leaves and a rough wooden post. The clear midground contains a generous fig tree casting dappled shade, a low woven stool, a flat stone work spot for repairing sandals, a small basket of thread and leather scraps, clay floor tiles and sun-warmed walls. The misty distance opens through a low gate to pale village rooftops and soft hills. Gentle golden light filters through fig leaves, rounded clay architecture, real thickness in fabric and leather, rule-of-thirds composition.",
-      "notes": "Keep the courtyard empty of people but staged for Saba and children. Watch for a strong fig tree silhouette and clear seating area."
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Empty-of-people late-morning courtyard plate, composed with rule of thirds. Dark foreground frame from fig leaves and a shaded archway; clear midground under the fig tree with a low woven mat, small stool for Saba, sandal-repair tools, thread, awl, leather scraps and folded linen waiting nearby; misty distance through the courtyard opening to sunlit clay rooftops and pale hills. Dappled fig-tree light, warm ochre walls, cool leaf shadows, hand-laid stone floor, gentle dust motes in the air.",
+      "notes": "Watch that the courtyard has no people; add Saba and children only from character assets later. Keep the fig tree as the main overhead landmark."
     },
     {
       "name": "HONEY-DATE CAKES",
       "kind": "prop",
-      "model": "Nano Banana Pro (NBP)",
-      "platform_settings": "aspect 1:1, resolution 4k",
-      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Stylized 3D prop asset on a flat light-grey surface: three small honey-date cakes resting inside an open simple cloth bundle. The cakes are round, slightly uneven handmade discs, golden brown with glossy honey glaze, tiny date pieces, sesame-like specks, and soft crumb edges. The cloth is off-white woven linen with hand-stitched edges, folded into a nest around the cakes so it can also close into a bundle. Soft directional studio light, gentle shadows, handcrafted food texture, appetizing but simple village baking.",
-      "notes": "Watch the count: exactly three cakes. Keep the cloth unbranded and reusable as both open bundle and wrapped bundle."
+      "model": "Nano Banana Pro",
+      "platform_settings": "aspect 1:1, resolution 2k",
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Isolated prop asset, gentle rule-of-thirds composition on a flat light-grey surface. Three small honey-date cakes, round and handmade, glossy amber honey glaze, visible date pieces, slightly uneven edges, tiny sesame seeds, warm golden-brown crumb. They sit close together like treasure, with soft sticky highlights and a few crumbs. The scale should feel child-hand sized and tempting, simple village homemade food.",
+      "notes": "Watch the count: exactly three cakes. Keep them plain and handmade; this asset must stay readable when tucked in the cloth bundle."
+    },
+    {
+      "name": "CLOTH BUNDLE",
+      "kind": "prop",
+      "model": "Nano Banana Pro",
+      "platform_settings": "aspect 1:1, resolution 2k",
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Isolated prop asset, gentle rule-of-thirds composition on a flat light-grey surface. A small cream linen cloth bundle sized for a child to clutch, corners folded inward and tied with a simple knot, faint honey stains, soft wrinkles, handwoven fiber texture, slightly rounded shape hinting at three small cakes inside. One corner is loosened just enough to show a warm golden glint of cake without fully opening it.",
+      "notes": "Watch that the bundle feels small and soft, not a hard box. Keep the visible cake hint subtle so it can be reused closed or peeked open."
     },
     {
       "name": "LINEN BASKET",
       "kind": "prop",
-      "model": "Nano Banana Pro (NBP)",
-      "platform_settings": "aspect 1:1, resolution 4k",
-      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Stylized 3D prop asset on a flat light-grey surface: a small handwoven reed basket filled with neatly folded linen for Saba Elior. The basket is oval, warm straw-colored wicker, sturdy curved handle, slightly uneven handmade weave, soft worn rim. Inside are folded cream and pale beige linens with visible weave, soft thickness, hand-mended edges and a few subtle stitch lines. The basket should feel light enough for Miri to carry but full enough to hide the cloth bundle of cakes beneath or beside the linens. Soft studio light, clean silhouette, gentle contact shadow.",
-      "notes": "Keep it child-carryable and readable from distance. Make the handle strong and the folded linens thick enough for stylized animation."
+      "model": "Nano Banana Pro",
+      "platform_settings": "aspect 1:1, resolution 2k",
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Isolated prop asset, gentle rule-of-thirds composition on a flat light-grey surface. A handwoven reed basket with two low handles, filled with neatly folded cream linen and a few mended sleeves on top. The basket is light enough for a child to carry, oval and shallow, with uneven handmade reeds, soft fabric thickness, visible stitch repairs, warm straw color and gentle cloth shadows.",
+      "notes": "Watch that the basket is child-carryable and the folded linen is clear. Keep it unbranded and period-simple."
     },
     {
       "name": "BROKEN TOY CART",
       "kind": "prop",
-      "model": "Nano Banana Pro (NBP)",
-      "platform_settings": "aspect 1:1, resolution 4k",
-      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Stylized 3D prop asset on a flat light-grey surface: Tav’s small broken wooden toy cart. The cart is handmade from simple warm wood, child-sized, boxy and charmingly uneven, with two tiny axles and one wooden wheel popped off and lying beside it. The attached wheels are slightly wobbly, the loose wheel has a small peg hole, and the cart body has dust, scratches and a bit of frayed twine for pulling. Rounded safe edges, tactile carved wood grain, soft studio light and a clear readable silhouette.",
-      "notes": "The broken state must be obvious: one wheel off, cart still charming. Keep scale small enough for a six-year-old child."
+      "model": "Nano Banana Pro",
+      "platform_settings": "aspect 1:1, resolution 2k",
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Isolated prop asset, gentle rule-of-thirds composition on a flat light-grey surface. A small handmade wooden toy cart, child-sized, simple plank bed, two little axles, one wooden wheel attached and one wheel popped off beside it. Rounded worn edges, dusty clay on the underside, string pull-handle, tiny carved marks from play, warm olive-wood and tan dust tones.",
+      "notes": "Watch the story detail: one wheel is off, not shattered. Keep it charming and repairable so Tav's disappointment reads gentle."
     },
     {
-      "name": "SABA'S SANDAL",
+      "name": "PATCHED SANDAL",
       "kind": "prop",
-      "model": "Nano Banana Pro (NBP)",
-      "platform_settings": "aspect 1:1, resolution 4k",
-      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Stylized 3D prop asset on a flat light-grey surface: an old leather village sandal being repaired, with a small awl, thread, leather patch and simple needle beside it. The sandal is worn brown leather, softened edges, visible foot-shaped wear, one strap partly detached with a neat repair hole pattern. The patch is slightly darker leather, the thread is natural linen fiber, and the tools are humble handmade objects that fit Saba’s repair kit. Soft directional studio light, gentle shadows, rich leather grain and handcrafted detail.",
-      "notes": "Use this for Saba’s courtyard action. Keep the repair objects simple and non-modern: leather, thread, awl, needle."
+      "model": "Nano Banana Pro",
+      "platform_settings": "aspect 1:1, resolution 2k",
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Isolated prop asset, gentle rule-of-thirds composition on a flat light-grey surface. An old leather village sandal being repaired, with worn sole, simple straps, a loose seam, visible stitching thread, small bone or wooden awl, and a little scrap of matching leather beside it. The leather is warm brown, softened with age, mended many times but cared for.",
+      "notes": "Use this for Saba's hand business while storytelling. Watch that it reads as a sandal repair prop, not modern footwear."
+    },
+    {
+      "name": "MIRI DELIVERY STATE",
+      "kind": "state",
+      "model": "Higgsfield Soul 2.0",
+      "platform_settings": "aspect 16:9, quality 2k, use Soul ID MIRI",
+      "prompt": "Warm, stylized 3D storybook animation (feature-film CG), soft global illumination, gentle natural light, rich hand-crafted textures, HD, rich details, heartfelt tone with light comedy. Three-panel state sheet on a flat light-grey studio background, even soft light. Same Miri identity and wardrobe as the MIRI asset: ochre linen tunic, dusty blue sash, sandals, cloth ribbon, woven wrist cord. Left panel: full body front view cropped at the chin, Miri carrying the linen basket with both hands, the small cloth bundle tucked safely inside the folded linen. Centre panel: full body back view with head attached, basket visible at her side. Right panel: one large dead-on face from crown to collarbones, Miri's expression conflicted and protective, lips pressed slightly, eyes thoughtful. Keep basket, bundle, wardrobe and posture consistent across panels.",
+      "notes": "This is the carrying state for the errand. Watch that the cakes are hidden inside the cloth bundle and the basket does not replace Miri's base silhouette."
     }
   ]
 }

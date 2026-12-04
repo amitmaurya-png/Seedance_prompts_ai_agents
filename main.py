@@ -59,8 +59,8 @@ def main() -> None:
     )
     print(f"prompt.json:        {PROMPT_JSON}")
     if reviews := result.get("reviews"):
-        passed = sum(1 for r in reviews.values() if r["verdict"] == "pass")
-        print(f"prompt reviews:     {PROMPT_REVIEWS_JSON} ({passed}/{len(reviews)} pass)")
+        passed = sum(1 for r in reviews.values() if r["verdict"] == "PASS")
+        print(f"prompt reviews:     {PROMPT_REVIEWS_JSON} ({passed}/{len(reviews)} PASS)")
     print(f"curl commands:      {CURL_JSON} ({ready}/{len(commands)} ready to send)")
 
     if result["warnings"]:

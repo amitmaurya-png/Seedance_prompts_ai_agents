@@ -1,16 +1,21 @@
 """Node 8 (LLM, skills: prompt-reviewer, enhancer-prompt): final prompts
 -> data/prompt_reviews.json.
 
-A read-only review of every clip's final prompt: the enhanced prompt saved in
-data/enhanced_prompts.json, or the director prompt when the enhancer kept it.
-The reviewer scores each prompt from 1 to 10 and lists its issues, each with
-the words it is about and a concrete fix. Prompts are never changed.
+A read-only audit of every clip's final prompt (the enhanced prompt, or the
+director prompt when the enhancer kept it), following the prompt-reviewer
+skill: 14-section structure, hallucinations (CRITICAL) and missed details
+(MAJOR). Each review is the skill's Verifier Output Contract: a PASS / FAIL
+verdict, hallucination_detected, the issues with their evidence and fix
+directives, and the 10-item checklist. Prompts are never changed.
 
-- One call reviews up to REVIEWER_CLIPS_PER_CALL clips of the same scene.
-- A clip passes with a score of REVIEW_PASS_SCORE or more and no major issue;
-  every other clip is listed in the warnings at the end of the run.
-- The code checks (verbatim dialogue, the clip's own @Image tags) are run again
-  and saved with each review, so the file shows both.
+- One call reviews up to REVIEWER_CLIPS_PER_CALL clips of the same scene; the
+  calls run at the same time (MAX_PARALLEL_CALLS).
+- The skill's Strictness rule is enforced in code: a clip is PASS only when the
+  reviewer says PASS, finds no hallucination and no CRITICAL or MAJOR issue,
+  and the code checks (verbatim dialogue, the clip's own @Image tags) pass.
+  Every other clip is listed in the warnings at the end of the run.
+- Where the project's rules differ from the skills (no OUTPUT SETTINGS block, no
+  music), the project wins; see REVIEWER_PROJECT_RULES in agent/prompts.py.
 - Results are saved to data/prompt_reviews.json after every call. A later run
   reuses a saved review when the prompt and the reviewer's instructions are
   unchanged.
@@ -27,15 +32,23 @@ from agent.helpers.clips import scene_batches
 from agent.helpers.parallel import run_parallel
 from agent.helpers.prompt_repair import prompt_problems
 from agent.llm import OpenAILLM
-from agent.prompts import reviewer_request
+from agent.prompts import (
+    REVIEW_CATEGORIES,
+    REVIEW_CHECKLIST,
+    REVIEW_SEVERITIES,
+    reviewer_request,
+)
 from agent.retry import Reply, ask_until_valid
 from agent.state import Clip, Node, PipelineState, StateUpdate
 
 log = logging.getLogger("agent")
 
-Review = dict[str, Any]  # {"score", "verdict", "strengths", "issues", "summary", "checks"}
+# {"verdict", "hallucination_detected", "missing_details_count", "summary", "issues",
+#  "checklist_scores", "checks", ...}
+Review = dict[str, Any]
 
-SEVERITIES = ("major", "minor")
+VERDICTS = ("PASS", "FAIL")
+NOT_REVIEWED = "NOT REVIEWED"
 
 
 def make_review_prompts(llm: OpenAILLM) -> Node:
@@ -54,8 +67,12 @@ def make_review_prompts(llm: OpenAILLM) -> Node:
         todo: list[Clip] = []
         for clip in clips:
             entry = progress.saved(clip["id"])
-            # A clip the reviewer left unscored is asked for again.
-            if entry and entry.get("input") == input_keys[clip["id"]] and entry.get("score"):
+            # A clip the reviewer gave no usable review is asked for again.
+            if (
+                entry
+                and entry.get("input") == input_keys[clip["id"]]
+                and entry.get("verdict") in VERDICTS
+            ):
                 progress.keep(clip["id"], entry)
                 reviews[clip["id"]] = entry
             else:
@@ -107,7 +124,7 @@ def make_review_prompts(llm: OpenAILLM) -> Node:
 
 
 def _review_problems(reply: Reply, clip_ids: list[str]) -> list[str]:
-    """What is missing or malformed in the reviewer's reply."""
+    """What is missing or malformed in the reviewer's reply (the skill's output contract)."""
     reviews = reply.get("reviews")
     if not isinstance(reviews, dict):
         return ['the reply has no "reviews" object']
@@ -118,9 +135,12 @@ def _review_problems(reply: Reply, clip_ids: list[str]) -> list[str]:
         if not isinstance(review, dict):
             problems.append(f"{clip_id}: no review was returned")
             continue
-        score = review.get("score")
-        if not isinstance(score, int) or isinstance(score, bool) or not 1 <= score <= 10:
-            problems.append(f"{clip_id}: score must be a whole number from 1 to 10")
+        if review.get("verdict") not in VERDICTS:
+            problems.append(f'{clip_id}: "verdict" must be "PASS" or "FAIL"')
+        if not isinstance(review.get("hallucination_detected"), bool):
+            problems.append(f'{clip_id}: "hallucination_detected" must be true or false')
+        if not isinstance(review.get("checklist_scores"), dict):
+            problems.append(f'{clip_id}: "checklist_scores" must be an object')
         issues = review.get("issues")
         if not isinstance(issues, list):
             problems.append(f'{clip_id}: "issues" must be a list')
@@ -128,41 +148,60 @@ def _review_problems(reply: Reply, clip_ids: list[str]) -> list[str]:
         for number, issue in enumerate(issues, start=1):
             if not isinstance(issue, dict):
                 problems.append(f"{clip_id}: issue {number} is not an object")
-            elif issue.get("severity") not in SEVERITIES:
-                problems.append(f'{clip_id}: issue {number} severity must be "major" or "minor"')
-            elif not str(issue.get("problem", "")).strip():
-                problems.append(f"{clip_id}: issue {number} has no problem text")
+            elif issue.get("severity") not in REVIEW_SEVERITIES:
+                allowed = ", ".join(REVIEW_SEVERITIES)
+                problems.append(f"{clip_id}: issue {number} severity must be one of {allowed}")
+            elif issue.get("category") not in REVIEW_CATEGORIES:
+                allowed = ", ".join(REVIEW_CATEGORIES)
+                problems.append(f"{clip_id}: issue {number} category must be one of {allowed}")
+            elif not str(issue.get("fix_directive", "")).strip():
+                problems.append(f"{clip_id}: issue {number} has no fix_directive")
     return problems
 
 
 def _review_entry(returned: Any, clip: Clip) -> Review:
-    """The saved review of one clip: the reviewer's verdict plus the code checks."""
+    """The saved review of one clip: the reviewer's contract plus the code checks."""
     review = returned if isinstance(returned, dict) else {}
-    score = review.get("score")
-    score = score if isinstance(score, int) and not isinstance(score, bool) else None
     issues = [
         issue
         for issue in review.get("issues") or []
-        if isinstance(issue, dict) and issue.get("severity") in SEVERITIES
+        if isinstance(issue, dict) and issue.get("severity") in REVIEW_SEVERITIES
     ]
+    hallucination = review.get("hallucination_detected")
+    hallucination = hallucination if isinstance(hallucination, bool) else None
+    scores = review.get("checklist_scores")
+    checklist = (
+        {name: scores.get(name) for name in REVIEW_CHECKLIST if isinstance(scores.get(name), bool)}
+        if isinstance(scores, dict)
+        else {}
+    )
+    missing = review.get("missing_details_count")
     checks = prompt_problems(clip["prompt"], clip)
-    return {
+    entry: Review = {
         "scene": clip["scene"],
-        "score": score,
-        "verdict": _verdict(score, issues, checks),
+        "verdict": _verdict(review.get("verdict"), hallucination, issues, checks),
+        "hallucination_detected": hallucination,
+        "missing_details_count": missing if isinstance(missing, int) else None,
         "summary": str(review.get("summary", "")).strip(),
-        "strengths": [str(s) for s in review.get("strengths") or []],
         "issues": issues,
+        "checklist_scores": checklist,
         "checks": checks,
     }
+    if review.get("verdict") in VERDICTS and review["verdict"] != entry["verdict"]:
+        entry["reviewer_verdict"] = review["verdict"]  # overruled by the Strictness rule
+    return entry
 
 
-def _verdict(score: int | None, issues: list[dict[str, Any]], checks: list[str]) -> str:
-    """ "pass" with a good score, no major issue and clean code checks; else "revise"."""
-    if score is None:
-        return "not reviewed"
-    major = any(issue["severity"] == "major" for issue in issues)
-    return "pass" if score >= config.REVIEW_PASS_SCORE and not major and not checks else "revise"
+def _verdict(
+    said: Any, hallucination: bool | None, issues: list[dict[str, Any]], checks: list[str]
+) -> str:
+    """The skill's Strictness rule: PASS only with no hallucination, no CRITICAL or
+    MAJOR issue and clean code checks; FAIL otherwise."""
+    if said not in VERDICTS or hallucination is None:
+        return NOT_REVIEWED
+    serious = any(issue["severity"] in ("CRITICAL", "MAJOR") for issue in issues)
+    passed = said == "PASS" and not hallucination and not serious and not checks
+    return "PASS" if passed else "FAIL"
 
 
 def _input_key(clip: Clip, instructions: str) -> str:
@@ -173,7 +212,6 @@ def _input_key(clip: Clip, instructions: str) -> str:
             "references": clip["references"],
             "shot_details": clip["shot_details"],
             "style": config.STYLE_LINE,
-            "pass_score": config.REVIEW_PASS_SCORE,
             "instructions": instructions,
         }
     )
@@ -185,26 +223,34 @@ def _input_key(clip: Clip, instructions: str) -> str:
 def _warnings(reviews: dict[str, Review]) -> list[str]:
     warnings = []
     for clip_id, review in reviews.items():
-        if review["verdict"] == "pass":
+        if review["verdict"] == "PASS":
             continue
-        major = sum(1 for issue in review["issues"] if issue["severity"] == "major")
-        score = f"{review['score']}/10" if review["score"] is not None else "no score"
+        counts = [
+            f"{n} {severity.lower()}"
+            for severity in REVIEW_SEVERITIES
+            if (n := sum(1 for issue in review["issues"] if issue["severity"] == severity))
+        ]
+        details = ", ".join(
+            counts
+            + (["hallucination"] if review["hallucination_detected"] else [])
+            + ([f"{len(review['checks'])} failed check(s)"] if review["checks"] else [])
+        )
         warnings.append(
-            f"review {clip_id}: {review['verdict']} ({score}, {major} major issue(s), "
-            f"{len(review['checks'])} failed check(s)) - see {config.PROMPT_REVIEWS_JSON.name}"
+            f"review {clip_id}: {review['verdict']} ({details or 'no usable review'})"
+            f" - see {config.PROMPT_REVIEWS_JSON.name}"
         )
     return warnings
 
 
 def _log_summary(reviews: dict[str, Review]) -> None:
-    scores = [r["score"] for r in reviews.values() if r["score"] is not None]
-    passed = sum(1 for r in reviews.values() if r["verdict"] == "pass")
-    average = f", average score {sum(scores) / len(scores):.1f}/10" if scores else ""
+    verdicts = [r["verdict"] for r in reviews.values()]
+    hallucinations = sum(1 for r in reviews.values() if r["hallucination_detected"])
     log.info(
-        "Reviewed %d prompt(s): %d pass, %d to revise%s -> %s",
+        "Reviewed %d prompt(s): %d PASS, %d FAIL, %d with hallucinations%s -> %s",
         len(reviews),
-        passed,
-        len(reviews) - passed,
-        average,
+        verdicts.count("PASS"),
+        verdicts.count("FAIL"),
+        hallucinations,
+        f", {verdicts.count(NOT_REVIEWED)} not reviewed" if NOT_REVIEWED in verdicts else "",
         config.PROMPT_REVIEWS_JSON,
     )

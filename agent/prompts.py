@@ -310,62 +310,74 @@ Spoken lines, in order:
 # --- review_prompts ----------------------------------------------------------
 
 REVIEWER_SYSTEM = (
-    "You are the prompt reviewer for a stylised 3D animated film made with Seedance "
-    "2.0. You receive finished, enhanced clip prompts and judge each one as a strict "
-    "but fair supervising director would before money is spent on generation, following "
-    "the prompt-reviewer skill: is it faithful to the script, internally consistent, "
-    "specific enough to be repeatable, and realistic for Seedance to render in the "
-    "time given? The enhancer-prompt skill is the standard the prompts were written "
-    "to. You never rewrite a prompt; you point at problems and say how to fix them. " + UNATTENDED
+    "You are the Verifier Agent for a stylised 3D animated film made with Seedance 2.0. "
+    "Following the prompt-reviewer skill, you audit finished clip prompts before they "
+    "are sent for generation: structural completeness, hallucinations and missed "
+    "details. The enhancer-prompt skill is the Reference SKILLS.md the prompts were "
+    "written to. You never rewrite a prompt or its story; you report each problem with "
+    "the exact evidence and a minimal fix directive. " + UNATTENDED
 )
 
-# What the reviewer checks, in the order its issues name them.
-REVIEW_CRITERIA = (
-    "story: no characters, actions, props or lines beyond the listed shots and dialogue",
-    "dialogue: every listed line word for word, in order, by its speaker; no other speech",
-    "timing: shots in order with the listed seconds; the action fits the time it is given",
-    "continuity: the clip's own @Image tags only, characters matching their references, "
-    "screen directions and positions that stay consistent",
-    "specificity: measurable values (FOV, camera speed, timestamps, positions, lighting) "
-    "instead of vague wording",
-    "consistency: no block contradicts another (lighting, sun side, directions, prop states)",
-    "feasibility: one camera move per shot, no crowded choreography, nothing Seedance "
-    "renders badly (text, logos, duplicate characters, sudden morphs)",
-    "project rules: the STYLE line, no OUTPUT SETTINGS block, AUDIO with voices and "
-    "no music, ending with POSITIVE LOCKS and NEGATIVE / AVOID",
+# Where this project's rules differ from the prompt-reviewer and enhancer-prompt
+# skills, the project wins; otherwise every prompt would fail for following them.
+REVIEWER_PROJECT_RULES = (
+    "There is no OUTPUT SETTINGS block, on purpose: duration, ratio and resolution are "
+    "set by the API. Never flag it as missing; check the runtime against FORMAT MODE and "
+    "the clip's duration instead.",
+    'include_score_cues is always false: AUDIO must have exactly one "no background '
+    'music" line and no music, score cues or musical stings.',
+    "STYLE begins with the locked STYLE line below, word for word; the skill's tactile "
+    "material list may follow it.",
+    "Only the clip's own @Image tags are allowed, and the listed shots, seconds and "
+    "spoken lines are the Source Input: lines must appear word for word, in order, by "
+    "their speaker.",
+    "The template numbers in the skills (Kelvin, haze %, km/h, FOV, heights) are "
+    "examples. Flag a value only when it is missing, contradicts another block, or is a "
+    "leftover template bracket - not because it differs from the example.",
+)
+
+REVIEW_CATEGORIES = ("HALLUCINATION", "MISSING_DETAIL", "FORMAT_VIOLATION", "CONTINUITY_CONFLICT")
+REVIEW_SEVERITIES = ("CRITICAL", "MAJOR", "MINOR")
+REVIEW_CHECKLIST = (
+    "structure_14_sections",
+    "zero_offscreen_leaks",
+    "prop_state_and_count_exact",
+    "runtime_and_timestamp_math",
+    "creative_angle_variety",
+    "no_still_frame_silent_beats",
+    "two_stage_tail_hold",
+    "peak_emotion_4_part",
+    "zone_scoped_lighting",
+    "audio_toggle_and_lipsync",
 )
 
 
 def reviewer_request(clips: list[dict[str, Any]], style_line: str) -> str:
-    """One request to review several finished prompts of the same scene."""
-    sections = "\n\n".join(_prompt_section(clip, "Prompt to review") for clip in clips)
+    """One request to verify several finished prompts of the same scene."""
+    sections = "\n\n".join(_prompt_section(clip, "Generated prompt") for clip in clips)
     ids = ", ".join(clip["id"] for clip in clips)
-    criteria = "\n".join(f"- {c}" for c in REVIEW_CRITERIA)
-    return f"""Review the Seedance 2.0 prompt of each of these clips of one scene: {ids}.
+    rules = "\n".join(f"- {rule}" for rule in REVIEWER_PROJECT_RULES)
+    checklist = ", ".join(f'"{name}": true' for name in REVIEW_CHECKLIST)
+    return f"""Verify the Seedance 2.0 prompt of each of these clips of one scene: {ids}.
 
-Apply the prompt-reviewer skill. Judge each prompt on its own against these criteria:
-{criteria}
+Apply the prompt-reviewer skill to each prompt on its own: Audit Layer 1 (structure), Audit Layer 2 (anti-hallucination, CRITICAL) and Audit Layer 3 (missed details, MAJOR), against the enhancer-prompt skill as the Reference SKILLS.md. For each clip, its reference images, shots, seconds and spoken lines below are the Source Input.
+
+Project rules, which take priority over both skills:
+{rules}
 
 The locked STYLE line is: {style_line}
 
-For each clip give:
-- "score": a whole number from 1 to 10 (10 = ready to generate as is, 7 = good with small fixes, 4 = needs real work, 1 = unusable).
-- "strengths": up to 3 short points the prompt gets right.
-- "issues": every problem worth fixing, most serious first. Each issue has
-  "severity": "major" (would visibly break the clip, the story or continuity) or "minor" (polish),
-  "criterion": the criterion's first word (story, dialogue, timing, continuity, specificity, consistency, feasibility, project rules),
-  "quote": the exact words in the prompt it is about ("" if it is about something missing),
-  "problem": what is wrong, in one sentence,
-  "fix": the concrete change to make, in one sentence.
-  An empty list is fine for a prompt with nothing worth fixing; don't invent issues.
-- "summary": one sentence on the prompt overall.
+For each clip, return the skill's Mandatory Verifier Output Contract:
+- "clip_id", "verdict" ("PASS" or "FAIL", by the skill's Strictness rule), "hallucination_detected" (true/false), "missing_details_count" (a whole number), "summary" (1-2 sentences);
+- "issues": every problem, most serious first, each with "id" (ERR-01, ERR-02, ...), "category" ({" | ".join(REVIEW_CATEGORIES)}), "severity" ({" | ".join(REVIEW_SEVERITIES)}), "skill_ref", "section", "evidence" (exact words or timestamp from the prompt), "reason" and "fix_directive". An empty list is fine; don't invent issues.
+- "checklist_scores": true or false for each of: {", ".join(REVIEW_CHECKLIST)}.
 
 The clips:
 
 {sections}
 
-Reply with JSON, one review per clip id:
-{{"reviews": {{"{clips[0]["id"]}": {{"score": 8, "strengths": ["..."], "issues": [{{"severity": "minor", "criterion": "specificity", "quote": "...", "problem": "...", "fix": "..."}}], "summary": "..."}}}}}}"""
+Reply with JSON, one contract per clip id:
+{{"reviews": {{"{clips[0]["id"]}": {{"clip_id": "{clips[0]["id"]}", "verdict": "FAIL", "hallucination_detected": false, "missing_details_count": 1, "summary": "...", "issues": [{{"id": "ERR-01", "category": "MISSING_DETAIL", "severity": "MAJOR", "skill_ref": "Skill 06", "section": "SHOTS", "evidence": "...", "reason": "...", "fix_directive": "..."}}], "checklist_scores": {{{checklist}}}}}}}}}"""
 
 
 def prompts_fix_request(problems: dict[str, list[str]]) -> str:

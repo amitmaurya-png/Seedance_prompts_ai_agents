@@ -67,14 +67,12 @@ ENHANCE_PROMPTS = True
 # enhance_prompts rewrites this many clips per LLM call. Lower than the director's
 # because the reply carries the full rewritten prompts (~1,000 words each).
 ENHANCER_CLIPS_PER_CALL = 4
-# Run the review_prompts node: scores every final prompt and lists its issues,
-# without changing it. False skips it (no extra LLM calls).
+# Run the review_prompts node: audits every final prompt (PASS / FAIL, hallucinations,
+# missed details) without changing it. False skips it (no extra LLM calls).
 REVIEW_PROMPTS = True
-# review_prompts reviews this many clips per LLM call. The reply is short (scores and
+# review_prompts reviews this many clips per LLM call. The reply is short (verdicts and
 # issues), but every prompt is sent in full, so keep it modest.
 REVIEWER_CLIPS_PER_CALL = 4
-# A prompt passes the review with this score (out of 10) or higher and no major issue.
-REVIEW_PASS_SCORE = 7
 
 # --- Project rules -----------------------------------------------------------
 

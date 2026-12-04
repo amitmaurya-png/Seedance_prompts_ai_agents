@@ -3,392 +3,470 @@
   "clips": {
     "clip-01": {
       "scene": "EXT. MIRI’S VILLAGE — MORNING",
-      "score": 9,
-      "verdict": "pass",
-      "summary": "A strong, generation-ready village establishing clip with only a small crowd-complexity risk in the last shot.",
-      "strengths": [
-        "Shot order and 12.0s timing match the listed four observational shots.",
-        "No dialogue is added, and AUDIO clearly locks the clip as speechless with no background music.",
-        "Screen direction, sun direction, references, and final living hold are consistent across blocks."
-      ],
-      "issues": [
-        {
-          "severity": "minor",
-          "criterion": "feasibility",
-          "quote": "Children (@Image 1) dart from screen-left to screen-right between adults carrying water jars and reed bundles.",
-          "problem": "The final 3-second shot asks Seedance to coordinate several children plus adults carrying props in the same crossing space, which may create crowded collision or unstable background motion.",
-          "fix": "Keep the children as the only foreground crossing action and change the adults with water jars and reed bundles to slow, distant background silhouettes that do not intersect the children's path."
-        }
-      ],
-      "checks": [],
-      "input": "be4a3c9508b2edd7"
-    },
-    "clip-02": {
-      "scene": "EXT. MIRI’S VILLAGE — MORNING",
-      "score": 4,
+      "score": 7,
       "verdict": "revise",
-      "summary": "The chase setup and continuity locks are clear, but the dialogue timing and final moving hold must be revised before generation.",
+      "summary": "The prompt is mostly generation-ready and visually specific, but it should remove or demote unlisted adults and extra props to keep the clip faithful to the simple observational shot list.",
       "strengths": [
-        "The prompt uses only the listed references and clearly locks Miri, Nim, the bundle, and the village continuity frame.",
-        "The left-to-right chase geography is consistent across SCENE CONTEXT, LOCATION MAP, SHOTS, CAMERA, and LIGHTING.",
-        "The bundle remains closed and hidden throughout, matching the story beat."
+        "Clear 12.0-second four-shot structure with exact cuts and no dialogue.",
+        "Strong measurable camera, FOV, lighting, dust, and contact-shadow details.",
+        "Good living-frame instructions for silent observational action."
       ],
       "issues": [
-        {
-          "severity": "major",
-          "criterion": "timing",
-          "quote": "8.65s — NIM (mock-formal, ceremonially serious): \"Is it bread pretending not to be bread?\"",
-          "problem": "Nim's final 8-word line has only about 0.35 seconds before the 9.0s tail hold begins, so it cannot be spoken intelligibly or lip-synced.",
-          "fix": "Retimestamp the Shot 4 dialogue so the final Nim line has at least 2.8 seconds, or request a longer Shot 4 because the five listed lines cannot fit naturally between 7.15s and 9.0s."
-        },
-        {
-          "severity": "major",
-          "criterion": "timing",
-          "quote": "7.15s — NIM",
-          "problem": "All five dialogue lines are packed into about 1.85 seconds, making the exchange too fast for readable performance, breath, and lip-sync.",
-          "fix": "Start the dialogue earlier in Shot 4 and space the lines at roughly 2–3 words per second with at least 0.2 seconds between replies, or extend/split the shot."
-        },
-        {
-          "severity": "major",
-          "criterion": "feasibility",
-          "quote": "Miri keeps moving but settles into the same guarded running rhythm",
-          "problem": "The final held second continues left-to-right running action instead of landing a clean stable end pose, which risks a bad continuity handoff to the next clip.",
-          "fix": "Have Miri and Nim complete the running beat by 9.0s, then use 9.0s to 10.0s only for breathing, ear/tail settle, dust settling, and tiny background motion with no travel."
-        },
-        {
-          "severity": "major",
-          "criterion": "specificity",
-          "quote": "If Miri and Nim are already visible in @Image 5, they hold those exact positions",
-          "problem": "The first-frame blocking is conditional, so Seedance is not given one definite starting composition for Miri and Nim.",
-          "fix": "Replace the conditional wording with one exact 0.0s placement for Miri and Nim relative to @Image 5, including frame position, distance apart, and direction of travel."
-        }
-      ],
-      "checks": [],
-      "input": "07304bf730765309"
-    },
-    "clip-03": {
-      "scene": "EXT. MIRI’S VILLAGE — MORNING",
-      "score": 5,
-      "verdict": "revise",
-      "summary": "The cake reveal and visual continuity are solid, but the final shot contains too much dialogue for the available time.",
-      "strengths": [
-        "The reveal of exactly three cakes is clear and consistently protected across prop, physics, locks, and negative prompts.",
-        "Screen geography around the low wall, Miri, Nim, and the opened bundle stays consistent.",
-        "No extra spoken lines are added, and the listed dialogue appears in the correct order by the correct speakers."
-      ],
-      "issues": [
-        {
-          "severity": "major",
-          "criterion": "timing",
-          "quote": "10.10s — NIM (solemn, ceremonial): \"A perfect arrangement. Let no one disturb it.\"",
-          "problem": "Nim's final line has only about 0.9 seconds before the 11.0s tail hold, which is far too short for the 7-word ceremonial delivery.",
-          "fix": "Give this line at least 2.5 seconds by starting the dialogue sequence earlier, reducing the tail hold, or requesting a longer final shot."
-        },
-        {
-          "severity": "major",
-          "criterion": "timing",
-          "quote": "7.15s — NIM",
-          "problem": "Seven dialogue lines are squeezed into less than 4 seconds, leaving no readable reaction time between Miri and Nim's questions and answers.",
-          "fix": "Retimestamp the whole Shot 3 exchange so each short answer gets a clear beat and the longer Nim lines get 2–3 words per second, or split/extend the dialogue shot."
-        }
-      ],
-      "checks": [],
-      "input": "a33dd5dbb80872c4"
-    },
-    "clip-04": {
-      "scene": "EXT. MIRI’S VILLAGE — MORNING",
-      "score": 4,
-      "verdict": "revise",
-      "summary": "The visual setup is coherent, but the long dialogue cannot fit the shot timings and the basket handling conflicts with the errand line.",
-      "strengths": [
-        "The prompt cleanly preserves the low-wall, doorway, Miri, Nim, Ima, and basket geography from the continuity frame.",
-        "The STYLE line, no-music rule, voice attribution, and ending lock blocks satisfy the project rules.",
-        "Lighting continuity and the doorway threshold treatment are specific and internally consistent."
-      ],
-      "issues": [
-        {
-          "severity": "major",
-          "criterion": "timing",
-          "quote": "9.15s — IMA (plain, quiet, affectionate firmness): \"Again. And if you pass Tav on the way, give him one of the honey cakes.\"",
-          "problem": "Ima's final 16-word instruction has only about 1.85 seconds before the 11.0s tail hold, making the line impossible to deliver naturally or lip-sync.",
-          "fix": "Request a longer Shot 3 of at least 5.5 seconds, or remove the 1-second tail hold and still give the line nearly the full 3.0 seconds as a minimum compromise."
-        },
-        {
-          "severity": "major",
-          "criterion": "timing",
-          "quote": "4.25s — IMA (calm, practical, gently firm): \"Miri, take these to Saba Elior, please. His old sleeves are more patch than sleeve.\"",
-          "problem": "Ima's first long line is timed at about 3.4 seconds before Miri's reply, which is too tight for a calm, practical delivery of the full sentence.",
-          "fix": "Move Miri's \"Again?\" later and give Ima's line at least 5 seconds, or request a longer Shot 2 to preserve the listed wording."
-        },
         {
           "severity": "major",
           "criterion": "story",
-          "quote": "folded linen prop, held by Ima throughout this clip",
-          "problem": "The dialogue says Miri should take “these” to Saba Elior, but the prompt locks the linen basket in Ima's hands throughout, so the errand object is never visually offered or transferred.",
-          "fix": "Change the basket action so Ima presents or offers the linen basket toward Miri during Shot 2, and remove wording that forbids the basket from leaving Ima's hands if the handoff is meant to happen in this clip."
+          "quote": "adults carrying water jars and reed bundles",
+          "problem": "The shot list only calls for children crossing the lane, so adding adults with water jars and reed bundles introduces extra characters and props that may pull focus.",
+          "fix": "Remove the adults, water jars, and reed bundles from Shot 4, or keep them as indistinct background silhouettes only if they are visible in @Image 2 and not foreground action."
+        },
+        {
+          "severity": "minor",
+          "criterion": "story",
+          "quote": "Frame-right: clay homes, small doorways, adults passing only as secondary village activity.",
+          "problem": "Background adults are not listed in the clip shots and could generate unintended extra visible characters.",
+          "fix": "Replace this with non-character background life such as drifting smoke, dust, goats, baskets, and distant doorway motion."
         },
         {
           "severity": "minor",
           "criterion": "specificity",
-          "quote": "starting on Miri then panning to the doorway",
-          "problem": "Shot 1 does not state where the pan ends or how Ima is framed when she appears, leaving the entrance composition somewhat variable.",
-          "fix": "Add the end framing for Shot 1, such as Ima landing screen-right midground with basket centered at chest height while Miri remains screen-left beside the wall."
+          "quote": "Baskets and straw occupy the foreground in Shot B; goats stay midground behind them.",
+          "problem": "The prompt uses Shot B/C/D labels while the SHOTS section uses Shot 1/2/3/4, which can reduce repeatability.",
+          "fix": "Change Shot B, Shot C, and Shot D references to Shot 2, Shot 3, and Shot 4."
         }
       ],
       "checks": [],
-      "input": "f8fb7c09a0ed6235"
+      "input": "890e5b68efb226fa"
     },
-    "clip-05": {
+    "clip-02": {
       "scene": "EXT. MIRI’S VILLAGE — MORNING",
-      "score": 5,
+      "score": 6,
       "verdict": "revise",
-      "summary": "The prompt is visually and spatially strong, but Shot 3's dialogue timing is not renderable as written.",
+      "summary": "The clip has strong chase continuity and dialogue coverage, but the final dialogue timing and conditional first-frame blocking need correction before rendering.",
       "strengths": [
-        "Shot order, reference tags, screen geography and prop states are clearly locked across the three shots.",
-        "The first-frame continuity reference @Image 6 is explicitly matched, with no delayed entrances.",
-        "Lighting, color, audio voice locks and no-music rule are handled cleanly."
+        "All required dialogue lines are present, in order, by the correct speakers.",
+        "Good screen-direction lock for Miri and Nim moving left-to-right.",
+        "Strong prop-state protection for the closed hidden bundle."
       ],
       "issues": [
         {
           "severity": "major",
           "criterion": "timing",
-          "quote": "6.10s — NIM (eager but solemn, sitting too upright): \"Perhaps there are two Tavs. We should confirm before making decisions.\"",
-          "problem": "Nim's 11-word line starts at 6.10s and Miri's next line starts at 7.55s, giving Nim only about 1.45 seconds, which will force rushed or overlapping dialogue.",
-          "fix": "Move Nim's line to the very start of Shot 3 and retime the following lines so each line has a non-overlapping readable window, or flag the shot duration for revision because all three listed lines cannot play naturally in 3.0 seconds."
+          "quote": "8.65s — NIM (mock-formal, ceremonially serious): \"Is it bread pretending not to be bread?\"\n9.0s to 10.0s — TAIL HOLD",
+          "problem": "The longest line has only about 0.35 seconds before the tail hold begins, which is impossible for natural lip-sync.",
+          "fix": "Start Nim's final line earlier or move the tail hold later while keeping the 10.0-second total and preserving a final living hold."
+        },
+        {
+          "severity": "major",
+          "criterion": "continuity",
+          "quote": "If Miri and Nim are already visible in @Image 5, they hold those exact positions at frame one; if their entry is implied by the frame, their motion begins from that matched geometry",
+          "problem": "This conditional wording is not repeatable and may conflict with the required Shot 1 action where Miri and Nim are immediately running through the lane.",
+          "fix": "State one definite first-frame blocking using @Image 5, with Miri and Nim already visible and moving in clear positions."
+        },
+        {
+          "severity": "minor",
+          "criterion": "story",
+          "quote": "Background adults and Children (@Image 3) stay secondary",
+          "problem": "Background adults are not listed in the shot brief and could create extra visible characters.",
+          "fix": "Remove background adults or reduce them to indistinct village motion already present in the continuity reference."
+        }
+      ],
+      "checks": [],
+      "input": "ec0383e3cdcdeb6c"
+    },
+    "clip-03": {
+      "scene": "EXT. MIRI’S VILLAGE — MORNING",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "The prompt is visually strong and faithful to the cake reveal, but the seven-line exchange is timestamped too tightly for reliable natural dialogue.",
+      "strengths": [
+        "The reveal of exactly three cakes is clear and well protected across sections.",
+        "All dialogue lines are present, in order, by the correct speakers.",
+        "Good continuity locks for the low wall, Miri, Nim, and the opened cloth."
+      ],
+      "issues": [
+        {
+          "severity": "major",
+          "criterion": "timing",
+          "quote": "7.75s — MIRI (guarded, factual): \"Ima made them for after chores.\"\n8.45s — NIM (suddenly legalistic): \"How many chores?\"",
+          "problem": "Miri's full sentence has only about 0.70 seconds before the next line, which is too fast for clear lip-sync and natural delivery.",
+          "fix": "Spread the dialogue timestamps across Shot 3 so each line has enough speaking time while retaining the 11.0s to 12.0s tail hold."
+        },
+        {
+          "severity": "major",
+          "criterion": "timing",
+          "quote": "10.10s — NIM (solemn, ceremonial): \"A perfect arrangement. Let no one disturb it.\"\n11.0s to 12.0s — TAIL HOLD",
+          "problem": "Nim's final ceremonial line has only about 0.90 seconds before the tail hold, which is too short for the intended solemn delivery.",
+          "fix": "Begin the final line earlier or compress preceding reaction gaps so the line can finish before the tail hold begins."
+        },
+        {
+          "severity": "minor",
+          "criterion": "specificity",
+          "quote": "The cloth opens to reveal exactly three small HONEY-DATE CAKES, warm brown and sticky with honey sheen.",
+          "problem": "The cakes are described clearly, but their arrangement is not specified, which can lead to inconsistent placement between the insert and two-shot.",
+          "fix": "Specify that the three cakes stay in the same tight triangular arrangement inside the cloth."
+        }
+      ],
+      "checks": [],
+      "input": "65f451ca50102a2b"
+    },
+    "clip-04": {
+      "scene": "EXT. MIRI’S VILLAGE — MORNING",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "The prompt is solid and continuous, but the final line needs more time and the all-47° coverage would benefit from one more distinct angle.",
+      "strengths": [
+        "The three listed dialogue lines are present, in order, with correct speakers.",
+        "Good continuity from the previous clip with the low wall, closed bundle, doorway, Ima, and basket.",
+        "The lighting threshold at the doorway is well specified and consistent."
+      ],
+      "issues": [
+        {
+          "severity": "major",
+          "criterion": "timing",
+          "quote": "9.15s — IMA (plain, quiet, affectionate firmness): \"Again. And if you pass Tav on the way, give him one of the honey cakes.\"\n11.0s to 12.0s — TAIL HOLD",
+          "problem": "Ima's long final instruction has only about 1.85 seconds before the tail hold, which is too fast for the described quiet, affectionate firmness.",
+          "fix": "Start Ima's final line earlier in Shot 3 or shorten the pre-line action so the full sentence can finish naturally before 11.0s."
+        },
+        {
+          "severity": "minor",
+          "criterion": "specificity",
+          "quote": "Shot FOV roster: Shot 1 uses 47° child-height pan from Miri to doorway; Shot 2 uses 47° three-character medium for the errand exchange; Shot 3 uses 47° same-geography push",
+          "problem": "All three shots use the same 47° FOV, which risks a visually repetitive exchange despite the different camera moves.",
+          "fix": "Give one shot a distinct motivated lens, such as a 29° adult-led medium close-up for Ima's final instruction or a wider 63° doorway reveal."
+        },
+        {
+          "severity": "minor",
+          "criterion": "continuity",
+          "quote": "Miri's cloth bundle contains exactly three honey-date cakes at the start, folds shut in Shot 1, and keeps the cakes inside.",
+          "problem": "After Ima instructs Miri to give away one cake, the prompt does not explicitly lock that no cake is removed during this clip.",
+          "fix": "Add that all three cakes remain inside the closed bundle through the end of this clip, with no cake handed over yet."
+        }
+      ],
+      "checks": [],
+      "input": "036b51fab3ad91d4"
+    },
+    "clip-05": {
+      "scene": "EXT. MIRI’S VILLAGE — MORNING",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "A strong continuity-safe prompt, but Shot 3 packs three lines too tightly for the intended deliveries and needs timing relief.",
+      "strengths": [
+        "Keeps the three scripted lines word for word and in order.",
+        "Strong screen geography and prop-state locks for Miri, Nim, Ima, the bundle, and basket.",
+        "Good measurable camera, lighting, FOV, and motion values throughout."
+      ],
+      "issues": [
+        {
+          "severity": "major",
+          "criterion": "timing",
+          "quote": "6.10s — NIM (eager but solemn, sitting too upright): \"Perhaps there are two Tavs. We should confirm before making decisions.\" Miri looks from Nim to Ima without moving her feet. 7.55s — MIRI",
+          "problem": "Nim's long line is given only about 1.45 seconds before the next line starts, which is too rushed for clear lip-sync and the stated solemn delivery.",
+          "fix": "Start Nim's line earlier in Shot 3 or compress the intervening action so the full line has enough readable time before Miri speaks."
         },
         {
           "severity": "major",
           "criterion": "timing",
           "quote": "8.25s — IMA (calm, practical, unfooled): \"And you have three today.\" 8.75s to 9.0s — TAIL HOLD",
-          "problem": "Ima's five-word line is given only 0.5 seconds before the tail hold says no new dialogue after the line finishes, so the line will either be clipped or continue into the hold.",
-          "fix": "Start Ima's line earlier and push the tail hold until after the line can finish, or remove the tail-hold claim if the line must continue to the end."
+          "problem": "Ima's calm, practical line has only about half a second before the tail hold, which is unlikely to play naturally or lip-sync cleanly.",
+          "fix": "Move Ima's line earlier or shorten the preceding reaction beats so her line has enough time to finish before the hold."
+        },
+        {
+          "severity": "minor",
+          "criterion": "timing",
+          "quote": "8.75s to 9.0s — TAIL HOLD, same shot, continuous",
+          "problem": "The final hold is only 0.25 seconds, which gives very little clean ending buffer.",
+          "fix": "Make the tail hold closer to a full final second by landing the last spoken/action beat earlier in Shot 3."
+        },
+        {
+          "severity": "minor",
+          "criterion": "specificity",
+          "quote": "village clothing exactly as shown in the reference",
+          "problem": "The character wardrobe is left to the image reference instead of being described concretely, which reduces repeatability.",
+          "fix": "Add a concise, concrete wardrobe description for Miri, Nim's anatomy, and Ima while still saying they match the references."
         }
       ],
       "checks": [],
-      "input": "983130383493d31d"
+      "input": "d13f2400f0203de1"
     },
     "clip-06": {
       "scene": "EXT. MIRI’S VILLAGE — MORNING",
-      "score": 6,
+      "score": 8,
       "verdict": "revise",
-      "summary": "This is otherwise a coherent prompt, but the final line is timed too tightly to generate clean lip-sync and a usable tail hold.",
+      "summary": "This is largely generation-ready, with only the final line and tail-hold timing needing adjustment for cleaner performance.",
       "strengths": [
-        "All three scripted lines are present word for word, in order, and attributed to the correct speakers.",
-        "The prompt keeps Miri, Ima, Nim, the basket and the closed bundle spatially consistent across cuts.",
-        "Project rules are mostly clean: exact STYLE opening line, no OUTPUT SETTINGS, voices listed, and no background music."
+        "Follows the three required shots and dialogue lines in order.",
+        "Maintains clear courtyard geography, hidden cakes, closed bundle, and folded basket continuity.",
+        "Camera, lighting, audio, and prop physics are specific and mostly renderable."
       ],
       "issues": [
         {
           "severity": "major",
           "criterion": "timing",
           "quote": "6.30s — MIRI (smaller, still defensive): \"But I was going to save one for later.\" 7.35s to 8.0s — TAIL HOLD",
-          "problem": "Miri's nine-word line has only about 1.05 seconds before the tail hold begins, which is too short and will make the line rush or spill into the final hold.",
-          "fix": "Start Miri's line at 6.0s or 6.05s and move the tail hold to after the line has finished, with no active blocking during the final held moment."
+          "problem": "Miri's final line has only about 1.05 seconds before the tail hold, which is tight for the softer delivery described.",
+          "fix": "Start the line slightly earlier or delay the tail hold so the sentence can play naturally before the final settle."
         },
         {
           "severity": "minor",
           "criterion": "timing",
-          "quote": "0.55s — MIRI (defensive, thinking through the arithmetic): \"But if I give one away, I will only have two.\"",
-          "problem": "The first Miri line is long for the 0.55s-to-2.2s delivery window and may sound unnaturally fast despite the defensive delivery cue.",
-          "fix": "Start this line closer to 0.35s and let it finish nearer 2.5s, reducing the post-line settle if needed."
+          "quote": "7.35s to 8.0s — TAIL HOLD, same shot, continuous",
+          "problem": "The tail hold is only 0.65 seconds and does not explicitly say no new dialogue.",
+          "fix": "Shift the active beat earlier and make the final hold about one second with the phrase no new dialogue."
+        },
+        {
+          "severity": "minor",
+          "criterion": "specificity",
+          "quote": "village clothing and proportions exactly as shown",
+          "problem": "Wardrobe and character visual details are mostly delegated to the reference image rather than written out.",
+          "fix": "Add brief concrete descriptions of the visible clothing, anatomy, and key identifying features for each character."
         }
       ],
       "checks": [],
-      "input": "3ed4a557b718e7d6"
+      "input": "865de057e4e4f9b2"
     },
     "clip-07": {
       "scene": "EXT. MIRI’S VILLAGE — MORNING",
-      "score": 6,
+      "score": 7,
       "verdict": "revise",
-      "summary": "The emotional blocking and continuity are solid, but the dialogue timestamps need more breathing room, especially Ima's final line.",
+      "summary": "The emotional beat is well staged, but Saba should not be an active visual reference and the basket hand/nearby state needs continuity cleanup.",
       "strengths": [
-        "The prompt correctly keeps Saba mentioned only in dialogue and not visible, despite having a Saba reference image.",
-        "Ima's kneeling action is physically grounded and consistent with the shot title.",
-        "Screen direction, lighting direction and first-frame continuity are clearly locked."
-      ],
-      "issues": [
-        {
-          "severity": "major",
-          "criterion": "timing",
-          "quote": "6.25s — IMA (quiet, offering a path rather than pressure): \"Then ask Saba what he thinks. He always has a story tucked somewhere.\"",
-          "problem": "Ima's long final line starts after a 1.25-second silent beat and has only about 2.6 seconds before the tail hold, which is too fast for the quiet unhurried delivery specified.",
-          "fix": "Start Ima's line much earlier in Shot 2, around 5.25s, shorten the silent beat to under 0.3 seconds, and place the tail hold only after the line has finished."
-        },
-        {
-          "severity": "minor",
-          "criterion": "timing",
-          "quote": "3.25s — MIRI (small, worried): \"But what if there is not enough?\" 4.4s to 5.0s living settle",
-          "problem": "Miri's worried eight-word line is squeezed into about 1.15 seconds before the settle, which undercuts the small, fearful delivery.",
-          "fix": "Start Miri's line around 3.0s or allow it to run until about 4.6s, then keep only a short living settle before the cut."
-        }
-      ],
-      "checks": [],
-      "input": "fd99053e0a783db6"
-    },
-    "clip-08": {
-      "scene": "EXT. MIRI’S VILLAGE — MORNING",
-      "score": 5,
-      "verdict": "revise",
-      "summary": "The core dialogue and handoff are clear, but the added cake-tuck and overloaded hand choreography should be removed before generation.",
-      "strengths": [
-        "The two scripted lines are present word for word, in order, with correct speaker attribution.",
-        "The handoff direction from Ima screen-right to Miri screen-left is clearly specified.",
-        "The prompt follows the required STYLE line, no-music rule and ending block order."
+        "The required dialogue is present word for word, in order, and with no added speech.",
+        "Ima's kneeling beat is clear, emotionally motivated, and feasible.",
+        "Lighting, camera heights, FOV choices, and screen direction are consistent."
       ],
       "issues": [
         {
           "severity": "major",
           "criterion": "story",
-          "quote": "6.1s to 6.8s Miri tucks the honey cakes deeper inside the cloth",
-          "problem": "The listed shot action is Ima handing over the basket, but this adds a new protective cake-tucking action that changes the beat and distracts from the basket handoff.",
-          "fix": "Remove the cake-tucking action and keep 6.1s to 6.8s focused on Miri adjusting her grip to support the basket and closed bundle without manipulating the cakes."
+          "quote": "@Image 4: Saba character reference. Saba is only mentioned by name in dialogue and is not shown in this clip.",
+          "problem": "Including a non-visible character as an active reference increases the risk that Seedance renders Saba even though he is only supposed to be mentioned in dialogue.",
+          "fix": "Remove Saba from ACTIVE REFERENCES and keep only the scripted dialogue mention plus the negative lock against showing him."
         },
         {
           "severity": "major",
-          "criterion": "feasibility",
-          "quote": "Miri adjusts posture to hold both the linen basket and the cloth bundle",
-          "problem": "The shot asks for a basket handoff, weight transfer, two-prop grip adjustment, and cake-tucking within three seconds, which is too much detailed hand choreography for reliable Seedance rendering.",
-          "fix": "Limit Shot 3 to one clear action: Ima transfers the basket into Miri's hands, Miri steadies both props, and no additional cloth or cake manipulation occurs."
+          "criterion": "continuity",
+          "quote": "Ima begins screen-right near the linen basket and kneels to meet Miri",
+          "problem": "The previous continuity has Ima holding the basket, but this prompt shifts the basket to nearby without showing when or how it left her hands.",
+          "fix": "Either keep the folded basket in Ima's hands while she kneels or include a clear, brief placedown action before she kneels."
         },
         {
           "severity": "minor",
           "criterion": "specificity",
-          "quote": "Ima is close to Miri screen-right at child level or rising from the kneel",
-          "problem": "The phrase gives Seedance two possible starting postures for Ima, weakening the continuity match to @Image 6.",
-          "fix": "Replace the alternative with one exact state that matches @Image 6, such as Ima still at child level at 0.0s, then rising only if that movement is required later."
-        },
-        {
-          "severity": "minor",
-          "criterion": "timing",
-          "quote": "0.40s — MIRI (clipped, unconvinced, eyes dropping to the bundle): \"Stories do not fill empty stomachs.\" 1.55s to 2.0s living settle",
-          "problem": "Miri's six-word line has only about 1.15 seconds before the settle, which may be slightly rushed even with a clipped delivery.",
-          "fix": "Start the line at 0.30s or let the line finish closer to 1.75s, keeping the settle shorter."
+          "quote": "clothing, face and proportions exactly as shown",
+          "problem": "The visual reference is not backed up by concrete wardrobe and anatomy descriptors, making character recreation less repeatable.",
+          "fix": "Add compact written descriptions of the key visible wardrobe, build, hair/fur, and facial features for Miri, Nim, and Ima."
         }
       ],
       "checks": [],
-      "input": "1e38f6b90a94cfa8"
+      "input": "250b6ec948354d82"
     },
-    "clip-09": {
-      "scene": "EXT. VILLAGE LANE — MOMENTS LATER",
-      "score": 10,
-      "verdict": "pass",
-      "summary": "Ready to generate: the prompt is faithful, specific, internally consistent, and feasible for the 12-second clip.",
-      "strengths": [
-        "All four listed shots are present in order with correct 3-second durations.",
-        "Dialogue is verbatim, in order, attributed to the correct speakers, and timed within the clip.",
-        "Screen geography, basket state, hidden cakes, cart state, lighting direction, and tail hold are consistently locked across blocks."
-      ],
-      "issues": [],
-      "checks": [],
-      "input": "50fe64824a212e8c"
-    },
-    "clip-10": {
-      "scene": "EXT. VILLAGE LANE — MOMENTS LATER",
+    "clip-08": {
+      "scene": "EXT. MIRI’S VILLAGE — MORNING",
       "score": 6,
       "verdict": "revise",
-      "summary": "Strong continuity and staging, but the first dialogue exchange in Shot 1 is too compressed to generate clean lip-sync and natural delivery.",
+      "summary": "The line delivery and handoff concept are solid, but the hidden-cake tuck and ambiguous Ima starting state would visibly break story and continuity.",
       "strengths": [
-        "Uses only the listed character, prop, and continuity image references.",
-        "The opening frame is clearly tied to @Image 5 with stable positions, props, and lighting.",
-        "The real basket state is consistently protected: covered, no real cake reveal, with the imagined cakes kept separate."
+        "The two spoken lines are correct, in order, and assigned to the right speakers.",
+        "The basket handoff is mostly clear and physically motivated.",
+        "The final one-second tail hold is alive and usable."
       ],
       "issues": [
         {
           "severity": "major",
-          "criterion": "timing",
-          "quote": "3.2s — MIRI (uneven, guilty, forcing practicality): \"I… have to take these to Saba.\"",
-          "problem": "Miri’s seven-word line with an ellipsis and guilty delivery has only 1.5 seconds before Tav’s next line at 4.7s, so it will sound rushed or overlap.",
-          "fix": "Shorten the thought-image to end by 2.5s, start Miri’s line at 2.7s, move Tav’s \"The cakes?\" to 5.0s, move Miri’s \"The linen.\" to 5.8s, and move Tav’s \"Oh.\" to 6.5s."
+          "criterion": "story",
+          "quote": "6.1s to 6.8s Miri tucks the honey cakes deeper inside the cloth with a small protective motion",
+          "problem": "This adds an unscripted cake-handling action and implies access to the hidden cakes, even though the bundle has been closed and the shot is only about handing over the basket.",
+          "fix": "Replace this with Miri tucking the closed cloth bundle closer to her chest or under her arm without mentioning or manipulating the cakes."
+        },
+        {
+          "severity": "major",
+          "criterion": "continuity",
+          "quote": "Ima is close to Miri screen-right at child level or rising from the kneel",
+          "problem": "The phrase gives two alternative body states instead of locking the first frame to the clip-07 continuity reference.",
+          "fix": "Choose one state that matches @Image 6 exactly, such as Ima still at Miri's level at the start and then rising only if that action is required."
+        },
+        {
+          "severity": "minor",
+          "criterion": "continuity",
+          "quote": "visible falling cakes",
+          "problem": "The negative only bans falling visible cakes, leaving a loophole for briefly visible cakes during the tuck.",
+          "fix": "Change the negative to ban any visible cakes in this clip, not only falling cakes."
+        },
+        {
+          "severity": "minor",
+          "criterion": "specificity",
+          "quote": "holding the cloth bundle and ending with both bundle and linen basket",
+          "problem": "ACTIVE REFERENCES includes temporary clip actions instead of only stable character appearance and voice traits.",
+          "fix": "Move temporary holding and ending-state details out of ACTIVE REFERENCES and keep them in blocking, shots, or prop locks."
         }
       ],
       "checks": [],
-      "input": "ec999ade9018769e"
+      "input": "36cf75f27da85c5f"
+    },
+    "clip-09": {
+      "scene": "EXT. VILLAGE LANE — MOMENTS LATER",
+      "score": 8,
+      "verdict": "pass",
+      "summary": "A strong, generate-ready prompt with clean dialogue and continuity; only small visual-variety and material-clarity fixes are needed.",
+      "strengths": [
+        "Dialogue is word-for-word, in order, and assigned to the correct speakers.",
+        "Screen geography, prop states, and character positions are consistently locked across the four shots.",
+        "Timing, camera speeds, FOV, lighting direction, and tail hold are specific and mostly renderable."
+      ],
+      "issues": [
+        {
+          "severity": "minor",
+          "criterion": "specificity",
+          "quote": "Use a locked 47° diagonal FOV for all four shots",
+          "problem": "All four shots use the same 47° FOV, which makes the emotional and comic beats less visually varied than they could be.",
+          "fix": "Keep the blocking and timing but vary at least one Tav close/reaction shot with a slightly tighter or lower-angle lens while preserving screen direction."
+        },
+        {
+          "severity": "minor",
+          "criterion": "specificity",
+          "quote": "faint distant household motion",
+          "problem": "The background life is present but vague, so Seedance may render an indistinct or static background.",
+          "fix": "Name one or two concrete background actions, such as a distant villager shifting a basket or cloth fluttering in a doorway."
+        },
+        {
+          "severity": "minor",
+          "criterion": "consistency",
+          "quote": "tactile clay, stone, linen, fur/skin, dust, wicker, and wood textures",
+          "problem": "The basket is repeatedly defined as a linen basket, but the STYLE texture list introduces wicker, which can confuse the prop material.",
+          "fix": "Either remove “wicker” or specify that only the basket weave is wicker-like while the covered prop remains the @Image 4 linen basket."
+        }
+      ],
+      "checks": [],
+      "input": "756b789de162f0b8"
+    },
+    "clip-10": {
+      "scene": "EXT. VILLAGE LANE — MOMENTS LATER",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "The prompt is mostly solid, but the imagined cake count is an avoidable story/prop hallucination that should be fixed before generation.",
+      "strengths": [
+        "The prompt preserves clip-09 continuity through @Image 5 and keeps the basket covered in reality.",
+        "All listed dialogue appears in order, word for word, with no added speech.",
+        "The two-shot timing, tail hold, lighting, and audio/no-music requirements are mostly clear."
+      ],
+      "issues": [
+        {
+          "severity": "major",
+          "criterion": "story",
+          "quote": "showing three small cakes becoming two, two becoming one, one becoming none",
+          "problem": "The source only says Miri imagines the cakes dwindling, but the prompt invents a specific cake count and visible cake sequence not established by the listed shots.",
+          "fix": "Remove the exact count progression or make the thought-image non-specific so it shows dwindling without establishing a real number of cakes."
+        },
+        {
+          "severity": "minor",
+          "criterion": "consistency",
+          "quote": "gentle side drift following Miri’s first step toward screen-right at 1 km/h with no drift mid-segment",
+          "problem": "Calling the move a “side drift” contradicts the repeated no-drift rule and may encourage unmotivated camera float.",
+          "fix": "Rename this as a motivated side-track or side-follow move at 1 km/h, keeping the “with no drift mid-segment” lock."
+        },
+        {
+          "severity": "minor",
+          "criterion": "continuity",
+          "quote": "Nim (@Image 2): small speaking animal companion, alert ears, hungry attention",
+          "problem": "“Hungry attention” is a temporary scene state inside ACTIVE REFERENCES rather than a stable visual reference trait.",
+          "fix": "Move Nim’s hungry attention into PERFORMANCE or SHOTS and keep ACTIVE REFERENCES limited to permanent appearance and voice traits."
+        }
+      ],
+      "checks": [],
+      "input": "1e7ba0e9764e31ce"
     },
     "clip-11": {
       "scene": "EXT. VILLAGE LANE — MOMENTS LATER",
-      "score": 4,
+      "score": 5,
       "verdict": "revise",
-      "summary": "The character departure works, but the title-card text and compressed opening dialogue make this prompt unsafe to generate as written.",
+      "summary": "The lane action is usable, but the invented exact title card and generated text requirements are major risks that need removal or an approved reference.",
       "strengths": [
-        "Shots are present in the listed order with the correct 6s, 3s, and 6s durations.",
-        "The spoken dialogue is verbatim, ordered correctly, and assigned to Nim and Miri only.",
-        "Continuity from @Image 5 is clearly described for the first frame and the departure geography."
+        "Shots 1 and 2 maintain the departure screen direction and use @Image 5 for continuity.",
+        "The three spoken lines are correct, ordered, and assigned only to Nim and Miri.",
+        "Lighting, motion, prop state, and no-music audio are clearly specified for the lane action."
       ],
       "issues": [
         {
           "severity": "major",
           "criterion": "story",
           "quote": "LITTLE WITNESSES “THE SMALLEST LUNCH” ACT ONE",
-          "problem": "The prompt invents exact title-card wording that is not supplied in the clip facts, so the generated title could add unsupported story text.",
-          "fix": "Remove the exact wording and describe Shot 3 only as the approved main title card unless the facts provide the precise title text or a title-card reference."
+          "problem": "The prompt invents exact title-card wording that is not supplied in the listed shots or reference images.",
+          "fix": "Remove the invented title phrase and use only approved source-provided title text; if no title text is provided, describe the main-title card without readable generated words."
+        },
+        {
+          "severity": "major",
+          "criterion": "continuity",
+          "quote": "Title card reference: warm painted parchment surface with centered hand-painted storybook lettering reading exactly: LITTLE WITNESSES “THE SMALLEST LUNCH” ACT ONE.",
+          "problem": "This creates a new reference that is not one of the clip’s supplied @Image tags and gives it exact content the prompt was not provided.",
+          "fix": "Delete the invented title-card reference or tie Shot 3 only to an actual supplied reference if one exists."
         },
         {
           "severity": "major",
           "criterion": "feasibility",
-          "quote": "centered title text appears exactly as: LITTLE WITNESSES",
-          "problem": "Asking Seedance to render exact readable lettering is high-risk and may produce misspelled or unstable text on screen.",
-          "fix": "Replace the generated exact text request with a supplied title-card image reference or a non-text title graphic that Seedance only holds on camera."
+          "quote": "centered title text appears exactly as: LITTLE WITNESSES “THE SMALLEST LUNCH” ACT ONE. The text is warm hand-painted storybook lettering, stable and readable",
+          "problem": "Exact readable generated text is unreliable in Seedance and is especially risky as a six-second title card.",
+          "fix": "Avoid asking Seedance to generate exact lettering unless the pipeline has an approved title-card image reference; otherwise use a non-readable decorative title-card visual."
         },
         {
-          "severity": "major",
+          "severity": "minor",
           "criterion": "timing",
-          "quote": "0.8s — NIM (mock-formal, solemn): \"A difficult moment. Very brave of us to continue carrying the cakes.\"",
-          "problem": "Nim’s eleven-word line with a solemn mock-formal delivery has only 2.2 seconds before Miri speaks at 3.0s, making the delivery too rushed.",
-          "fix": "Start Nim’s first line at 0.4s, move Miri’s \"I heard that.\" to 3.2s, and move Nim’s final line to 3.8s so both Nim lines have enough time before the 6.0s cut."
+          "quote": "0.8s — NIM (mock-formal, solemn): \"A difficult moment. Very brave of us to continue carrying the cakes.\" Miri’s eyes flick down to Nim before her head turns; without stopping, she answers. 3.0s — MIRI",
+          "problem": "Nim’s first line plus Miri’s reaction has only about 2.2 seconds, which may feel rushed for mock-formal delivery.",
+          "fix": "Start Nim’s line earlier or move Miri’s response slightly later while keeping all dialogue inside Shot 1."
         },
         {
           "severity": "minor",
           "criterion": "feasibility",
-          "quote": "while orbiting her feet",
-          "problem": "Having Nim orbit Miri’s moving feet risks tangled foot-and-paw choreography and collisions during the walking side-track.",
-          "fix": "Replace \"orbiting her feet\" with \"trotting 0.3 m beside her outside foot, matching her pace a half-beat late.\""
+          "quote": "Nim follows close beside her, performing solemn bravery while orbiting her feet.",
+          "problem": "Having Nim orbit Miri’s feet while both travel can create crowded foot choreography and collision artifacts.",
+          "fix": "Make Nim stay on one consistent side of Miri with a small proud posture instead of orbiting around her feet."
         }
       ],
       "checks": [],
-      "input": "392f9ce4c78b8f5c"
+      "input": "0d0a0aec2c8eeca5"
     },
     "clip-12": {
       "scene": "EXT. SABA ELIOR’S COURTYARD — LATE MORNING",
       "score": 6,
       "verdict": "revise",
-      "summary": "The prompt is visually detailed and structurally strong, but it must be revised because the invented sandal-repair business adds a major unscripted prop and action.",
+      "summary": "The prompt is polished and technically controlled, but it needs a significant story-fidelity cleanup because the recurring sandal-repair business and extra support prop are not in the listed shot.",
       "strengths": [
-        "The single 10-second shot is present, in order, and the camera move is clearly specified as one continuous push-in.",
-        "The spoken line is present word for word, by Saba, with no added spoken dialogue.",
-        "Screen geography, references, lighting direction, tail hold, and no-music audio rule are mostly well locked."
+        "Strong single-take timing with a feasible 10-second push-in.",
+        "Dialogue is word-for-word, in order, and assigned only to Saba.",
+        "Clear screen geography, lighting direction, audio/no-music rule, and final living tail hold."
       ],
       "issues": [
         {
           "severity": "major",
           "criterion": "story",
-          "quote": "He repairs a worn sandal in his lap",
-          "problem": "The prompt adds an unlisted sandal, thread, tool, and continuous repair action, so the clip would show a parallel story activity not present in the facts.",
-          "fix": "Remove all references to the sandal, thread, repair tool, repair work, mending, needle, and leather from every block, and keep Saba seated under the fig tree telling the fable with storytelling gestures only."
+          "quote": "He repairs a worn sandal in his lap while transforming the repair into a fable lesson, using one practical working hand and one expressive storytelling hand.",
+          "problem": "The sandal repair, thread, tool, and repair-based business are extra props/actions not present in the listed shot, which only requires Saba telling the children a fable under the fig tree.",
+          "fix": "Remove the worn sandal, thread, repair tool, and all repair/mending actions throughout the prompt, and keep Saba's business to seated storytelling gestures and child reactions under the fig tree."
         },
         {
-          "severity": "minor",
-          "criterion": "timing",
-          "quote": "2.1s to 7.4s — SABA",
-          "problem": "The 19-word storyteller line is squeezed into 5.3 seconds while also asking for a tonal shift and pauses, making the delivery likely too rushed.",
-          "fix": "Change the dialogue timing to approximately 1.0s to 8.2s, leaving 0.0s to 1.0s for anticipation and keeping 9.0s to 10.0s as the tail hold."
-        },
-        {
-          "severity": "minor",
-          "criterion": "consistency",
-          "quote": "one bold child edges closer first",
-          "problem": "This contradicts the movement lock that no character travels and that children remain within the semicircle.",
-          "fix": "Replace \"one bold child edges closer first\" with \"one bold child leans forward in place first\"."
+          "severity": "major",
+          "criterion": "story",
+          "quote": "Saba sits center-midground on a low stool or cushion directly under the fig tree",
+          "problem": "The low stool or cushion is an additional visible prop and is also ambiguous, unless it is explicitly present in the reference image or source shot.",
+          "fix": "Do not introduce a stool or cushion unless it is clearly part of @Image 3; otherwise describe Saba seated under the tree without adding a new support prop."
         },
         {
           "severity": "minor",
           "criterion": "specificity",
-          "quote": "on a low stool or cushion",
-          "problem": "The prompt leaves Saba's seat as two possible props, so Seedance may choose inconsistently across frames.",
-          "fix": "Replace \"on a low stool or cushion\" with the single seat type visible in @Image 3; if no seat is visible, state that Saba sits directly on the courtyard ground."
+          "quote": "beard or facial-hair details if present in the reference, head covering or hair if present in the reference",
+          "problem": "Conditional phrasing is less repeatable than a finished prompt should be, because it leaves Saba's visible reference details unresolved.",
+          "fix": "Replace conditional reference language with exact visible details from @Image 1, such as the specific facial hair, hair or head covering, and garment details actually shown."
+        },
+        {
+          "severity": "minor",
+          "criterion": "project rules",
+          "quote": "They behave as one living cluster but remain individual children with staggered attention and distinct small reactions.",
+          "problem": "ACTIVE REFERENCES includes scene behavior instead of only static visual/vocal identity, which belongs in PERFORMANCE or SHOTS.",
+          "fix": "Move behavioral language about staggered attention and reactions out of ACTIVE REFERENCES and keep that section limited to permanent appearance, costume, age range, and group identity."
         }
       ],
       "checks": [],
-      "input": "28fa3f284001d43a"
+      "input": "66b721690b74669b"
     }
   }
 }

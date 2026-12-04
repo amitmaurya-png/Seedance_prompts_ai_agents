@@ -22,6 +22,7 @@ from agent import config
 from agent.helpers.checkpoints import ProgressFile, fingerprint
 from agent.helpers.clips import clip_profiles, scene_batches
 from agent.helpers.json_files import write_prompt_json
+from agent.helpers.parallel import run_parallel
 from agent.helpers.prompt_repair import prompt_problems, repair_prompt
 from agent.llm import OpenAILLM
 from agent.prompts import enhancer_request
@@ -61,25 +62,26 @@ def make_enhance_prompts(llm: OpenAILLM) -> Node:
             )
 
         # 2. Ask the LLM for the rest, a batch of one scene's clips per call.
+        #    The batches run at the same time; each is saved as soon as it is done.
         batches = scene_batches(todo, config.ENHANCER_CLIPS_PER_CALL)
-        for number, batch in enumerate(batches, start=1):
+
+        def enhance(batch: list[Clip]) -> dict[str, tuple[str, list[str]]]:
             log.info(
                 "Enhancer: call %d/%d, %s (%s)",
-                number,
+                batches.index(batch) + 1,
                 len(batches),
                 ", ".join(c["id"] for c in batch),
                 batch[0]["scene"],
             )
             request = enhancer_request(batch, config.STYLE_LINE)
-            results = ask_for_prompts(llm, request, batch, profiles)
+            return ask_for_prompts(llm, request, batch, profiles)
 
+        problems_by_clip: dict[str, list[str]] = {}
+        for batch, results in run_parallel(enhance, batches):
             for clip in batch:
                 enhanced, problems = results[clip["id"]]
-                if problems:
-                    warnings += [
-                        f"enhancer {clip['id']}: kept the director prompt ({p})" for p in problems
-                    ]
-                else:
+                problems_by_clip[clip["id"]] = problems
+                if not problems:
                     clip["prompt"] = enhanced
                 progress.add(
                     clip["id"],
@@ -90,6 +92,12 @@ def make_enhance_prompts(llm: OpenAILLM) -> Node:
                         "prompt": enhanced,
                     },
                 )
+
+        for clip in clips:  # warnings in clip order, however the calls finished
+            warnings += [
+                f"enhancer {clip['id']}: kept the director prompt ({p})"
+                for p in problems_by_clip.get(clip["id"], [])
+            ]
 
         skills = list(config.DIRECTOR_SKILLS + config.ENHANCER_SKILLS)
         write_prompt_json(config.PROMPT_JSON, state["pdf_path"], clips, skills=skills)

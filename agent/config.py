@@ -54,6 +54,10 @@ REVIEWER_SKILLS: tuple[str, ...] = ("prompt-reviewer", "enhancer-prompt")
 MAX_SCENES: int | None = None
 # How many times an LLM node is asked again when its reply fails its checks.
 RETRIES = 1
+# How many LLM calls a node may run at the same time (scenes in extract_breakdown
+# and plan_clips, batches in direct_prompts, enhance_prompts and review_prompts).
+# 1 runs them one after another. Lower it if OpenAI answers with rate-limit errors.
+MAX_PARALLEL_CALLS = 4
 # direct_prompts writes this many clips of one scene per LLM call; larger
 # scenes are split evenly (10 clips -> 5 + 5).
 DIRECTOR_CLIPS_PER_CALL = 8

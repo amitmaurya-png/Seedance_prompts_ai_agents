@@ -15,6 +15,7 @@ from typing import Any
 from agent import config
 from agent.helpers.checkpoints import ProgressFile, fingerprint
 from agent.helpers.clips import MAX_SECONDS, MAX_SHOTS, MIN_SECONDS, finish_clip, repair_durations
+from agent.helpers.parallel import run_parallel
 from agent.helpers.seedance_request import read_url_file
 from agent.helpers.verbatim import check_verbatim, shot_pieces
 from agent.llm import OpenAILLM
@@ -29,57 +30,84 @@ def make_plan_clips(llm: OpenAILLM) -> Node:
     def plan_clips(state: PipelineState) -> StateUpdate:
         image_names = sorted(read_url_file(config.IMAGE_URLS))
         progress = ProgressFile(config.CLIP_PLANS_JSON, state["pdf_path"], key="scenes")
+        scenes = state["breakdown"]["scenes"]
         clips: list[Clip] = []
         warnings: list[str] = []
         reused = 0
 
-        for scene in state["breakdown"]["scenes"]:
-            scene_id = str(scene["number"])
-            shots_hash = fingerprint(scene["shots"])
-
-            # 1. The plan: reuse the saved one if it still fits, else ask the LLM.
-            plan = _saved_plan(progress.saved(scene_id), scene, shots_hash)
-            was_saved = plan is not None
-            if was_saved:
-                problems: list[str] = []
+        # 1. The plans: reuse the saved ones that still fit; ask the LLM for the
+        #    rest, all at the same time.
+        plans: dict[int, tuple[Reply, list[str], bool]] = {}  # number -> (plan, problems, saved)
+        todo: list[Scene] = []
+        for scene in scenes:
+            saved = progress.saved(str(scene["number"]))
+            plan = _saved_plan(saved, scene, fingerprint(scene["shots"]))
+            if plan is None:
+                todo.append(scene)
+            else:
+                plans[scene["number"]] = (plan, [], True)
                 reused += 1
-            else:
-                log.info("Clips: scene %d %s", scene["number"], scene["heading"])
-                plan, problems = ask_until_valid(
-                    llm,
-                    plan_request(scene, image_names),
-                    find_problems=partial(_plan_problems, scene=scene),
-                    repair=repair_durations,
-                )
-                warnings += [f"clips scene {scene['number']}: {p}" for p in problems]
 
-            # 2. Full clips, numbered across the whole skit.
-            scene_clips = _finish_scene(
-                plan,
-                scene,
-                first_number=len(clips) + 1,
-                previous_id=clips[-1]["id"] if clips else None,
+        def ask(scene: Scene) -> tuple[Reply, list[str]]:
+            log.info("Clips: scene %d %s", scene["number"], scene["heading"])
+            return ask_until_valid(
+                llm,
+                plan_request(scene, image_names),
+                find_problems=partial(_plan_problems, scene=scene),
+                repair=repair_durations,
             )
-            clips += scene_clips
 
-            # 3. Checkpoint: write new plans now; a reused one is already in the file.
-            entry = {
-                "heading": scene["heading"],
-                "shots_hash": shots_hash,
-                "problems": problems,
-                "reply": plan,  # the LLM's plan, durations repaired
-                "clips": scene_clips,  # the same clips after finish_clip
-            }
-            if was_saved:
-                progress.keep(scene_id, entry)
-            else:
-                progress.add(scene_id, entry)
+        # Clips are numbered across the whole skit, so scene 2's clips can only be
+        # finished once scene 1's are. As each call returns, every scene whose
+        # earlier scenes are all done is finished and saved, in order.
+        finished = 0
+        for scene, (plan, problems) in run_parallel(ask, todo):
+            plans[scene["number"]] = (plan, problems, False)
+            while finished < len(scenes) and scenes[finished]["number"] in plans:
+                clips += _finish_and_save(scenes[finished], plans, clips, progress, warnings)
+                finished += 1
+        for scene in scenes[finished:]:  # only saved plans left
+            clips += _finish_and_save(scene, plans, clips, progress, warnings)
 
         if reused:
             log.info("Clips: reused %d saved scene(s) from %s", reused, config.CLIP_PLANS_JSON.name)
         return {"clips": clips, "warnings": warnings}
 
     return plan_clips
+
+
+def _finish_and_save(
+    scene: Scene,
+    plans: dict[int, tuple[Reply, list[str], bool]],
+    clips: list[Clip],
+    progress: ProgressFile,
+    warnings: list[str],
+) -> list[Clip]:
+    """The scene's full clips, numbered after `clips` (the earlier scenes' clips).
+
+    Its plan goes to the checkpoint: written now if new; a reused one is already
+    in the file. Its problems are added to `warnings`.
+    """
+    plan, problems, was_saved = plans[scene["number"]]
+    warnings += [f"clips scene {scene['number']}: {p}" for p in problems]
+    scene_clips = _finish_scene(
+        plan,
+        scene,
+        first_number=len(clips) + 1,
+        previous_id=clips[-1]["id"] if clips else None,
+    )
+    entry = {
+        "heading": scene["heading"],
+        "shots_hash": fingerprint(scene["shots"]),
+        "problems": problems,
+        "reply": plan,  # the LLM's plan, durations repaired
+        "clips": scene_clips,  # the same clips after finish_clip
+    }
+    if was_saved:
+        progress.keep(str(scene["number"]), entry)
+    else:
+        progress.add(str(scene["number"]), entry)
+    return scene_clips
 
 
 def _finish_scene(

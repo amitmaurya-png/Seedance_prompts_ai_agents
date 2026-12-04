@@ -24,6 +24,7 @@ from typing import Any
 from agent import config
 from agent.helpers.checkpoints import ProgressFile, fingerprint
 from agent.helpers.clips import scene_batches
+from agent.helpers.parallel import run_parallel
 from agent.helpers.prompt_repair import prompt_problems
 from agent.llm import OpenAILLM
 from agent.prompts import reviewer_request
@@ -67,21 +68,25 @@ def make_review_prompts(llm: OpenAILLM) -> Node:
             )
 
         # 2. Ask the LLM for the rest, a batch of one scene's clips per call.
+        #    The batches run at the same time; each is saved as soon as it is done.
         batches = scene_batches(todo, config.REVIEWER_CLIPS_PER_CALL)
-        for number, batch in enumerate(batches, start=1):
+
+        def review(batch: list[Clip]) -> tuple[Reply, list[str]]:
             ids = [clip["id"] for clip in batch]
             log.info(
                 "Reviewer: call %d/%d, %s (%s)",
-                number,
+                batches.index(batch) + 1,
                 len(batches),
                 ", ".join(ids),
                 batch[0]["scene"],
             )
-            reply, problems = ask_until_valid(
+            return ask_until_valid(
                 llm,
                 reviewer_request(batch, config.STYLE_LINE),
                 find_problems=partial(_review_problems, clip_ids=ids),
             )
+
+        for batch, (reply, problems) in run_parallel(review, batches):
             returned = reply.get("reviews") if isinstance(reply.get("reviews"), dict) else {}
             for clip in batch:
                 review = _review_entry(returned.get(clip["id"]), clip)

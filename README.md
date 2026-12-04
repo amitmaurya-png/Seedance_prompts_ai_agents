@@ -109,6 +109,7 @@ ruff check --fix .     # sort imports, modernize syntax, catch mistakes
 |---|---|
 | `MAX_SCENES` | Process only the first N scenes (None = all) |
 | `RETRIES` | How often a reply that fails its checks is sent back to the LLM |
+| `MAX_PARALLEL_CALLS` | How many LLM calls a node runs at the same time (1 = one after another); lower it if OpenAI returns rate-limit errors |
 | `DIRECTOR_CLIPS_PER_CALL` | Clips per director call; lower it if replies get cut off |
 | `ENHANCE_PROMPTS` | Run the enhance_prompts pass (False skips it and its LLM calls) |
 | `ENHANCER_CLIPS_PER_CALL` | Clips per enhancer call |

@@ -1,7 +1,8 @@
 """Node 2 (LLM, no skill): scenes -> verbatim breakdown -> data/breakdown.json.
 
 One LLM call per scene splits the scene into shots (action + dialogue), copied
-word for word. Reuses data/breakdown.json when it already has every scene.
+word for word; the scenes are asked for at the same time (MAX_PARALLEL_CALLS).
+Reuses data/breakdown.json when it already has every scene.
 """
 
 import logging
@@ -11,6 +12,7 @@ from typing import Any
 from agent import config
 from agent.helpers.checkpoints import load_saved
 from agent.helpers.json_files import save_json
+from agent.helpers.parallel import run_parallel
 from agent.helpers.verbatim import check_verbatim, find_dropped_text, shot_pieces
 from agent.llm import OpenAILLM
 from agent.prompts import extract_request
@@ -27,17 +29,22 @@ def make_extract_breakdown(llm: OpenAILLM) -> Node:
             log.info("Breakdown: using saved %s (no LLM calls)", config.BREAKDOWN_JSON.name)
             return {"breakdown": saved}
 
-        scenes: list[Scene] = []
-        warnings: list[str] = []
-        for scene in state["scenes"]:
+        def extract(scene: Scene) -> tuple[Reply, list[str]]:
             log.info(
                 "Breakdown: scene %d/%d %s", scene["number"], len(state["scenes"]), scene["heading"]
             )
-            reply, problems = ask_until_valid(
+            return ask_until_valid(
                 llm,
                 extract_request(scene),
                 find_problems=partial(_breakdown_problems, scene_text=scene["text"]),
             )
+
+        # Calls finish in any order; the breakdown keeps the script's scene order.
+        results = {scene["number"]: r for scene, r in run_parallel(extract, state["scenes"])}
+        scenes: list[Scene] = []
+        warnings: list[str] = []
+        for scene in state["scenes"]:
+            reply, problems = results[scene["number"]]
             scenes.append(_breakdown_scene(scene, reply.get("shots", [])))
             warnings += [f"breakdown scene {scene['number']}: {p}" for p in problems]
 

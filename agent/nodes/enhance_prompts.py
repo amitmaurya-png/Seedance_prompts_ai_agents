@@ -35,7 +35,10 @@ def make_enhance_prompts(llm: OpenAILLM) -> Node:
     def enhance_prompts(state: PipelineState) -> StateUpdate:
         clips = state["clips"]
         characters = state.get("characters", {})
-        progress = ProgressFile(config.ENHANCED_PROMPTS_JSON, state["pdf_path"], key="clips")
+        clip_ids = [clip["id"] for clip in clips]
+        progress = ProgressFile(
+            config.ENHANCED_PROMPTS_JSON, state["pdf_path"], key="clips", order=clip_ids
+        )
         profiles = {clip["id"]: clip_profiles(clip, characters) for clip in clips}
         # Changing the skill or the enhancer's instructions invalidates saved prompts.
         instructions = fingerprint(llm.system_prompt)

@@ -40,7 +40,10 @@ SEVERITIES = ("major", "minor")
 def make_review_prompts(llm: OpenAILLM) -> Node:
     def review_prompts(state: PipelineState) -> StateUpdate:
         clips = state["clips"]
-        progress = ProgressFile(config.PROMPT_REVIEWS_JSON, state["pdf_path"], key="clips")
+        clip_ids = [clip["id"] for clip in clips]
+        progress = ProgressFile(
+            config.PROMPT_REVIEWS_JSON, state["pdf_path"], key="clips", order=clip_ids
+        )
         # Changing the skill or the reviewer's instructions invalidates saved reviews.
         instructions = fingerprint(llm.system_prompt)
         input_keys = {clip["id"]: _input_key(clip, instructions) for clip in clips}

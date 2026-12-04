@@ -32,7 +32,10 @@ def make_direct_prompts(llm: OpenAILLM) -> Node:
     def direct_prompts(state: PipelineState) -> StateUpdate:
         clips = state["clips"]
         characters = state.get("characters", {})
-        progress = ProgressFile(config.CLIP_PROMPTS_JSON, state["pdf_path"], key="clips")
+        clip_ids = [clip["id"] for clip in clips]
+        progress = ProgressFile(
+            config.CLIP_PROMPTS_JSON, state["pdf_path"], key="clips", order=clip_ids
+        )
         profiles = {clip["id"]: clip_profiles(clip, characters) for clip in clips}
         warnings: list[str] = []
 

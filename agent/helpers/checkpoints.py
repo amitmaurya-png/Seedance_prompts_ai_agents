@@ -51,11 +51,14 @@ class ProgressFile:
         keep(id, entry)  carry a reused result over (no write: it's already in the file)
         add(id, entry)   store a new result and rewrite the file
 
-    The first write of a run backs up the previous run's file.
+    The first write of a run backs up the previous run's file. With `order`, the
+    items are written in that order (e.g. clip-01, clip-02, ...) however the run
+    reached them: reused items first and new ones after, or batch by batch.
     """
 
-    def __init__(self, path: Path, pdf_path: str, key: str):
+    def __init__(self, path: Path, pdf_path: str, key: str, order: list[str] | None = None):
         self.path, self.key = path, key
+        self._rank = {item_id: rank for rank, item_id in enumerate(order or [])}
         previous = load_saved(path, pdf_path) or {}
         self._previous: dict[str, Any] = previous.get(key) or {}
         self.data: dict[str, Any] = {"source": pdf_path, key: {}}
@@ -70,8 +73,17 @@ class ProgressFile:
 
     def add(self, item_id: str, entry: dict[str, Any]) -> None:
         self.data[self.key][item_id] = entry
+        self._sort()
         save_json(self.path, self.data, backup=self._first_write)
         self._first_write = False
+
+    def _sort(self) -> None:
+        """Put the items in `order`; items not in it keep their place at the end."""
+        if not self._rank:
+            return
+        items = self.data[self.key]
+        ranked = sorted(items, key=lambda item_id: self._rank.get(item_id, len(self._rank)))
+        self.data[self.key] = {item_id: items[item_id] for item_id in ranked}
 
 
 def fingerprint(data: Any) -> str:
